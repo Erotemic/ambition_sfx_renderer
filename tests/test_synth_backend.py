@@ -2,7 +2,12 @@ from __future__ import annotations
 
 import numpy as np
 
-from ambition_sfx_renderer.backends.synth_backend import render_synth_layer
+from ambition_sfx_renderer.layers import render_layer_source
+from ambition_sfx_renderer.prepared import prepare_layer
+
+
+def render_source(layer, context):
+    return render_layer_source(prepare_layer(layer, context), context)
 
 
 def _context() -> dict:
@@ -26,8 +31,8 @@ def test_synth_layer_is_deterministic_stereo_and_bounded() -> None:
             {"ratio": 1.5, "gain_db": -12.0},
         ],
     }
-    first = render_synth_layer(layer, _context())
-    second = render_synth_layer(layer, _context())
+    first = render_source(layer, _context())
+    second = render_source(layer, _context())
     assert first.shape == (2, 4_800)
     assert np.array_equal(first, second)
     assert float(np.max(np.abs(first))) <= 1.0
@@ -35,7 +40,7 @@ def test_synth_layer_is_deterministic_stereo_and_bounded() -> None:
 
 
 def test_synth_layer_supports_scalar_frequency() -> None:
-    audio = render_synth_layer(
+    audio = render_source(
         {"kind": "synth_tone", "duration_ms": 20, "frequency_hz": 440.0},
         _context(),
     )
@@ -53,7 +58,7 @@ def test_a_pitch_curve_of_points_glides_through_each_point() -> None:
         "amplitude_points": [[0.0, 0.2], [0.25, 1.0], [1.0, 0.5]],
     }
     ctx = dict(_context(), channels=1)
-    audio = render_synth_layer(layer, ctx)[0]
+    audio = render_source(layer, ctx)[0]
 
     def hz(u: float) -> float:
         i = int(u * len(audio))

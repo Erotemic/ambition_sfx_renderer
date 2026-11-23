@@ -2,6 +2,7 @@ schema: ambition.sfxir.v1
 id: enemy.slime.alert
 duration_ms: 220
 render:
+  safety_profile: game_sfx_fixed_v1
   sample_rate: 48000
   channels: 2
   seed: 771301

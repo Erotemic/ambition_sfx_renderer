@@ -6,7 +6,7 @@ from typing import Any
 
 import numpy as np
 
-from ambition_sfx_renderer.audio import fit_length, resample_audio, stereoize
+from ambition_sfx_renderer.audio import stereoize
 from ambition_sfx_renderer.io import read_audio
 from ambition_sfx_renderer.paths import resolve_path
 from ambition_sfx_renderer.public_samples import ensure_public_sample
@@ -32,8 +32,4 @@ def render_sample_layer(layer: dict[str, Any], context: dict[str, Any]) -> np.nd
         from scipy.signal import resample
 
         audio = resample(audio, target_len, axis=1).astype(np.float32)
-    if "duration_ms" in layer:
-        audio = fit_length(
-            audio, int(round(float(layer["duration_ms"]) * 0.001 * context["sample_rate"]))
-        )
     return audio.astype(np.float32)

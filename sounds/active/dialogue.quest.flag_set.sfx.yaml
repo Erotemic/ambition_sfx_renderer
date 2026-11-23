@@ -2,6 +2,7 @@ schema: ambition.sfxir.v1
 id: dialogue.quest.flag_set
 duration_ms: 260
 render:
+  safety_profile: game_sfx_fixed_v1
   sample_rate: 48000
   channels: 2
   seed: 303010

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures as cf
+import json
 import os
 import sys
 from pathlib import Path
@@ -61,6 +62,16 @@ def _format_report(report: dict[str, Any]) -> str:
         f"policy={policy} outputs={outputs} "
         f"peak={report['peak_db']:.1f}dB rms={report['rms_db']:.1f}dB"
     )
+
+
+def cmd_inspect(args: argparse.Namespace) -> int:
+    from ambition_sfx_renderer.prepared import prepare_cue
+
+    path = find_cue(args.cue, root=args.sounds_root)
+    if path is None:
+        raise SfxRenderError(f"cue not found: {args.cue}")
+    print(json.dumps(prepare_cue(load_cue(path)).inspect(), indent=2))
+    return 0
 
 
 def cmd_render(args: argparse.Namespace) -> int:
@@ -221,6 +232,11 @@ def build_parser() -> argparse.ArgumentParser:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     sub = ap.add_subparsers(dest="command", required=True)
+
+    p_inspect = sub.add_parser("inspect", help="Prepare and inspect a cue without native synthesis")
+    p_inspect.add_argument("cue", help="cue id or YAML path")
+    p_inspect.add_argument("--sounds-root", type=Path, default=sounds_root())
+    p_inspect.set_defaults(func=cmd_inspect)
 
     p_render = sub.add_parser("render", help="Render one cue")
     p_render.add_argument("cue", help="cue id or YAML path")

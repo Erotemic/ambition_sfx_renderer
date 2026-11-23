@@ -8,10 +8,13 @@ import numpy as np
 
 from ambition_sfx_renderer.audio import apply_envelope, apply_gain, apply_pan, fit_length, stereoize
 from ambition_sfx_renderer.effects import apply_effects
+from ambition_sfx_renderer.prepared import PreparedLayer
 
 
-def render_layer_source(layer: dict[str, Any], context: dict[str, Any]) -> np.ndarray:
-    kind = str(layer.get("kind", "")).lower()
+def render_layer_source(prepared: PreparedLayer, context: dict[str, Any]) -> np.ndarray:
+    kind = prepared.kind
+    layer = prepared.parameters
+    context = prepared.source_context(context)
     if kind == "sample":
         from ambition_sfx_renderer.backends.sample_backend import render_sample_layer
 
@@ -20,23 +23,23 @@ def render_layer_source(layer: dict[str, Any], context: dict[str, Any]) -> np.nd
         from ambition_sfx_renderer.backends.pyfxr_backend import render_pyfxr_layer
 
         return render_pyfxr_layer(layer, context)
-    if kind in {"synth_tone", "procedural_tone", "oscillator"}:
+    if kind == "synth_tone":
         from ambition_sfx_renderer.backends.synth_backend import render_synth_layer
 
         return render_synth_layer(layer, context)
-    if kind in {"noise", "noise_burst", "foley_noise", "grain_noise"}:
+    if kind == "noise":
         from ambition_sfx_renderer.backends.noise_backend import render_noise_layer
 
         return render_noise_layer(layer, context)
-    if kind in {"dawdreamer_faust", "faust"}:
+    if kind == "faust":
         from ambition_sfx_renderer_gpl.dawdreamer_backend import render_faust_layer
 
         return render_faust_layer(layer, context)
-    if kind in {"dawdreamer_plugin", "plugin", "vst", "vst3", "audio_unit", "au"}:
+    if kind == "plugin":
         from ambition_sfx_renderer_gpl.dawdreamer_backend import render_plugin_layer
 
         return render_plugin_layer(layer, context)
-    if kind in {"pyo", "pyo_patch"}:
+    if kind == "pyo":
         from ambition_sfx_renderer_gpl.pyo_backend import render_pyo_patch_layer
 
         return render_pyo_patch_layer(layer, context)
@@ -45,17 +48,14 @@ def render_layer_source(layer: dict[str, Any], context: dict[str, Any]) -> np.nd
     )
 
 
-def render_layer(layer: dict[str, Any], context: dict[str, Any]) -> np.ndarray:
+def render_layer(layer: PreparedLayer, context: dict[str, Any]) -> np.ndarray:
     audio = render_layer_source(layer, context)
-    sample_rate = int(context["sample_rate"])
-    channels = int(context["channels"])
-    if "duration_ms" in layer:
-        wanted = int(round(float(layer["duration_ms"]) * 0.001 * sample_rate))
-        audio = fit_length(audio, wanted)
-    audio = stereoize(audio, channels=channels)
-    audio = apply_envelope(audio, sample_rate, layer.get("envelope"))
-    audio = apply_gain(audio, gain_db=layer.get("gain_db"), gain=layer.get("gain"))
-    audio = apply_pan(audio, pan=layer.get("pan"), channels=channels)
-    if layer.get("effects"):
-        audio = apply_effects(audio, sample_rate, list(layer.get("effects") or []), context)
+    if layer.retained_frames is not None:
+        audio = fit_length(audio, layer.retained_frames)
+    audio = stereoize(audio, channels=layer.channels)
+    audio = apply_envelope(audio, layer.sample_rate, layer.envelope)
+    audio = apply_gain(audio, gain_db=layer.gain_db, gain=layer.gain)
+    audio = apply_pan(audio, pan=layer.pan, channels=layer.channels)
+    if layer.effects:
+        audio = apply_effects(audio, layer.sample_rate, list(layer.effects), context)
     return audio.astype(np.float32)

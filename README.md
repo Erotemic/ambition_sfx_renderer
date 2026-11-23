@@ -80,6 +80,34 @@ ambition-sfx-renderer render-all --jobs auto --force
 ambition-sfx-renderer audit output
 ```
 
+## Source preparation
+
+Inspect a cue without native synthesis:
+
+```bash
+uv run python -m ambition_sfx_renderer inspect dialogue.quest.flag_set
+```
+
+The JSON result reports the render timeline, playable loop window, layer
+placement, source/control frames, retained output frames, ordered effects,
+and backend requirements. Source preparation does not verify native plugin
+controls or decoded files. Rendering uses the same prepared layer values.
+
+A layer's `duration_ms` or `duration_seconds` sets its local source/control
+span and output length. Use one duration unit. To crop a longer generated
+source, set `source_duration_ms` and the retained `duration_ms` explicitly.
+The common crop precedes the envelope, gain, pan, and ordered effects.
+Sample and PyFXR sources retain their natural source length unless an output
+length is specified. Loop `start_ms` remains relative to the whole render,
+including preroll.
+
+`render.safety_profile: game_sfx_fixed_v1` uses fixed numeric defaults and
+existing numeric overrides. A cue rename does not change this policy.
+`dialogue.quest.flag_set` and `enemy.slime.alert` use this profile with their
+previous safety values. Other recipes retain `game_sfx_v2` or `none`.
+Faust automation now reaches its endpoint at the local layer end. This is
+a sound correction; it does not preserve the old parent-span crop.
+
 ## Public samples
 
 Every cue is synthesized from its recipe: the game's sounds, like its art,

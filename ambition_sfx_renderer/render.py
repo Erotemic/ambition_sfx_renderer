@@ -19,12 +19,12 @@ from ambition_sfx_renderer.effects import apply_effects
 from ambition_sfx_renderer.errors import SfxRenderError
 from ambition_sfx_renderer.io import write_audio, write_json
 from ambition_sfx_renderer.layers import render_layer
+from ambition_sfx_renderer.prepared import prepare_cue
 from ambition_sfx_renderer.public_samples import load_manifest
 from ambition_sfx_renderer.schema import CueSpec, load_cue
 from ambition_sfx_renderer.paths import package_root, resolve_path
 
 DEFAULT_WAV_MAX_SECONDS = 0.300
-DEFAULT_SAFETY_PROFILE = "game_sfx_v2"
 FormatPolicy = Literal["auto", "both", "wav", "ogg"]
 
 
@@ -80,72 +80,6 @@ def cue_hash(path: Path) -> str:
     return h.hexdigest()[:12]
 
 
-def default_final_peak_db(cue_id: str, duration_seconds: float) -> float:
-    """Cue-family peak ceilings used by the default tone-safety pass."""
-    cue = cue_id.lower()
-    if ".loop" in cue or cue.endswith("_loop") or duration_seconds > 0.75:
-        return -10.0
-    if cue.startswith("ui."):
-        return -10.0
-    if "footstep" in cue or cue.endswith(".land") or "wall_slide" in cue:
-        return -11.0
-    if "death" in cue or "impact" in cue or "hit" in cue or "attack" in cue or "slash" in cue:
-        return -6.0
-    if "fireball" in cue or "projectile" in cue or "hazard" in cue:
-        return -7.0
-    if cue.startswith("player."):
-        return -8.0
-    return -8.0
-
-
-def default_tone_safety_effects(spec: CueSpec) -> list[dict[str, Any]]:
-    """Return automatic anti-harshness processing for a cue.
-
-    Disable per cue with ``render.safety_profile: none``. Tune with
-    ``render.final_peak_db``, ``render.safety_lowpass_hz``,
-    ``render.deharsh_hz``, or ``render.deharsh_amount``.
-    """
-    render_spec = dict(spec.raw.get("render", {}) or {})
-    profile = str(render_spec.get("safety_profile", DEFAULT_SAFETY_PROFILE)).lower()
-    if profile in {"none", "off", "false", "0"}:
-        return []
-    cue = spec.cue_id.lower()
-    dur = spec.duration_seconds
-    if dur > 0.75 or ".loop" in cue or cue.endswith("_loop"):
-        lowpass = 6200.0
-        deharsh_amount = 0.24
-    elif cue.startswith("ui."):
-        lowpass = 7800.0
-        deharsh_amount = 0.16
-    elif "footstep" in cue or "stone" in cue or "metal" in cue:
-        lowpass = 5200.0
-        deharsh_amount = 0.22
-    elif "blink" in cue or "energy" in cue:
-        lowpass = 7600.0
-        deharsh_amount = 0.25
-    else:
-        lowpass = 7000.0
-        deharsh_amount = 0.20
-    return [
-        {
-            "effect": "tone_safety",
-            "profile": profile,
-            "highpass_hz": float(render_spec.get("safety_highpass_hz", 28.0)),
-            "lowpass_hz": float(render_spec.get("safety_lowpass_hz", lowpass)),
-            "deharsh_hz": float(render_spec.get("deharsh_hz", 3200.0)),
-            "deharsh_amount": float(render_spec.get("deharsh_amount", deharsh_amount)),
-            "deharsh_q": float(render_spec.get("deharsh_q", 0.9)),
-            "drive": float(render_spec.get("safety_drive", 1.06)),
-            "clip_mix": float(render_spec.get("safety_clip_mix", 0.55)),
-            "target_peak_db": float(
-                render_spec.get("final_peak_db", default_final_peak_db(spec.cue_id, dur))
-            ),
-            "only_if_louder": bool(render_spec.get("only_if_louder", True)),
-            "fade_out_ms": float(render_spec.get("safety_fade_out_ms", 2.0)),
-        }
-    ]
-
-
 def fold_loop(mix: np.ndarray, sample_rate: int, duration_seconds: float, loop: dict[str, Any]) -> np.ndarray:
     """Cut a seamless loop out of its whole render.
 
@@ -175,12 +109,13 @@ def fold_loop(mix: np.ndarray, sample_rate: int, duration_seconds: float, loop: 
 
 
 def render_cue(spec: CueSpec) -> tuple[np.ndarray, dict[str, Any]]:
+    program = prepare_cue(spec)
     raw = spec.raw
     sample_rate = spec.sample_rate
     channels = spec.channels
     duration_seconds = spec.duration_seconds
     # A loop's layers are laid out on its whole render (`CueSpec.loop`).
-    n_samples = seconds_to_samples(spec.render_seconds, sample_rate)
+    n_samples = program.render_frames
     mix = np.zeros((channels, n_samples), dtype=np.float32)
     context: dict[str, Any] = {
         "cue_id": spec.cue_id,
@@ -191,29 +126,26 @@ def render_cue(spec: CueSpec) -> tuple[np.ndarray, dict[str, Any]]:
         "base_dir": spec.path.parent,
         "yaml_path": spec.path,
         "buffer_size": int(raw.get("render", {}).get("buffer_size", 128)),
-        "final_peak_db": float(
-            raw.get("render", {}).get(
-                "final_peak_db", default_final_peak_db(spec.cue_id, duration_seconds)
-            )
-        ),
+        "final_peak_db": program.final_peak_db,
     }
     layer_reports: list[dict[str, Any]] = []
-    for layer in spec.layers:
-        start_ms = float(layer.get("start_ms", 0.0))
-        offset = ms_to_samples(start_ms, sample_rate)
+    for layer in program.layers:
+        offset = layer.start_frame
         clip = render_layer(layer, context)
         mix_into(mix, clip, offset)
         layer_reports.append(
             {
-                "name": layer.get("name"),
-                "kind": layer.get("kind"),
-                "start_ms": start_ms,
+                "name": layer.name,
+                "kind": layer.kind,
+                "start_ms": layer.start_frame * 1000 / sample_rate,
+                "source_frames": layer.source_frames,
+                "retained_frames": layer.retained_frames,
                 "duration_seconds": clip.shape[1] / sample_rate,
             }
         )
     if spec.postprocess:
         mix = apply_effects(mix, sample_rate, spec.postprocess, context)
-    final_safety = default_tone_safety_effects(spec)
+    final_safety = list(program.final_safety)
     if final_safety:
         mix = apply_effects(mix, sample_rate, final_safety, context)
     if spec.loop is not None:
@@ -230,7 +162,8 @@ def render_cue(spec: CueSpec) -> tuple[np.ndarray, dict[str, Any]]:
         "duration_seconds": duration_seconds,
         "layers": layer_reports,
         "loop": spec.loop,
-        "final_safety": default_tone_safety_effects(spec),
+        "final_safety": final_safety,
+        "prepared": program.inspect(),
         **stats,
     }
     return mix, report

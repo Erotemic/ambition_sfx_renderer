@@ -45,7 +45,7 @@ def _soundbuffer_to_numpy(buf: Any) -> tuple[np.ndarray, int]:
 
 def render_pyfxr_layer(layer: dict[str, Any], context: dict[str, Any]) -> np.ndarray:
     pyfxr = _import_pyfxr()
-    seed = layer.get("seed", context.get("seed"))
+    seed = context.get("seed")
     if seed is not None:
         random.seed(int(seed))
     preset = layer.get("preset")

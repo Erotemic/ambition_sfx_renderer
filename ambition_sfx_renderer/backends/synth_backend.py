@@ -13,8 +13,6 @@ from typing import Any
 
 import numpy as np
 
-from ambition_sfx_renderer.audio import ms_to_samples
-
 
 def _points_curve(points: Any, n: int, *, log: bool) -> np.ndarray:
     """A curve through ``points`` (``[[u, value], ...]``, ``u`` from 0 to 1
@@ -93,10 +91,7 @@ def _db_to_gain(db: float) -> float:
 def render_synth_layer(layer: dict[str, Any], context: dict[str, Any]) -> np.ndarray:
     sample_rate = int(context["sample_rate"])
     channels = int(context["channels"])
-    duration_ms = float(
-        layer.get("duration_ms", float(context.get("duration_seconds", 0.1)) * 1000.0)
-    )
-    n = max(1, ms_to_samples(duration_ms, sample_rate))
+    n = int(context["source_frames"])
     t = np.arange(n, dtype=np.float64) / float(sample_rate)
 
     frequency_spec = layer.get("frequency_hz", layer.get("frequency", layer.get("freq", 440.0)))
@@ -136,7 +131,7 @@ def render_synth_layer(layer: dict[str, Any], context: dict[str, Any]) -> np.nda
     stereo_spread_cents = float(layer.get("stereo_spread_cents", 0.0))
     stereo_phase = float(layer.get("stereo_phase", 0.18))
 
-    seed = int(layer.get("seed", context.get("seed") or 0))
+    seed = int(context.get("seed") or 0)
     rng = np.random.default_rng(seed)
     noise_amount = float(np.clip(layer.get("noise_amount", 0.0), 0.0, 1.0))
 

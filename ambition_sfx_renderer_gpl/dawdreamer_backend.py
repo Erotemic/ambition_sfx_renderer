@@ -43,10 +43,9 @@ def _set_parameters(
         address = str(address)
         if isinstance(value, dict) and "start" in value and "end" in value:
             arr = curve_values(value["start"], value["end"], n, value.get("curve", "linear"))
-            if hasattr(proc, "set_automation"):
-                proc.set_automation(address, arr)
-            else:  # pragma: no cover - old DawDreamer versions
-                proc.set_parameter(address, float(value["start"]))
+            if not hasattr(proc, "set_automation"):
+                raise BackendUnavailableError("DawDreamer parameter automation is required for a ramp")
+            proc.set_automation(address, arr)
         else:
             proc.set_parameter(address, float(value))
 
@@ -59,7 +58,7 @@ def render_faust_layer(layer: dict[str, Any], context: dict[str, Any]) -> np.nda
     """
     daw = _import_dawdreamer()
     sample_rate = int(context["sample_rate"])
-    duration = float(layer.get("duration_seconds", context["duration_seconds"]))
+    duration = float(context["duration_seconds"])
     buffer_size = int(layer.get("buffer_size", context.get("buffer_size", 128)))
     engine = daw.RenderEngine(sample_rate, buffer_size)
     proc = engine.make_faust_processor(str(layer.get("processor_name", "faust")))
@@ -96,7 +95,7 @@ def render_plugin_layer(layer: dict[str, Any], context: dict[str, Any]) -> np.nd
     """
     daw = _import_dawdreamer()
     sample_rate = int(context["sample_rate"])
-    duration = float(layer.get("duration_seconds", context["duration_seconds"]))
+    duration = float(context["duration_seconds"])
     buffer_size = int(layer.get("buffer_size", context.get("buffer_size", 128)))
     plugin_path = resolve_path(layer["plugin"], base_dir=context["base_dir"])
     engine = daw.RenderEngine(sample_rate, buffer_size)

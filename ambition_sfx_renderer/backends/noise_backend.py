@@ -19,8 +19,8 @@ from scipy import signal
 from ambition_sfx_renderer.audio import ms_to_samples, stereoize
 
 
-def _rng_for(layer: dict[str, Any], context: dict[str, Any]) -> np.random.Generator:
-    seed = layer.get("seed", context.get("seed"))
+def _rng_for(context: dict[str, Any]) -> np.random.Generator:
+    seed = context.get("seed")
     if seed is None:
         # Keep deterministic-ish across a run, but callers should normally set
         # a seed in render.seed or per layer for reproducible assets.
@@ -2159,11 +2159,8 @@ def _blade_impact(n: int, sample_rate: int, rng: np.random.Generator) -> np.ndar
 def render_noise_layer(layer: dict[str, Any], context: dict[str, Any]) -> np.ndarray:
     sample_rate = int(context["sample_rate"])
     channels = int(context["channels"])
-    duration_ms = float(
-        layer.get("duration_ms", float(context.get("duration_seconds", 0.1)) * 1000.0)
-    )
-    n = max(1, ms_to_samples(duration_ms, sample_rate))
-    rng = _rng_for(layer, context)
+    n = int(context["source_frames"])
+    rng = _rng_for(context)
     mode = str(layer.get("mode", layer.get("texture", "burst"))).lower()
     color = str(layer.get("color", "pink")).lower()
 
@@ -2205,11 +2202,11 @@ def render_noise_layer(layer: dict[str, Any], context: dict[str, Any]) -> np.nda
     elif mode == "creature":
         from ambition_sfx_renderer.backends.creature_voice import render_creature
 
-        mono = render_creature(n, sample_rate, layer)
+        mono = render_creature(n, sample_rate, dict(layer, seed=context.get("seed") or 0))
     elif mode == "howl":
         from ambition_sfx_renderer.backends.howl_voice import render_howl
 
-        mono = render_howl(n, sample_rate, layer)
+        mono = render_howl(n, sample_rate, dict(layer, seed=context.get("seed") or 0))
     elif mode in {"robot_crunch", "machine_crunch", "robot_hit"}:
         mono = _robot_crunch(n, sample_rate, rng)
     elif mode in {"metal_hit", "metal_ching", "metal", "metal_chink"}:
