@@ -1,0 +1,34 @@
+schema: ambition.sfxir.v1
+id: boss.gram_reaper.projection_tell
+duration_ms: 630
+render: {sample_rate: 48000, channels: 2, seed: 3141501, buffer_size: 128}
+layers:
+- name: bell
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 523.25
+  gain_db: -6
+  start_ms: 0
+  duration_ms: 620
+  envelope: {attack_ms: 3, hold_ms: 17, release_ms: 600}
+- name: partial
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 1478.0
+  gain_db: -17
+  start_ms: 0
+  duration_ms: 400
+  envelope: {attack_ms: 2, hold_ms: 8, release_ms: 390}
+- name: rising_air
+  kind: noise_burst
+  color: pink
+  gain_db: -14
+  start_ms: 190
+  duration_ms: 430
+  envelope: {attack_ms: 330, hold_ms: 30, release_ms: 70}
+  effects:
+  - {effect: bandpass, center_hz: 2200, q: 2.6}
+postprocess:
+- {effect: fade_edges, in_ms: 1, out_ms: 18}
+- {effect: normalize_peak, target_db: -11}
+notes: One bell marks the position of the vertical cut.

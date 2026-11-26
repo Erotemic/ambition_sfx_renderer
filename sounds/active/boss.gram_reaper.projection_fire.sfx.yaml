@@ -1,0 +1,27 @@
+schema: ambition.sfxir.v1
+id: boss.gram_reaper.projection_fire
+duration_ms: 320
+render: {sample_rate: 48000, channels: 2, seed: 3141601, buffer_size: 128}
+layers:
+- name: falling_tone
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: {start: 298, end: 46, curve: exp}
+  gain_db: -5
+  start_ms: 0
+  duration_ms: 300
+  envelope: {attack_ms: 2, hold_ms: 26, release_ms: 272}
+- name: crack
+  kind: noise_burst
+  color: white
+  gain_db: -7
+  start_ms: 0
+  duration_ms: 200
+  envelope: {attack_ms: 1, hold_ms: 14, release_ms: 185}
+  effects:
+  - {effect: bandpass, center_hz: 1740, q: 1.25}
+postprocess:
+- {effect: highpass, cutoff_hz: 36}
+- {effect: fade_edges, in_ms: 0.3, out_ms: 12}
+- {effect: normalize_peak, target_db: -9}
+notes: A sharp crack and a low falling tone sound when the cut lands.

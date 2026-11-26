@@ -1,0 +1,33 @@
+schema: ambition.sfxir.v1
+id: boss.gram_reaper.edge_tell
+duration_ms: 670
+render: {sample_rate: 48000, channels: 2, seed: 3141701, buffer_size: 128}
+layers:
+- name: first
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz: 392.0
+  gain_db: -6
+  start_ms: 0
+  duration_ms: 190
+  envelope: {attack_ms: 2, hold_ms: 10, release_ms: 178}
+- name: second
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz: 587.33
+  gain_db: -6
+  start_ms: 144
+  duration_ms: 190
+  envelope: {attack_ms: 2, hold_ms: 10, release_ms: 178}
+- name: third
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz: 783.99
+  gain_db: -6
+  start_ms: 288
+  duration_ms: 370
+  envelope: {attack_ms: 2, hold_ms: 25, release_ms: 343}
+postprocess:
+- {effect: fade_edges, in_ms: 0.5, out_ms: 12}
+- {effect: normalize_peak, target_db: -12}
+notes: Three short notes signal the order of the floor cuts.
