@@ -1,0 +1,108 @@
+schema: ambition.sfxir.v1
+id: vfx.automaton_explosion.automaton_clockwork_rupture
+duration_ms: 576
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 53017
+  buffer_size: 128
+  final_peak_db: -7.0
+authoring:
+  companion_for:
+    sprite_target: automaton_explosions
+    animation: automaton_clockwork_rupture
+    visual_duration_ms: 576
+layers:
+- name: case_crack
+  kind: noise_burst
+  mode: impact
+  color: white
+  gain_db: -10
+  start_ms: 0
+  duration_ms: 92
+  envelope:
+    attack_ms: 0
+    hold_ms: 3
+    release_ms: 70
+  effects:
+  - effect: bandpass
+    hz: 1850
+    q: 0.8
+- name: pressure_body
+  kind: noise_burst
+  mode: thud
+  color: brown
+  gain_db: -9
+  start_ms: 4
+  duration_ms: 280
+  envelope:
+    attack_ms: 0
+    hold_ms: 3
+    release_ms: 240
+  effects:
+  - effect: lowpass
+    cutoff_hz: 680
+- name: chassis_resonance
+  kind: synth_tone
+  waveform: bell
+  frequency_hz:
+    start: 216
+    end: 155
+    curve: exp
+  gain_db: -19
+  start_ms: 8
+  duration_ms: 265
+  envelope:
+    attack_ms: 1
+    hold_ms: 2
+    release_ms: 248
+- name: metal_fragments
+  kind: noise_burst
+  mode: metal_chink
+  color: white
+  gain_db: -16
+  start_ms: 48
+  duration_ms: 420
+  envelope:
+    attack_ms: 0
+    hold_ms: 3
+    release_ms: 380
+  effects:
+  - effect: bandpass
+    hz: 2350
+    q: 0.8
+- name: gear_grit
+  kind: noise_burst
+  mode: grains
+  color: white
+  gain_db: -23
+  start_ms: 75
+  duration_ms: 440
+  envelope:
+    attack_ms: 0
+    hold_ms: 3
+    release_ms: 410
+  effects:
+  - effect: highpass
+    cutoff_hz: 1050
+  grain_count: 19
+  grain_decay_ms: 6
+  spread_ms: 370
+postprocess:
+- effect: highpass
+  cutoff_hz: 32
+- effect: lowpass
+  cutoff_hz: 5900
+- effect: deharsh
+  center_hz: 2900
+  amount: 0.28
+  q: 0.85
+- effect: soft_clip
+  drive: 0.48
+  mix: 0.55
+- effect: fade_edges
+  in_ms: 0.2
+  out_ms: 24
+- effect: normalize_peak
+  target_db: -7.0
+notes: Metal case rupture, low pressure thump and tumbling brass fragments.

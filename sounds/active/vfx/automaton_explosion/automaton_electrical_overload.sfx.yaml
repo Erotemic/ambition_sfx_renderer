@@ -1,0 +1,108 @@
+schema: ambition.sfxir.v1
+id: vfx.automaton_explosion.automaton_electrical_overload
+duration_ms: 576
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 62031
+  buffer_size: 128
+  final_peak_db: -7.0
+authoring:
+  companion_for:
+    sprite_target: automaton_explosions
+    animation: automaton_electrical_overload
+    visual_duration_ms: 576
+layers:
+- name: discharge_snap
+  kind: noise_burst
+  mode: impact
+  color: white
+  gain_db: -8
+  start_ms: 0
+  duration_ms: 70
+  envelope:
+    attack_ms: 0
+    hold_ms: 3
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    hz: 2900
+    q: 0.65
+- name: discharge_body
+  kind: noise_burst
+  mode: thud
+  color: brown
+  gain_db: -12
+  start_ms: 0
+  duration_ms: 240
+  envelope:
+    attack_ms: 0
+    hold_ms: 3
+    release_ms: 200
+  effects:
+  - effect: lowpass
+    cutoff_hz: 740
+- name: arc_glide
+  kind: synth_tone
+  waveform: soft_saw
+  frequency_hz:
+    points:
+    - - 0
+      - 570
+    - - 0.15
+      - 1340
+    - - 0.35
+      - 910
+    - - 0.68
+      - 480
+    - - 1
+      - 210
+  gain_db: -18
+  start_ms: 2
+  duration_ms: 290
+  envelope:
+    attack_ms: 1
+    hold_ms: 2
+    release_ms: 275
+  tremolo:
+    rate_hz: 48
+    depth: 0.62
+  effects:
+  - effect: lowpass
+    cutoff_hz: 3800
+- name: spark_crackle
+  kind: noise_burst
+  mode: grains
+  color: white
+  gain_db: -16
+  start_ms: 30
+  duration_ms: 490
+  envelope:
+    attack_ms: 0
+    hold_ms: 3
+    release_ms: 455
+  effects:
+  - effect: bandpass
+    hz: 3300
+    q: 0.72
+  grain_count: 38
+  grain_decay_ms: 5
+  spread_ms: 430
+postprocess:
+- effect: highpass
+  cutoff_hz: 32
+- effect: lowpass
+  cutoff_hz: 5900
+- effect: deharsh
+  center_hz: 2900
+  amount: 0.28
+  q: 0.85
+- effect: soft_clip
+  drive: 0.48
+  mix: 0.55
+- effect: fade_edges
+  in_ms: 0.2
+  out_ms: 24
+- effect: normalize_peak
+  target_db: -7.0
+notes: A sharp electrical snap, low discharge and a decaying arc shower.

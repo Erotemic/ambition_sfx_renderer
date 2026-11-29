@@ -1,0 +1,118 @@
+schema: ambition.sfxir.v1
+id: vfx.automaton_explosion.automaton_cellular_cascade
+duration_ms: 576
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 78491
+  buffer_size: 128
+  final_peak_db: -7.0
+authoring:
+  companion_for:
+    sprite_target: automaton_explosions
+    animation: automaton_cellular_cascade
+    visual_duration_ms: 576
+layers:
+- name: cell_burst
+  kind: noise_burst
+  mode: impact
+  color: pink
+  gain_db: -9
+  start_ms: 0
+  duration_ms: 112
+  envelope:
+    attack_ms: 0
+    hold_ms: 3
+    release_ms: 92
+  effects:
+  - effect: bandpass
+    hz: 1250
+    q: 0.7
+- name: low_digital_pressure
+  kind: noise_burst
+  mode: thud
+  color: brown
+  gain_db: -12
+  start_ms: 0
+  duration_ms: 240
+  envelope:
+    attack_ms: 0
+    hold_ms: 3
+    release_ms: 205
+  effects:
+  - effect: lowpass
+    cutoff_hz: 680
+- name: cellular_steps
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    points:
+    - - 0
+      - 880
+    - - 0.13
+      - 880
+    - - 0.14
+      - 660
+    - - 0.28
+      - 660
+    - - 0.29
+      - 990
+    - - 0.43
+      - 990
+    - - 0.44
+      - 495
+    - - 0.64
+      - 495
+    - - 0.65
+      - 330
+    - - 1
+      - 330
+  gain_db: -16
+  start_ms: 0
+  duration_ms: 330
+  envelope:
+    attack_ms: 1
+    hold_ms: 2
+    release_ms: 290
+  tremolo:
+    rate_hz: 25
+    depth: 0.82
+  effects:
+  - effect: lowpass
+    cutoff_hz: 3100
+- name: cell_fragments
+  kind: noise_burst
+  mode: grains
+  color: white
+  gain_db: -19
+  start_ms: 55
+  duration_ms: 470
+  envelope:
+    attack_ms: 0
+    hold_ms: 3
+    release_ms: 430
+  effects:
+  - effect: bandpass
+    hz: 2200
+    q: 1.2
+  grain_count: 25
+  grain_decay_ms: 4
+  spread_ms: 410
+postprocess:
+- effect: highpass
+  cutoff_hz: 32
+- effect: lowpass
+  cutoff_hz: 5900
+- effect: deharsh
+  center_hz: 2900
+  amount: 0.28
+  q: 0.85
+- effect: soft_clip
+  drive: 0.48
+  mix: 0.55
+- effect: fade_edges
+  in_ms: 0.2
+  out_ms: 24
+- effect: normalize_peak
+  target_db: -7.0
+notes: A digital impact with stepped pitch and scattered cell clicks.
