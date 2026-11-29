@@ -1,0 +1,74 @@
+schema: ambition.sfxir.v1
+id: boss.new_car.hit
+duration_ms: 320
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 51010
+  buffer_size: 128
+layers:
+- name: dent
+  kind: noise_burst
+  mode: metal_hit
+  color: white
+  gain_db: -12
+  start_ms: 0
+  duration_ms: 220
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 6
+    release_ms: 190
+  effects:
+  - effect: highpass
+    cutoff_hz: 300
+  - effect: lowpass
+    cutoff_hz: 7000
+- name: panel
+  kind: synth_tone
+  waveform: bell
+  frequency_hz:
+    start: 540
+    end: 500
+  gain_db: -20
+  start_ms: 0
+  duration_ms: 260
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 20
+    release_ms: 230
+- name: knock
+  kind: noise_burst
+  mode: thud
+  color: brown
+  gain_db: -18
+  start_ms: 0
+  duration_ms: 120
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 6
+    release_ms: 100
+  effects:
+  - effect: bandpass
+    center_hz: 180
+    q: 0.7
+postprocess:
+- effect: highpass
+  cutoff_hz: 80
+- effect: lowpass
+  cutoff_hz: 8000
+- effect: deharsh
+  center_hz: 3200
+  amount: 0.2
+  q: 0.9
+- effect: soft_clip
+  drive: 0.4
+  mix: 0.25
+- effect: fade_edges
+  in_ms: 0.3
+  out_ms: 18
+- effect: normalize_peak
+  target_db: -8.0
+notes: 'A NEW CAR!: a blow that dents it (in the air, or while it brakes or spins out). A panel dent and a knock.'

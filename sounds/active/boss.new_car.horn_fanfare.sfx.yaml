@@ -1,0 +1,315 @@
+schema: ambition.sfxir.v1
+id: boss.new_car.horn_fanfare
+duration_ms: 1300
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 51002
+  buffer_size: 128
+layers:
+- name: one_reed_0
+  kind: synth_tone
+  waveform: pulse
+  frequency_hz:
+    points:
+    - - 0
+      - 380.24
+    - - 0.08
+      - 392.0
+    - - 0.8
+      - 392.0
+    - - 1
+      - 376.32
+  gain_db: -11
+  start_ms: 0
+  duration_ms: 170
+  pan: -0.12
+  pulse_width: 0.32
+  stereo_spread_cents: 6
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -7
+  - ratio: 3
+    gain_db: -12
+  vibrato:
+    rate_hz: 7.0
+    depth_cents: 6
+  envelope:
+    attack_ms: 6
+    hold_ms: 100
+    release_ms: 60
+  effects:
+  - effect: bandpass
+    center_hz: 900
+    q: 0.5
+  - effect: lowpass
+    cutoff_hz: 3600
+- name: one_reed_1
+  kind: synth_tone
+  waveform: pulse
+  frequency_hz:
+    points:
+    - - 0
+      - 479.18
+    - - 0.08
+      - 494.0
+    - - 0.8
+      - 494.0
+    - - 1
+      - 474.24
+  gain_db: -11
+  start_ms: 0
+  duration_ms: 170
+  pan: 0.12
+  pulse_width: 0.32
+  stereo_spread_cents: 6
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -7
+  - ratio: 3
+    gain_db: -12
+  vibrato:
+    rate_hz: 7.0
+    depth_cents: 6
+  envelope:
+    attack_ms: 6
+    hold_ms: 100
+    release_ms: 60
+  effects:
+  - effect: bandpass
+    center_hz: 900
+    q: 0.5
+  - effect: lowpass
+    cutoff_hz: 3600
+- name: one_blat
+  kind: noise_burst
+  mode: burst
+  color: pink
+  gain_db: -25
+  start_ms: 0
+  duration_ms: 60
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 10
+    release_ms: 45
+  effects:
+  - effect: bandpass
+    center_hz: 1100
+    q: 0.8
+- name: two_reed_0
+  kind: synth_tone
+  waveform: pulse
+  frequency_hz:
+    points:
+    - - 0
+      - 380.24
+    - - 0.08
+      - 392.0
+    - - 0.8
+      - 392.0
+    - - 1
+      - 376.32
+  gain_db: -11
+  start_ms: 230
+  duration_ms: 170
+  pan: -0.12
+  pulse_width: 0.32
+  stereo_spread_cents: 6
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -7
+  - ratio: 3
+    gain_db: -12
+  vibrato:
+    rate_hz: 7.0
+    depth_cents: 6
+  envelope:
+    attack_ms: 6
+    hold_ms: 100
+    release_ms: 60
+  effects:
+  - effect: bandpass
+    center_hz: 900
+    q: 0.5
+  - effect: lowpass
+    cutoff_hz: 3600
+- name: two_reed_1
+  kind: synth_tone
+  waveform: pulse
+  frequency_hz:
+    points:
+    - - 0
+      - 479.18
+    - - 0.08
+      - 494.0
+    - - 0.8
+      - 494.0
+    - - 1
+      - 474.24
+  gain_db: -11
+  start_ms: 230
+  duration_ms: 170
+  pan: 0.12
+  pulse_width: 0.32
+  stereo_spread_cents: 6
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -7
+  - ratio: 3
+    gain_db: -12
+  vibrato:
+    rate_hz: 7.0
+    depth_cents: 6
+  envelope:
+    attack_ms: 6
+    hold_ms: 100
+    release_ms: 60
+  effects:
+  - effect: bandpass
+    center_hz: 900
+    q: 0.5
+  - effect: lowpass
+    cutoff_hz: 3600
+- name: two_blat
+  kind: noise_burst
+  mode: burst
+  color: pink
+  gain_db: -25
+  start_ms: 230
+  duration_ms: 60
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 10
+    release_ms: 45
+  effects:
+  - effect: bandpass
+    center_hz: 1100
+    q: 0.8
+- name: three_reed_0
+  kind: synth_tone
+  waveform: pulse
+  frequency_hz:
+    points:
+    - - 0
+      - 380.24
+    - - 0.08
+      - 392.0
+    - - 0.8
+      - 415.52000000000004
+    - - 1
+      - 398.8992
+  gain_db: -10
+  start_ms: 470
+  duration_ms: 760
+  pan: -0.12
+  pulse_width: 0.32
+  stereo_spread_cents: 6
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -7
+  - ratio: 3
+    gain_db: -12
+  vibrato:
+    rate_hz: 7.0
+    depth_cents: 6
+  envelope:
+    attack_ms: 6
+    hold_ms: 690
+    release_ms: 60
+  effects:
+  - effect: bandpass
+    center_hz: 900
+    q: 0.5
+  - effect: lowpass
+    cutoff_hz: 3600
+- name: three_reed_1
+  kind: synth_tone
+  waveform: pulse
+  frequency_hz:
+    points:
+    - - 0
+      - 479.18
+    - - 0.08
+      - 494.0
+    - - 0.8
+      - 523.64
+    - - 1
+      - 502.6944
+  gain_db: -10
+  start_ms: 470
+  duration_ms: 760
+  pan: 0.12
+  pulse_width: 0.32
+  stereo_spread_cents: 6
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -7
+  - ratio: 3
+    gain_db: -12
+  vibrato:
+    rate_hz: 7.0
+    depth_cents: 6
+  envelope:
+    attack_ms: 6
+    hold_ms: 690
+    release_ms: 60
+  effects:
+  - effect: bandpass
+    center_hz: 900
+    q: 0.5
+  - effect: lowpass
+    cutoff_hz: 3600
+- name: three_blat
+  kind: noise_burst
+  mode: burst
+  color: pink
+  gain_db: -24
+  start_ms: 470
+  duration_ms: 60
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 10
+    release_ms: 45
+  effects:
+  - effect: bandpass
+    center_hz: 1100
+    q: 0.8
+postprocess:
+- effect: highpass
+  cutoff_hz: 150
+- effect: lowpass
+  cutoff_hz: 6500
+- effect: deharsh
+  center_hz: 3200
+  amount: 0.2
+  q: 0.9
+- effect: reverb
+  room_size: 0.2
+  damping: 0.6
+  wet_level: 0.05
+  dry_level: 0.95
+  width: 0.9
+- effect: soft_clip
+  drive: 0.4
+  mix: 0.25
+- effect: fade_edges
+  in_ms: 0.3
+  out_ms: 18
+- effect: normalize_peak
+  target_db: -6.5
+notes: 'A NEW CAR!: honk, honk, hooonk. Its entrance and each new phase. The last honk bends up.'

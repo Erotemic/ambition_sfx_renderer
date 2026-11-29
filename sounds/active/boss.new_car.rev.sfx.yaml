@@ -1,0 +1,124 @@
+schema: ambition.sfxir.v1
+id: boss.new_car.rev
+duration_ms: 1000
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 51003
+  buffer_size: 128
+layers:
+- name: rev_block
+  kind: synth_tone
+  waveform: pulse
+  frequency_hz:
+    points:
+    - - 0
+      - 52
+    - - 0.16
+      - 128
+    - - 0.28
+      - 70
+    - - 0.46
+      - 158
+    - - 0.56
+      - 96
+    - - 0.76
+      - 182
+    - - 1
+      - 186
+  gain_db: -9
+  start_ms: 0
+  duration_ms: 950
+  pan: 0.0
+  pulse_width: 0.28
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -4
+  - ratio: 0.5
+    gain_db: -6
+  tremolo:
+    rate_hz: 34.0
+    depth: 0.55
+  noise_amount: 0.12
+  stereo_spread_cents: 8
+  envelope:
+    attack_ms: 15
+    hold_ms: 790
+    release_ms: 140
+  effects:
+  - effect: lowpass
+    cutoff_hz: 1900
+  - effect: soft_clip
+    drive: 0.7
+    mix: 0.5
+- name: rev_exhaust
+  kind: noise_burst
+  mode: burst
+  color: brown
+  gain_db: -15
+  start_ms: 0
+  duration_ms: 950
+  pan: 0.0
+  envelope:
+    attack_ms: 25
+    hold_ms: 770
+    release_ms: 150
+  effects:
+  - effect: bandpass
+    center_hz: 260
+    q: 0.6
+  - effect: lowpass
+    cutoff_hz: 1200
+- name: backfire_1
+  kind: noise_burst
+  mode: thud
+  color: brown
+  gain_db: -15
+  start_ms: 300
+  duration_ms: 90
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 8
+    release_ms: 70
+  effects:
+  - effect: bandpass
+    center_hz: 140
+    q: 0.7
+- name: backfire_2
+  kind: noise_burst
+  mode: thud
+  color: brown
+  gain_db: -13
+  start_ms: 520
+  duration_ms: 90
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 8
+    release_ms: 70
+  effects:
+  - effect: bandpass
+    center_hz: 150
+    q: 0.7
+postprocess:
+- effect: highpass
+  cutoff_hz: 35
+- effect: lowpass
+  cutoff_hz: 5000
+- effect: deharsh
+  center_hz: 3200
+  amount: 0.2
+  q: 0.9
+- effect: soft_clip
+  drive: 0.6
+  mix: 0.35
+- effect: fade_edges
+  in_ms: 0.3
+  out_ms: 18
+- effect: normalize_peak
+  target_db: -6.0
+notes: 'A NEW CAR!: the windup. Two throttle blips (each with a backfire pop) and a held high rev, timed to the
+  `windup` row (0.9 s).'

@@ -1,0 +1,87 @@
+schema: ambition.sfxir.v1
+id: boss.new_car.spring_pop
+duration_ms: 720
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 51008
+  buffer_size: 128
+layers:
+- name: sproing
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    points:
+    - - 0
+      - 130
+    - - 0.25
+      - 560
+    - - 1
+      - 620
+    curve: exp
+  gain_db: -9
+  start_ms: 0
+  duration_ms: 680
+  pan: 0.0
+  vibrato:
+    rate_hz: 19.0
+    depth_cents: 220
+  amplitude_points:
+  - - 0
+    - 1
+  - - 0.6
+    - 0.7
+  - - 1
+    - 0
+  envelope:
+    attack_ms: 2
+    hold_ms: 400
+    release_ms: 260
+- name: sproing_body
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 90
+    end: 150
+  gain_db: -14
+  start_ms: 0
+  duration_ms: 400
+  pan: 0.0
+  envelope:
+    attack_ms: 1
+    hold_ms: 80
+    release_ms: 300
+- name: lift_air
+  kind: noise_burst
+  mode: air_sweep
+  color: pink
+  gain_db: -22
+  start_ms: 40
+  duration_ms: 500
+  pan: 0.0
+  envelope:
+    attack_ms: 40
+    hold_ms: 160
+    release_ms: 280
+  effects:
+  - effect: bandpass
+    center_hz: 1400
+    q: 0.8
+postprocess:
+- effect: highpass
+  cutoff_hz: 60
+- effect: lowpass
+  cutoff_hz: 8000
+- effect: deharsh
+  center_hz: 3200
+  amount: 0.2
+  q: 0.9
+- effect: soft_clip
+  drive: 0.4
+  mix: 0.25
+- effect: fade_edges
+  in_ms: 0.3
+  out_ms: 18
+- effect: normalize_peak
+  target_db: -6.5
+notes: 'A NEW CAR!: the spring jump. A big rising sproing and the air of its lift.'

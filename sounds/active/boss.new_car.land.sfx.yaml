@@ -1,0 +1,79 @@
+schema: ambition.sfxir.v1
+id: boss.new_car.land
+duration_ms: 640
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 51009
+  buffer_size: 128
+layers:
+- name: thud
+  kind: noise_burst
+  mode: thud
+  color: brown
+  gain_db: -10
+  start_ms: 0
+  duration_ms: 360
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 18
+    release_ms: 300
+  effects:
+  - effect: bandpass
+    center_hz: 95
+    q: 0.6
+  - effect: lowpass
+    cutoff_hz: 1800
+- name: clank
+  kind: noise_burst
+  mode: metal_hit
+  color: white
+  gain_db: -18
+  start_ms: 8
+  duration_ms: 260
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 10
+    release_ms: 220
+  effects:
+  - effect: highpass
+    cutoff_hz: 500
+  - effect: lowpass
+    cutoff_hz: 6500
+- name: suspension
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 190
+    end: 140
+  gain_db: -24
+  start_ms: 30
+  duration_ms: 420
+  pan: 0.0
+  vibrato:
+    rate_hz: 9.0
+    depth_cents: 90
+  envelope:
+    attack_ms: 5
+    hold_ms: 100
+    release_ms: 300
+postprocess:
+- effect: highpass
+  cutoff_hz: 35
+- effect: lowpass
+  cutoff_hz: 7000
+- effect: deharsh
+  center_hz: 3200
+  amount: 0.2
+  q: 0.9
+- effect: soft_clip
+  drive: 0.4
+  mix: 0.25
+- effect: fade_edges
+  in_ms: 0.3
+  out_ms: 18
+- effect: normalize_peak
+  target_db: -6.0
+notes: 'A NEW CAR!: it lands from a jump. A heavy thud, a clank of chrome and the springs settling.'

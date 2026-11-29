@@ -1,0 +1,99 @@
+schema: ambition.sfxir.v1
+id: boss.new_car.screech
+duration_ms: 1000
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 51005
+  buffer_size: 128
+layers:
+- name: brake_squeal
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    points:
+    - - 0
+      - 1616.8
+    - - 0.2
+      - 1720.0
+    - - 1
+      - 1479.2
+  gain_db: -12
+  start_ms: 0
+  duration_ms: 950
+  pan: 0.0
+  vibrato:
+    rate_hz: 11.0
+    depth_cents: 70
+  tremolo:
+    rate_hz: 23.0
+    depth: 0.35
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 1.51
+    gain_db: -9
+  amplitude_points:
+  - - 0
+    - 0.3
+  - - 0.15
+    - 1.0
+  - - 0.75
+    - 0.85
+  - - 1
+    - 0.0
+  envelope:
+    attack_ms: 10
+    hold_ms: 870
+    release_ms: 70
+- name: brake_rubber
+  kind: noise_burst
+  mode: scrape
+  color: pink
+  gain_db: -16
+  start_ms: 0
+  duration_ms: 950
+  pan: 0.0
+  envelope:
+    attack_ms: 15
+    hold_ms: 830
+    release_ms: 100
+  effects:
+  - effect: bandpass
+    center_hz: 2300
+    q: 2.2
+  - effect: lowpass
+    cutoff_hz: 6000
+- name: dust
+  kind: noise_burst
+  mode: grains
+  color: brown
+  gain_db: -26
+  start_ms: 120
+  duration_ms: 700
+  pan: 0.0
+  envelope:
+    attack_ms: 40
+    hold_ms: 300
+    release_ms: 360
+  effects:
+  - effect: lowpass
+    cutoff_hz: 1400
+postprocess:
+- effect: highpass
+  cutoff_hz: 200
+- effect: lowpass
+  cutoff_hz: 8000
+- effect: deharsh
+  center_hz: 3200
+  amount: 0.2
+  q: 0.9
+- effect: soft_clip
+  drive: 0.4
+  mix: 0.25
+- effect: fade_edges
+  in_ms: 0.3
+  out_ms: 18
+- effect: normalize_peak
+  target_db: -8.0
+notes: 'A NEW CAR!: the brake at the end of a charge. A long tyre squeal.'
