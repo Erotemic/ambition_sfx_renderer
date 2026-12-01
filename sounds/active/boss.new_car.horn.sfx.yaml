@@ -33,6 +33,12 @@ layers:
     gain_db: -7
   - ratio: 3
     gain_db: -12
+  - ratio: 4
+    gain_db: -10
+  - ratio: 5
+    gain_db: -13
+  - ratio: 6
+    gain_db: -17
   vibrato:
     rate_hz: 7.0
     depth_cents: 6
@@ -42,10 +48,10 @@ layers:
     release_ms: 60
   effects:
   - effect: bandpass
-    center_hz: 900
-    q: 0.5
+    center_hz: 1000
+    q: 0.35
   - effect: lowpass
-    cutoff_hz: 3600
+    cutoff_hz: 4600
 - name: honk_reed_1
   kind: synth_tone
   waveform: pulse
@@ -72,6 +78,12 @@ layers:
     gain_db: -7
   - ratio: 3
     gain_db: -12
+  - ratio: 4
+    gain_db: -10
+  - ratio: 5
+    gain_db: -13
+  - ratio: 6
+    gain_db: -17
   vibrato:
     rate_hz: 7.0
     depth_cents: 6
@@ -81,10 +93,10 @@ layers:
     release_ms: 60
   effects:
   - effect: bandpass
-    center_hz: 900
-    q: 0.5
+    center_hz: 1000
+    q: 0.35
   - effect: lowpass
-    cutoff_hz: 3600
+    cutoff_hz: 4600
 - name: honk_blat
   kind: noise_burst
   mode: burst

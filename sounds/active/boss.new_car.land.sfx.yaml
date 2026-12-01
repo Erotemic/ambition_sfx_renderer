@@ -1,79 +1,91 @@
 schema: ambition.sfxir.v1
 id: boss.new_car.land
-duration_ms: 640
+# The car comes down from a jump: the slam of its weight, a short crunch of the chassis, a sub
+# tone and a bounce on its springs. No metal ring (Jon 2026-12-01: it read as a tink).
+# Shaped on Jon's references (untracked/reference-sounds/new-car-boss, docs/references.md).
+duration_ms: 760
 render:
   sample_rate: 48000
   channels: 2
   seed: 51009
   buffer_size: 128
 layers:
-- name: thud
+- name: slam
   kind: noise_burst
   mode: thud
-  color: brown
-  gain_db: -10
+  gain_db: -4
   start_ms: 0
-  duration_ms: 360
+  duration_ms: 480
   pan: 0.0
   envelope:
     attack_ms: 0
-    hold_ms: 18
-    release_ms: 300
+    hold_ms: 40
+    release_ms: 440
+  color: brown
   effects:
-  - effect: bandpass
-    center_hz: 95
-    q: 0.6
   - effect: lowpass
-    cutoff_hz: 1800
-- name: clank
+    cutoff_hz: 900
+- name: chassis
   kind: noise_burst
-  mode: metal_hit
-  color: white
-  gain_db: -18
-  start_ms: 8
-  duration_ms: 260
+  mode: crash
+  gain_db: -3
+  start_ms: 0
+  duration_ms: 700
   pan: 0.0
   envelope:
     attack_ms: 0
-    hold_ms: 10
-    release_ms: 220
-  effects:
-  - effect: highpass
-    cutoff_hz: 500
-  - effect: lowpass
-    cutoff_hz: 6500
-- name: suspension
-  kind: synth_tone
-  waveform: triangle
-  frequency_hz:
-    start: 190
-    end: 140
-  gain_db: -24
-  start_ms: 30
-  duration_ms: 420
-  pan: 0.0
-  vibrato:
-    rate_hz: 9.0
-    depth_cents: 90
+    hold_ms: 500
+    release_ms: 200
+  seed: 51019
+  crash:
+    crunch_s: 0.12
+    density: 60
+    body_hz: 80
+    body_db: -4
+    metal_lo_hz: 200
+    metal_hi_hz: 1400
+    ring_ms: 20
+    debris_s: 0.35
+    debris_density: 30
+    debris_gain: 0.4
+- name: sub
+  kind: dawdreamer_faust
+  dsp: patches/faust/tone.dsp
+  gain_db: -14
+  start_ms: 0
+  duration_ms: 520
+  parameters:
+    /AmbitionTone/freq: 49.0
+    /AmbitionTone/gain: -16
   envelope:
-    attack_ms: 5
-    hold_ms: 100
-    release_ms: 300
+    attack_ms: 1
+    hold_ms: 60
+    release_ms: 450
+- name: bounce
+  kind: noise_burst
+  mode: thud
+  gain_db: -13
+  start_ms: 170
+  duration_ms: 300
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 30
+    release_ms: 270
+  color: brown
+  effects:
+  - effect: lowpass
+    cutoff_hz: 600
 postprocess:
 - effect: highpass
-  cutoff_hz: 35
+  cutoff_hz: 28
 - effect: lowpass
-  cutoff_hz: 7000
-- effect: deharsh
-  center_hz: 3200
-  amount: 0.2
-  q: 0.9
+  cutoff_hz: 4000
 - effect: soft_clip
-  drive: 0.4
-  mix: 0.25
+  drive: 0.6
 - effect: fade_edges
-  in_ms: 0.3
-  out_ms: 18
+  fade_in_ms: 0.3
+  fade_out_ms: 20
 - effect: normalize_peak
-  target_db: -6.0
-notes: 'A NEW CAR!: it lands from a jump. A heavy thud, a clank of chrome and the springs settling.'
+  target_db: -6
+notes: 'A NEW CAR!: it lands. Its weight slams down, the chassis crunches, it bounces on its springs.'

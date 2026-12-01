@@ -1,93 +1,155 @@
 schema: ambition.sfxir.v1
 id: boss.new_car.total
-duration_ms: 900
+# TOTALED: the wreck goes up. A deep boom, a second crunch, parts raining down, and its horn
+# dies on a falling wail. No bells (the old cash register read as a tink, Jon 2026-12-01).
+# Shaped on Jon's references (untracked/reference-sounds/new-car-boss, docs/references.md).
+duration_ms: 1900
 render:
   sample_rate: 48000
   channels: 2
   seed: 51012
   buffer_size: 128
 layers:
-- name: keys
+- name: fireball
   kind: noise_burst
-  mode: impulses
-  color: white
-  gain_db: -22
+  mode: burst
+  gain_db: 2
   start_ms: 0
-  duration_ms: 120
+  duration_ms: 520
   pan: 0.0
   envelope:
     attack_ms: 0
-    hold_ms: 30
-    release_ms: 80
-  effects:
-  - effect: bandpass
-    center_hz: 2600
-    q: 1.0
-- name: drawer
-  kind: noise_burst
-  mode: thud
+    hold_ms: 40
+    release_ms: 480
   color: brown
-  gain_db: -16
-  start_ms: 110
-  duration_ms: 160
+  effects:
+  - effect: lowpass
+    cutoff_hz: 600
+- name: sub
+  kind: noise_burst
+  mode: burst
+  gain_db: -2
+  start_ms: 0
+  duration_ms: 1500
   pan: 0.0
   envelope:
-    attack_ms: 0
-    hold_ms: 20
-    release_ms: 130
+    attack_ms: 20
+    hold_ms: 180
+    release_ms: 1300
+  color: brown
   effects:
   - effect: bandpass
-    center_hz: 220
-    q: 0.8
-- name: bell_a
-  kind: synth_tone
-  waveform: bell
-  frequency_hz:
-    start: 2093
-    end: 2093
-  gain_db: -12
-  start_ms: 120
-  duration_ms: 700
+    center_hz: 50
+    q: 0.7
+- name: crunch
+  kind: noise_burst
+  mode: crash
+  gain_db: -5
+  start_ms: 40
+  duration_ms: 1800
   pan: 0.0
   envelope:
     attack_ms: 0
-    hold_ms: 40
-    release_ms: 650
-- name: bell_b
+    hold_ms: 1600
+    release_ms: 200
+  seed: 51022
+  crash:
+    crunch_s: 0.35
+    density: 90
+    body_hz: 60
+    body_db: -6
+    metal_lo_hz: 250
+    metal_hi_hz: 2000
+    ring_ms: 30
+    debris_s: 1.3
+    debris_density: 45
+    debris_gain: 0.8
+- name: horn_dies_low
   kind: synth_tone
-  waveform: bell
+  waveform: pulse
   frequency_hz:
-    start: 2637
-    end: 2637
-  gain_db: -15
-  start_ms: 125
-  duration_ms: 700
-  pan: 0.0
+    points:
+    - - 0
+      - 392.0
+    - - 0.25
+      - 370.0
+    - - 1
+      - 150.0
+  gain_db: -21
+  start_ms: 380
+  duration_ms: 1300
+  pan: -0.1
+  pulse_width: 0.32
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -8
+  - ratio: 3
+    gain_db: -12
+  vibrato:
+    rate_hz: 5.5
+    depth_cents: 40
+  amplitude_points:
+  - - 0
+    - 1
+  - - 1
+    - 0.15
   envelope:
-    attack_ms: 0
-    hold_ms: 40
-    release_ms: 650
+    attack_ms: 20
+    hold_ms: 900
+    release_ms: 380
+  effects:
+  - effect: lowpass
+    cutoff_hz: 2200
+- name: horn_dies_high
+  kind: synth_tone
+  waveform: pulse
+  frequency_hz:
+    points:
+    - - 0
+      - 494.0
+    - - 0.25
+      - 466.0
+    - - 1
+      - 189.0
+  gain_db: -23
+  start_ms: 380
+  duration_ms: 1300
+  pan: 0.1
+  pulse_width: 0.32
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -8
+  - ratio: 3
+    gain_db: -12
+  vibrato:
+    rate_hz: 5.5
+    depth_cents: 40
+  amplitude_points:
+  - - 0
+    - 1
+  - - 1
+    - 0.15
+  envelope:
+    attack_ms: 20
+    hold_ms: 900
+    release_ms: 380
+  effects:
+  - effect: lowpass
+    cutoff_hz: 2200
 postprocess:
 - effect: highpass
-  cutoff_hz: 150
+  cutoff_hz: 26
 - effect: lowpass
-  cutoff_hz: 9500
-- effect: deharsh
-  center_hz: 3200
-  amount: 0.2
-  q: 0.9
-- effect: reverb
-  room_size: 0.18
-  damping: 0.6
-  wet_level: 0.05
-  dry_level: 0.95
-  width: 0.9
+  cutoff_hz: 6000
 - effect: soft_clip
-  drive: 0.4
-  mix: 0.25
+  drive: 0.5
 - effect: fade_edges
-  in_ms: 0.3
-  out_ms: 18
+  fade_in_ms: 0.3
+  fade_out_ms: 20
 - effect: normalize_peak
-  target_db: -7.0
-notes: 'A NEW CAR!: the total. A cash register''s keys, its drawer and the bell. The math dimension loves totals.'
+  target_db: -5
+notes: 'A NEW CAR!: TOTALED. A boom, a crunch, parts raining down, and its horn dying.'

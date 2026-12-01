@@ -1,5 +1,7 @@
 schema: ambition.sfxir.v1
 id: boss.new_car.hit
+# A blow lands on the car: a dent in a panel, a thunk with a short crunch, no ring.
+# Shaped on Jon's references (untracked/reference-sounds/new-car-boss, docs/references.md).
 duration_ms: 320
 render:
   sample_rate: 48000
@@ -9,66 +11,35 @@ render:
 layers:
 - name: dent
   kind: noise_burst
-  mode: metal_hit
-  color: white
-  gain_db: -12
+  mode: crash
+  gain_db: 0
   start_ms: 0
-  duration_ms: 220
+  duration_ms: 320
   pan: 0.0
   envelope:
     attack_ms: 0
-    hold_ms: 6
-    release_ms: 190
-  effects:
-  - effect: highpass
-    cutoff_hz: 300
-  - effect: lowpass
-    cutoff_hz: 7000
-- name: panel
-  kind: synth_tone
-  waveform: bell
-  frequency_hz:
-    start: 540
-    end: 500
-  gain_db: -20
-  start_ms: 0
-  duration_ms: 260
-  pan: 0.0
-  envelope:
-    attack_ms: 0
-    hold_ms: 20
-    release_ms: 230
-- name: knock
-  kind: noise_burst
-  mode: thud
-  color: brown
-  gain_db: -18
-  start_ms: 0
-  duration_ms: 120
-  pan: 0.0
-  envelope:
-    attack_ms: 0
-    hold_ms: 6
-    release_ms: 100
-  effects:
-  - effect: bandpass
-    center_hz: 180
-    q: 0.7
+    hold_ms: 200
+    release_ms: 120
+  seed: 51010
+  crash:
+    crunch_s: 0.09
+    density: 140
+    body_hz: 120
+    body_db: -22
+    metal_lo_hz: 350
+    metal_hi_hz: 2200
+    ring_ms: 25
+    debris_s: 0.12
+    debris_density: 25
+    debris_gain: 0.3
 postprocess:
 - effect: highpass
-  cutoff_hz: 80
+  cutoff_hz: 60
 - effect: lowpass
-  cutoff_hz: 8000
-- effect: deharsh
-  center_hz: 3200
-  amount: 0.2
-  q: 0.9
-- effect: soft_clip
-  drive: 0.4
-  mix: 0.25
+  cutoff_hz: 7000
 - effect: fade_edges
-  in_ms: 0.3
-  out_ms: 18
+  fade_in_ms: 0.3
+  fade_out_ms: 20
 - effect: normalize_peak
-  target_db: -8.0
-notes: 'A NEW CAR!: a blow that dents it (in the air, or while it brakes or spins out). A panel dent and a knock.'
+  target_db: -6
+notes: 'A NEW CAR!: hit. A dent and a thunk, with a short crunch.'

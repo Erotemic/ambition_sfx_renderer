@@ -1,153 +1,79 @@
 schema: ambition.sfxir.v1
 id: boss.new_car.roar
+# The car charges: full throttle, revs climbing, a chirp of the tyres as it bites.
+# Shaped on Jon's references (untracked/reference-sounds/new-car-boss, docs/references.md).
 duration_ms: 1350
 render:
   sample_rate: 48000
   channels: 2
-  seed: 51004
+  seed: 51005
   buffer_size: 128
 layers:
-- name: first_block
-  kind: synth_tone
-  waveform: pulse
-  frequency_hz:
-    points:
+- name: engine
+  kind: noise_burst
+  mode: engine
+  gain_db: 0
+  start_ms: 0
+  duration_ms: 1350
+  pan: 0.0
+  envelope:
+    attack_ms: 10
+    hold_ms: 1220
+    release_ms: 120
+  seed: 51005
+  engine:
+    rpm:
     - - 0
-      - 150
-    - - 0.15
-      - 165
+      - 1500
+    - - 0.5
+      - 2600
     - - 1
-      - 232
-  gain_db: -8
-  start_ms: 0
-  duration_ms: 700
-  pan: 0.0
-  pulse_width: 0.28
-  harmonics:
-  - ratio: 1
-    gain_db: 0
-  - ratio: 2
-    gain_db: -4
-  - ratio: 0.5
-    gain_db: -6
-  tremolo:
-    rate_hz: 34.0
-    depth: 0.55
-  noise_amount: 0.12
-  stereo_spread_cents: 8
-  envelope:
-    attack_ms: 15
-    hold_ms: 540
-    release_ms: 140
-  effects:
-  - effect: lowpass
-    cutoff_hz: 1900
-  - effect: soft_clip
-    drive: 0.7
-    mix: 0.5
-- name: first_exhaust
-  kind: noise_burst
-  mode: burst
-  color: brown
-  gain_db: -14
-  start_ms: 0
-  duration_ms: 700
-  pan: 0.0
-  envelope:
-    attack_ms: 25
-    hold_ms: 520
-    release_ms: 150
-  effects:
-  - effect: bandpass
-    center_hz: 260
-    q: 0.6
-  - effect: lowpass
-    cutoff_hz: 1200
-- name: second_block
-  kind: synth_tone
-  waveform: pulse
-  frequency_hz:
-    points:
+      - 2850
+    throttle:
     - - 0
-      - 168
+      - 1
     - - 1
-      - 238
-  gain_db: -9
-  start_ms: 640
-  duration_ms: 700
-  pan: 0.0
-  pulse_width: 0.28
-  harmonics:
-  - ratio: 1
-    gain_db: 0
-  - ratio: 2
-    gain_db: -4
-  - ratio: 0.5
-    gain_db: -6
-  tremolo:
-    rate_hz: 34.0
-    depth: 0.55
-  noise_amount: 0.12
-  stereo_spread_cents: 8
-  envelope:
-    attack_ms: 15
-    hold_ms: 540
-    release_ms: 140
-  effects:
-  - effect: lowpass
-    cutoff_hz: 1900
-  - effect: soft_clip
-    drive: 0.7
-    mix: 0.5
-- name: second_exhaust
+      - 1
+    cylinders: 8
+    lope: 0.25
+    rasp: 0.35
+    pipe_hz: 115
+    growl: 0.8
+    bright_hz: 2200
+- name: chirp
   kind: noise_burst
-  mode: burst
-  color: brown
-  gain_db: -15
-  start_ms: 640
-  duration_ms: 700
-  pan: 0.0
-  envelope:
-    attack_ms: 25
-    hold_ms: 520
-    release_ms: 150
-  effects:
-  - effect: bandpass
-    center_hz: 260
-    q: 0.6
-  - effect: lowpass
-    cutoff_hz: 1200
-- name: launch_chirp
-  kind: noise_burst
-  mode: scrape
-  color: pink
-  gain_db: -18
+  mode: tire_squeal
+  gain_db: -10
   start_ms: 0
-  duration_ms: 180
+  duration_ms: 260
   pan: 0.0
   envelope:
-    attack_ms: 2
-    hold_ms: 60
-    release_ms: 110
-  effects:
-  - effect: bandpass
-    center_hz: 1900
-    q: 2.0
+    attack_ms: 10
+    hold_ms: 100
+    release_ms: 150
+  seed: 51015
+  squeal:
+    centre_hz: 760
+    spread_hz: 180
+    voices: 4
+    pitch:
+    - - 0
+      - 1.08
+    - - 1
+      - 0.95
+    wander_cents: 60
+    chatter_cents: 30
+    flutter: 0.6
+    second_db: 0
+    grit_db: -8
 postprocess:
 - effect: highpass
-  cutoff_hz: 35
+  cutoff_hz: 30
 - effect: lowpass
-  cutoff_hz: 5500
-- effect: deharsh
-  center_hz: 3200
-  amount: 0.2
-  q: 0.9
-- effect: soft_clip
-  drive: 0.6
-  mix: 0.35
+  cutoff_hz: 7000
 - effect: fade_edges
-  in_ms: 0.3
-  out_ms: 18
+  fade_in_ms: 0.3
+  fade_out_ms: 20
 - effect: normalize_peak
-  target_db: -6.0
-notes: 'A NEW CAR!: the charge. Full throttle up through first gear, a shift, then second; a tyre chirp at the launch.'
+  target_db: -6
+notes: 'A NEW CAR!: it charges. Full throttle with the revs climbing, and a chirp of the tyres.'

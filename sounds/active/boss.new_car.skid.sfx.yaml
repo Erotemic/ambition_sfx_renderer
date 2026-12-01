@@ -1,84 +1,64 @@
 schema: ambition.sfxir.v1
 id: boss.new_car.skid
+# A short skid as the car turns or spins out: lower, grittier tyres and a scrape.
+# Shaped on Jon's references (untracked/reference-sounds/new-car-boss, docs/references.md).
 duration_ms: 560
 render:
   sample_rate: 48000
   channels: 2
-  seed: 51006
+  seed: 51007
   buffer_size: 128
 layers:
-- name: turn_squeal
-  kind: synth_tone
-  waveform: triangle
-  frequency_hz:
-    points:
-    - - 0
-      - 1485.1999999999998
-    - - 0.2
-      - 1580.0
-    - - 1
-      - 1358.8
-  gain_db: -12
+- name: squeal
+  kind: noise_burst
+  mode: tire_squeal
+  gain_db: 0
   start_ms: 0
-  duration_ms: 520
+  duration_ms: 560
   pan: 0.0
-  vibrato:
-    rate_hz: 11.0
-    depth_cents: 70
-  tremolo:
-    rate_hz: 23.0
-    depth: 0.35
-  harmonics:
-  - ratio: 1
-    gain_db: 0
-  - ratio: 1.51
-    gain_db: -9
-  amplitude_points:
-  - - 0
-    - 0.3
-  - - 0.15
-    - 1.0
-  - - 0.75
-    - 0.85
-  - - 1
-    - 0.0
   envelope:
-    attack_ms: 10
-    hold_ms: 440
-    release_ms: 70
-- name: turn_rubber
+    attack_ms: 20
+    hold_ms: 280
+    release_ms: 260
+  seed: 51007
+  squeal:
+    centre_hz: 620
+    spread_hz: 220
+    voices: 4
+    pitch:
+    - - 0
+      - 1.0
+    - - 1
+      - 0.9
+    wander_cents: 90
+    chatter_cents: 40
+    flutter: 0.8
+    second_db: -3
+    grit_db: -6
+- name: scrape
   kind: noise_burst
   mode: scrape
-  color: pink
-  gain_db: -16
+  gain_db: -12
   start_ms: 0
-  duration_ms: 520
+  duration_ms: 500
   pan: 0.0
   envelope:
-    attack_ms: 15
-    hold_ms: 400
-    release_ms: 100
+    attack_ms: 10
+    hold_ms: 240
+    release_ms: 250
+  color: pink
   effects:
   - effect: bandpass
-    center_hz: 2300
-    q: 2.2
-  - effect: lowpass
-    cutoff_hz: 6000
+    center_hz: 1200
+    q: 0.6
 postprocess:
 - effect: highpass
-  cutoff_hz: 200
+  cutoff_hz: 150
 - effect: lowpass
-  cutoff_hz: 8000
-- effect: deharsh
-  center_hz: 3200
-  amount: 0.2
-  q: 0.9
-- effect: soft_clip
-  drive: 0.4
-  mix: 0.25
+  cutoff_hz: 6500
 - effect: fade_edges
-  in_ms: 0.3
-  out_ms: 18
+  fade_in_ms: 0.3
+  fade_out_ms: 20
 - effect: normalize_peak
-  target_db: -9.0
-notes: 'A NEW CAR!: the turn round after a brake, and the spin-out after a landing. A short tyre squeal.'
+  target_db: -6
+notes: 'A NEW CAR!: a skid. Gritty tyres and a scrape.'

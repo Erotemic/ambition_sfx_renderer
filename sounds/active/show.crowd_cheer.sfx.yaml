@@ -1,5 +1,7 @@
 schema: ambition.sfxir.v1
 id: show.crowd_cheer
+# The studio audience cheers: dense applause with a ragged level and a few "whoo"s over it.
+# Shaped on Jon's references (untracked/reference-sounds/new-car-boss, docs/references.md).
 duration_ms: 2300
 render:
   sample_rate: 48000
@@ -7,114 +9,79 @@ render:
   seed: 61006
   buffer_size: 128
 layers:
-- name: clap_0
+- name: claps
   kind: noise_burst
-  mode: grains
-  color: white
-  grain_count: 70
-  grain_decay_ms: 9
-  spread_ms: 2100
-  gain_db: -14
+  mode: applause
+  gain_db: 0
   start_ms: 0
-  duration_ms: 2200
-  pan: -0.45
+  duration_ms: 2300
+  pan: 0.0
   envelope:
-    attack_ms: 120
-    hold_ms: 1300
-    release_ms: 700
-  effects:
-  - effect: bandpass
-    center_hz: 2100
-    q: 0.6
-- name: clap_1
+    attack_ms: 30
+    hold_ms: 1800
+    release_ms: 470
+  seed: 61006
+  applause:
+    claps:
+    - - 0
+      - 30
+    - - 0.12
+      - 180
+    - - 0.75
+      - 160
+    - - 1
+      - 15
+    clap_lo_hz: 900
+    clap_hi_hz: 2600
+    bed_db: -14
+- name: whoo
   kind: noise_burst
-  mode: grains
-  color: white
-  grain_count: 70
-  grain_decay_ms: 9
-  spread_ms: 2100
-  gain_db: -14
-  start_ms: 40
-  duration_ms: 2200
-  pan: -0.15
-  envelope:
-    attack_ms: 120
-    hold_ms: 1300
-    release_ms: 700
-  effects:
-  - effect: bandpass
-    center_hz: 2400
-    q: 0.6
-- name: clap_2
-  kind: noise_burst
-  mode: grains
-  color: white
-  grain_count: 70
-  grain_decay_ms: 9
-  spread_ms: 2100
-  gain_db: -14
+  mode: crowd_voices
+  gain_db: -12
   start_ms: 80
-  duration_ms: 2200
-  pan: 0.15
+  duration_ms: 1400
+  pan: 0.0
   envelope:
     attack_ms: 120
-    hold_ms: 1300
-    release_ms: 700
-  effects:
-  - effect: bandpass
-    center_hz: 2700
-    q: 0.6
-- name: clap_3
-  kind: noise_burst
-  mode: grains
-  color: white
-  grain_count: 70
-  grain_decay_ms: 9
-  spread_ms: 2100
-  gain_db: -14
-  start_ms: 120
-  duration_ms: 2200
-  pan: 0.45
-  envelope:
-    attack_ms: 120
-    hold_ms: 1300
-    release_ms: 700
-  effects:
-  - effect: bandpass
-    center_hz: 3000
-    q: 0.6
-- name: yeah
-  kind: noise_burst
-  mode: burst
-  color: brown
-  gain_db: -15
-  start_ms: 0
-  duration_ms: 1500
-  envelope:
-    attack_ms: 80
-    hold_ms: 500
-    release_ms: 900
-  effects:
-  - effect: bandpass
-    center_hz: 650
-    q: 0.5
+    hold_ms: 680
+    release_ms: 600
+  seed: 61016
+  crowd:
+    voices: 8
+    f0_lo_hz: 220
+    f0_hi_hz: 420
+    contour:
+    - - 0
+      - -2
+    - - 0.35
+      - 3
+    - - 1
+      - 1
+    vowel:
+    - - 400
+      - 90
+    - - 900
+      - 110
+    - - 2400
+      - 160
+    vowel_end:
+    - - 330
+      - 80
+    - - 800
+      - 100
+    - - 2300
+      - 150
+    spread_s: 0.2
+    vibrato_cents: 30
+    breath: 0.1
 postprocess:
 - effect: highpass
-  cutoff_hz: 120
+  cutoff_hz: 200
 - effect: lowpass
   cutoff_hz: 9000
-- effect: reverb
-  room_size: 0.5
-  damping: 0.55
-  wet_level: 0.16
-  dry_level: 0.84
-  width: 0.9
-- effect: soft_clip
-  drive: 0.3
-  mix: 0.2
 - effect: fade_edges
-  in_ms: 0.3
-  out_ms: 20
+  fade_in_ms: 0.3
+  fade_out_ms: 20
 - effect: normalize_peak
-  target_db: -8.0
-notes: The studio audience cheers and claps for A NEW CAR.
+  target_db: -6
+notes: 'The crowd cheers: applause and a few whoops.'
