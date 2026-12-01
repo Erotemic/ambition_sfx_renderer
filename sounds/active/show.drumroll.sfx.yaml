@@ -1,0 +1,1581 @@
+schema: ambition.sfxir.v1
+id: show.drumroll
+duration_ms: 2720
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 61001
+  buffer_size: 128
+layers:
+- name: stroke_0
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -30.53
+  start_ms: 0.0
+  duration_ms: 70
+  pan: 0.18
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_0
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -36.53
+  start_ms: 0.0
+  duration_ms: 50
+  pan: 0.18
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_1
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -29.47
+  start_ms: 51.4
+  duration_ms: 70
+  pan: -0.18
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_1
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -35.47
+  start_ms: 51.4
+  duration_ms: 50
+  pan: -0.18
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_2
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -29.7
+  start_ms: 101.8
+  duration_ms: 70
+  pan: 0.18
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -35.7
+  start_ms: 101.8
+  duration_ms: 50
+  pan: 0.18
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_3
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -30.98
+  start_ms: 155.7
+  duration_ms: 70
+  pan: -0.17
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_3
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -36.98
+  start_ms: 155.7
+  duration_ms: 50
+  pan: -0.17
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_4
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -30.85
+  start_ms: 211.4
+  duration_ms: 70
+  pan: 0.17
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_4
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -36.85
+  start_ms: 211.4
+  duration_ms: 50
+  pan: 0.17
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_5
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -30.55
+  start_ms: 266.1
+  duration_ms: 70
+  pan: -0.17
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_5
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -36.55
+  start_ms: 266.1
+  duration_ms: 50
+  pan: -0.17
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_6
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -29.28
+  start_ms: 316.8
+  duration_ms: 70
+  pan: 0.17
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_6
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -35.28
+  start_ms: 316.8
+  duration_ms: 50
+  pan: 0.17
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_7
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -29.93
+  start_ms: 376.3
+  duration_ms: 70
+  pan: -0.17
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_7
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -35.93
+  start_ms: 376.3
+  duration_ms: 50
+  pan: -0.17
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_8
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -28.18
+  start_ms: 428.5
+  duration_ms: 70
+  pan: 0.17
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_8
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -34.18
+  start_ms: 428.5
+  duration_ms: 50
+  pan: 0.17
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_9
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -28.03
+  start_ms: 489.4
+  duration_ms: 70
+  pan: -0.16
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_9
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -34.03
+  start_ms: 489.4
+  duration_ms: 50
+  pan: -0.16
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_10
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -26.56
+  start_ms: 543.7
+  duration_ms: 70
+  pan: 0.16
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_10
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -32.56
+  start_ms: 543.7
+  duration_ms: 50
+  pan: 0.16
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_11
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -26.65
+  start_ms: 593.9
+  duration_ms: 70
+  pan: -0.16
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_11
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -32.65
+  start_ms: 593.9
+  duration_ms: 50
+  pan: -0.16
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_12
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -28.5
+  start_ms: 646.9
+  duration_ms: 70
+  pan: 0.16
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_12
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -34.5
+  start_ms: 646.9
+  duration_ms: 50
+  pan: 0.16
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_13
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -27.72
+  start_ms: 697.9
+  duration_ms: 70
+  pan: -0.16
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_13
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -33.72
+  start_ms: 697.9
+  duration_ms: 50
+  pan: -0.16
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_14
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -27.76
+  start_ms: 757.2
+  duration_ms: 70
+  pan: 0.15
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_14
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -33.76
+  start_ms: 757.2
+  duration_ms: 50
+  pan: 0.15
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_15
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -26.04
+  start_ms: 813.7
+  duration_ms: 70
+  pan: -0.15
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_15
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -32.04
+  start_ms: 813.7
+  duration_ms: 50
+  pan: -0.15
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_16
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -25.98
+  start_ms: 867.8
+  duration_ms: 70
+  pan: 0.15
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_16
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -31.98
+  start_ms: 867.8
+  duration_ms: 50
+  pan: 0.15
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_17
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -27.13
+  start_ms: 918.1
+  duration_ms: 70
+  pan: -0.15
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_17
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -33.13
+  start_ms: 918.1
+  duration_ms: 50
+  pan: -0.15
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_18
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -24.93
+  start_ms: 970.1
+  duration_ms: 70
+  pan: 0.15
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_18
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -30.93
+  start_ms: 970.1
+  duration_ms: 50
+  pan: 0.15
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_19
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -25.67
+  start_ms: 1024.8
+  duration_ms: 70
+  pan: -0.14
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_19
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -31.67
+  start_ms: 1024.8
+  duration_ms: 50
+  pan: -0.14
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_20
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -24.87
+  start_ms: 1081.4
+  duration_ms: 70
+  pan: 0.14
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_20
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -30.87
+  start_ms: 1081.4
+  duration_ms: 50
+  pan: 0.14
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_21
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -23.48
+  start_ms: 1134.5
+  duration_ms: 70
+  pan: -0.14
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_21
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -29.48
+  start_ms: 1134.5
+  duration_ms: 50
+  pan: -0.14
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_22
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -24.72
+  start_ms: 1192.5
+  duration_ms: 70
+  pan: 0.14
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_22
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -30.72
+  start_ms: 1192.5
+  duration_ms: 50
+  pan: 0.14
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_23
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -23.48
+  start_ms: 1248.9
+  duration_ms: 70
+  pan: -0.14
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_23
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -29.48
+  start_ms: 1248.9
+  duration_ms: 50
+  pan: -0.14
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_24
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -22.42
+  start_ms: 1309.0
+  duration_ms: 70
+  pan: 0.13
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_24
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -28.42
+  start_ms: 1309.0
+  duration_ms: 50
+  pan: 0.13
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_25
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -21.28
+  start_ms: 1362.0
+  duration_ms: 70
+  pan: -0.13
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_25
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -27.28
+  start_ms: 1362.0
+  duration_ms: 50
+  pan: -0.13
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_26
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -22.58
+  start_ms: 1413.0
+  duration_ms: 70
+  pan: 0.13
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_26
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -28.58
+  start_ms: 1413.0
+  duration_ms: 50
+  pan: 0.13
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_27
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -22.93
+  start_ms: 1471.6
+  duration_ms: 70
+  pan: -0.13
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_27
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -28.93
+  start_ms: 1471.6
+  duration_ms: 50
+  pan: -0.13
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_28
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -22.84
+  start_ms: 1527.0
+  duration_ms: 70
+  pan: 0.13
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_28
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -28.84
+  start_ms: 1527.0
+  duration_ms: 50
+  pan: 0.13
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_29
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -20.21
+  start_ms: 1584.6
+  duration_ms: 70
+  pan: -0.13
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_29
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -26.21
+  start_ms: 1584.6
+  duration_ms: 50
+  pan: -0.13
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_30
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -19.42
+  start_ms: 1641.0
+  duration_ms: 70
+  pan: 0.12
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_30
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -25.42
+  start_ms: 1641.0
+  duration_ms: 50
+  pan: 0.12
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_31
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -19.53
+  start_ms: 1694.3
+  duration_ms: 70
+  pan: -0.12
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_31
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -25.53
+  start_ms: 1694.3
+  duration_ms: 50
+  pan: -0.12
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_32
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -19.41
+  start_ms: 1751.0
+  duration_ms: 70
+  pan: 0.12
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_32
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -25.41
+  start_ms: 1751.0
+  duration_ms: 50
+  pan: 0.12
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_33
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -18.17
+  start_ms: 1806.1
+  duration_ms: 70
+  pan: -0.12
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_33
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -24.17
+  start_ms: 1806.1
+  duration_ms: 50
+  pan: -0.12
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_34
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -18.76
+  start_ms: 1867.0
+  duration_ms: 70
+  pan: 0.12
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_34
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -24.76
+  start_ms: 1867.0
+  duration_ms: 50
+  pan: 0.12
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_35
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -19.51
+  start_ms: 1924.5
+  duration_ms: 70
+  pan: -0.11
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_35
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -25.51
+  start_ms: 1924.5
+  duration_ms: 50
+  pan: -0.11
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_36
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -17.24
+  start_ms: 1982.5
+  duration_ms: 70
+  pan: 0.11
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_36
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -23.24
+  start_ms: 1982.5
+  duration_ms: 50
+  pan: 0.11
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_37
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -16.18
+  start_ms: 2043.9
+  duration_ms: 70
+  pan: -0.11
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_37
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -22.18
+  start_ms: 2043.9
+  duration_ms: 50
+  pan: -0.11
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_38
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -17.02
+  start_ms: 2096.9
+  duration_ms: 70
+  pan: 0.11
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_38
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -23.02
+  start_ms: 2096.9
+  duration_ms: 50
+  pan: 0.11
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_39
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -17.6
+  start_ms: 2154.5
+  duration_ms: 70
+  pan: -0.11
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_39
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -23.6
+  start_ms: 2154.5
+  duration_ms: 50
+  pan: -0.11
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_40
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -16.66
+  start_ms: 2209.6
+  duration_ms: 70
+  pan: 0.1
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_40
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -22.66
+  start_ms: 2209.6
+  duration_ms: 50
+  pan: 0.1
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_41
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -16.53
+  start_ms: 2260.5
+  duration_ms: 70
+  pan: -0.1
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_41
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -22.53
+  start_ms: 2260.5
+  duration_ms: 50
+  pan: -0.1
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_42
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -15.77
+  start_ms: 2319.3
+  duration_ms: 70
+  pan: 0.1
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_42
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -21.77
+  start_ms: 2319.3
+  duration_ms: 50
+  pan: 0.1
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_43
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -14.5
+  start_ms: 2371.8
+  duration_ms: 70
+  pan: -0.1
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_43
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -20.5
+  start_ms: 2371.8
+  duration_ms: 50
+  pan: -0.1
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_44
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -14.87
+  start_ms: 2431.8
+  duration_ms: 70
+  pan: 0.1
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_44
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -20.87
+  start_ms: 2431.8
+  duration_ms: 50
+  pan: 0.1
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_45
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -12.94
+  start_ms: 2486.8
+  duration_ms: 70
+  pan: -0.09
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_45
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -18.94
+  start_ms: 2486.8
+  duration_ms: 50
+  pan: -0.09
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+- name: stroke_46
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -11.55
+  start_ms: 2546.9
+  duration_ms: 70
+  pan: 0.09
+  envelope:
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 55
+  effects:
+  - effect: bandpass
+    center_hz: 3200
+    q: 0.7
+- name: shell_46
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 230
+    - - 1
+      - 180
+  gain_db: -17.55
+  start_ms: 2546.9
+  duration_ms: 50
+  pan: 0.09
+  envelope:
+    attack_ms: 1
+    hold_ms: 3
+    release_ms: 40
+postprocess:
+- effect: highpass
+  cutoff_hz: 90
+- effect: lowpass
+  cutoff_hz: 9000
+- effect: reverb
+  room_size: 0.35
+  damping: 0.55
+  wet_level: 0.12
+  dry_level: 0.88
+  width: 0.9
+- effect: soft_clip
+  drive: 0.3
+  mix: 0.2
+- effect: fade_edges
+  in_ms: 0.3
+  out_ms: 20
+- effect: normalize_peak
+  target_db: -7.0
+notes: 'Game show drum roll: a snare roll that swells for 2.6 s. The reveal sting
+  follows it.'

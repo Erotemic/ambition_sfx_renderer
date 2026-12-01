@@ -1,0 +1,205 @@
+schema: ambition.sfxir.v1
+id: show.sad_trombone
+duration_ms: 2550
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 61003
+  buffer_size: 128
+layers:
+- name: wah_0
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 276.04040000000003
+    - - 0.12
+      - 293.66
+    - - 0.85
+      - 293.66
+    - - 1
+      - 290.7234
+  gain_db: -9
+  start_ms: 0
+  duration_ms: 380
+  stereo_spread_cents: 5
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -5
+  - ratio: 3
+    gain_db: -10
+  amplitude_points:
+  - - 0
+    - 0.25
+  - - 0.2
+    - 1.0
+  - - 0.75
+    - 0.85
+  - - 1
+    - 0.2
+  envelope:
+    attack_ms: 25
+    hold_ms: 240
+    release_ms: 110
+  effects:
+  - effect: lowpass
+    cutoff_hz: 1500
+  - effect: bandpass
+    center_hz: 700
+    q: 0.5
+- name: wah_1
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 260.5492
+    - - 0.12
+      - 277.18
+    - - 0.85
+      - 277.18
+    - - 1
+      - 274.4082
+  gain_db: -9
+  start_ms: 440
+  duration_ms: 380
+  stereo_spread_cents: 5
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -5
+  - ratio: 3
+    gain_db: -10
+  amplitude_points:
+  - - 0
+    - 0.25
+  - - 0.2
+    - 1.0
+  - - 0.75
+    - 0.85
+  - - 1
+    - 0.2
+  envelope:
+    attack_ms: 25
+    hold_ms: 240
+    release_ms: 110
+  effects:
+  - effect: lowpass
+    cutoff_hz: 1500
+  - effect: bandpass
+    center_hz: 700
+    q: 0.5
+- name: wah_2
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 245.9322
+    - - 0.12
+      - 261.63
+    - - 0.85
+      - 261.63
+    - - 1
+      - 259.0137
+  gain_db: -9
+  start_ms: 880
+  duration_ms: 380
+  stereo_spread_cents: 5
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -5
+  - ratio: 3
+    gain_db: -10
+  amplitude_points:
+  - - 0
+    - 0.25
+  - - 0.2
+    - 1.0
+  - - 0.75
+    - 0.85
+  - - 1
+    - 0.2
+  envelope:
+    attack_ms: 25
+    hold_ms: 240
+    release_ms: 110
+  effects:
+  - effect: lowpass
+    cutoff_hz: 1500
+  - effect: bandpass
+    center_hz: 700
+    q: 0.5
+- name: wah_3
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 232.12359999999998
+    - - 0.12
+      - 246.94
+    - - 0.85
+      - 246.94
+    - - 1
+      - 229.6542
+  gain_db: -9
+  start_ms: 1320
+  duration_ms: 1150
+  stereo_spread_cents: 5
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -5
+  - ratio: 3
+    gain_db: -10
+  amplitude_points:
+  - - 0
+    - 0.25
+  - - 0.2
+    - 1.0
+  - - 0.75
+    - 0.85
+  - - 1
+    - 0.2
+  envelope:
+    attack_ms: 25
+    hold_ms: 1010
+    release_ms: 110
+  effects:
+  - effect: lowpass
+    cutoff_hz: 1500
+  - effect: bandpass
+    center_hz: 700
+    q: 0.5
+  vibrato:
+    rate_hz: 5.5
+    depth_cents: 38
+postprocess:
+- effect: highpass
+  cutoff_hz: 80
+- effect: lowpass
+  cutoff_hz: 4200
+- effect: reverb
+  room_size: 0.3
+  damping: 0.55
+  wet_level: 0.1
+  dry_level: 0.9
+  width: 0.9
+- effect: soft_clip
+  drive: 0.3
+  mix: 0.2
+- effect: fade_edges
+  in_ms: 0.3
+  out_ms: 20
+- effect: normalize_peak
+  target_db: -6.5
+notes: 'Wah, wah, wah, wahhhh: the loser''s muted trombone. A goat behind the contestant''s
+  door.'

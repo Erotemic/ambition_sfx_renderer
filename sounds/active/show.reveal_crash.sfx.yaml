@@ -1,0 +1,152 @@
+schema: ambition.sfxir.v1
+id: show.reveal_crash
+duration_ms: 1600
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 61002
+  buffer_size: 128
+layers:
+- name: crash
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -12
+  start_ms: 0
+  duration_ms: 1500
+  envelope:
+    attack_ms: 2
+    hold_ms: 20
+    release_ms: 1400
+  effects:
+  - effect: highpass
+    cutoff_hz: 4200
+- name: kick
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 120
+    - - 1
+      - 48
+  gain_db: -6
+  start_ms: 0
+  duration_ms: 260
+  envelope:
+    attack_ms: 1
+    hold_ms: 20
+    release_ms: 220
+- name: brass_0
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 253.78109999999998
+    - - 0.06
+      - 261.63
+    - - 1
+      - 261.63
+  gain_db: -15
+  start_ms: 0
+  duration_ms: 620
+  pan: -0.3
+  stereo_spread_cents: 8
+  envelope:
+    attack_ms: 8
+    hold_ms: 260
+    release_ms: 330
+  effects:
+  - effect: lowpass
+    cutoff_hz: 2600
+- name: brass_1
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 319.74109999999996
+    - - 0.06
+      - 329.63
+    - - 1
+      - 329.63
+  gain_db: -15
+  start_ms: 0
+  duration_ms: 620
+  pan: -0.1
+  stereo_spread_cents: 8
+  envelope:
+    attack_ms: 8
+    hold_ms: 260
+    release_ms: 330
+  effects:
+  - effect: lowpass
+    cutoff_hz: 2600
+- name: brass_2
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 380.24
+    - - 0.06
+      - 392.0
+    - - 1
+      - 392.0
+  gain_db: -15
+  start_ms: 0
+  duration_ms: 620
+  pan: 0.1
+  stereo_spread_cents: 8
+  envelope:
+    attack_ms: 8
+    hold_ms: 260
+    release_ms: 330
+  effects:
+  - effect: lowpass
+    cutoff_hz: 2600
+- name: brass_3
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 507.5525
+    - - 0.06
+      - 523.25
+    - - 1
+      - 523.25
+  gain_db: -15
+  start_ms: 0
+  duration_ms: 620
+  pan: 0.3
+  stereo_spread_cents: 8
+  envelope:
+    attack_ms: 8
+    hold_ms: 260
+    release_ms: 330
+  effects:
+  - effect: lowpass
+    cutoff_hz: 2600
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+- effect: lowpass
+  cutoff_hz: 12000
+- effect: reverb
+  room_size: 0.4
+  damping: 0.55
+  wet_level: 0.14
+  dry_level: 0.86
+  width: 0.9
+- effect: soft_clip
+  drive: 0.3
+  mix: 0.2
+- effect: fade_edges
+  in_ms: 0.3
+  out_ms: 20
+- effect: normalize_peak
+  target_db: -5.5
+notes: 'The end of a drum roll: a cymbal crash, a kick and a brass chord. The door
+  opens on it.'

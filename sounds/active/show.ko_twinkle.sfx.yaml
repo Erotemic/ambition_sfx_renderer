@@ -1,0 +1,102 @@
+schema: ambition.sfxir.v1
+id: show.ko_twinkle
+duration_ms: 800
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 61008
+  buffer_size: 128
+layers:
+- name: ping_0
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 1568.0
+  gain_db: -12
+  start_ms: 0
+  duration_ms: 420
+  pan: -0.4
+  envelope:
+    attack_ms: 1
+    hold_ms: 10
+    release_ms: 400
+- name: ping_1
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 2093.0
+  gain_db: -13
+  start_ms: 60
+  duration_ms: 420
+  pan: -0.2
+  envelope:
+    attack_ms: 1
+    hold_ms: 10
+    release_ms: 400
+- name: ping_2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 2637.0
+  gain_db: -14
+  start_ms: 120
+  duration_ms: 420
+  pan: 0.0
+  envelope:
+    attack_ms: 1
+    hold_ms: 10
+    release_ms: 400
+- name: ping_3
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 3136.0
+  gain_db: -15
+  start_ms: 180
+  duration_ms: 420
+  pan: 0.2
+  envelope:
+    attack_ms: 1
+    hold_ms: 10
+    release_ms: 400
+- name: ping_4
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 4186.0
+  gain_db: -16
+  start_ms: 240
+  duration_ms: 420
+  pan: 0.4
+  envelope:
+    attack_ms: 1
+    hold_ms: 10
+    release_ms: 400
+- name: whoosh
+  kind: noise_burst
+  mode: air_sweep
+  color: pink
+  gain_db: -18
+  start_ms: 0
+  duration_ms: 380
+  start_hz: 900
+  end_hz: 5200
+  envelope:
+    attack_ms: 10
+    hold_ms: 120
+    release_ms: 240
+postprocess:
+- effect: highpass
+  cutoff_hz: 200
+- effect: lowpass
+  cutoff_hz: 12000
+- effect: reverb
+  room_size: 0.3
+  damping: 0.55
+  wet_level: 0.12
+  dry_level: 0.88
+  width: 0.9
+- effect: soft_clip
+  drive: 0.3
+  mix: 0.2
+- effect: fade_edges
+  in_ms: 0.3
+  out_ms: 20
+- effect: normalize_peak
+  target_db: -8.0
+notes: 'Knocked clean out of the scene: a whoosh and a twinkle as the body leaves.'

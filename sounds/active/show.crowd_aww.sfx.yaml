@@ -1,0 +1,240 @@
+schema: ambition.sfxir.v1
+id: show.crowd_aww
+duration_ms: 1400
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 61007
+  buffer_size: 128
+layers:
+- name: voice_0
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 282.2855464211782
+    - - 0.3
+      - 294.0474441887273
+    - - 1
+      - 192.8951233878051
+  gain_db: -20
+  start_ms: 50
+  duration_ms: 1250
+  pan: 0.42
+  vibrato:
+    rate_hz: 5.19847510514966
+    depth_cents: 18
+  envelope:
+    attack_ms: 140
+    hold_ms: 600
+    release_ms: 450
+  effects:
+  - effect: lowpass
+    cutoff_hz: 1100
+  - effect: bandpass
+    center_hz: 700
+    q: 0.6
+- name: voice_1
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 288.94095276747254
+    - - 0.3
+      - 300.9801591327839
+    - - 1
+      - 197.44298439110622
+  gain_db: -20
+  start_ms: 52
+  duration_ms: 1250
+  pan: -0.32
+  vibrato:
+    rate_hz: 5.267862958562708
+    depth_cents: 18
+  envelope:
+    attack_ms: 140
+    hold_ms: 600
+    release_ms: 450
+  effects:
+  - effect: lowpass
+    cutoff_hz: 1100
+  - effect: bandpass
+    center_hz: 700
+    q: 0.6
+- name: voice_2
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 303.5859264260162
+    - - 0.3
+      - 316.2353400271002
+    - - 1
+      - 207.45038305777774
+  gain_db: -20
+  start_ms: 71
+  duration_ms: 1250
+  pan: -0.41
+  vibrato:
+    rate_hz: 4.955101893936789
+    depth_cents: 18
+  envelope:
+    attack_ms: 140
+    hold_ms: 600
+    release_ms: 450
+  effects:
+  - effect: lowpass
+    cutoff_hz: 1100
+  - effect: bandpass
+    center_hz: 700
+    q: 0.6
+- name: voice_3
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 238.88046449902072
+    - - 0.3
+      - 248.83381718647993
+    - - 1
+      - 163.2349840743308
+  gain_db: -20
+  start_ms: 72
+  duration_ms: 1250
+  pan: 0.19
+  vibrato:
+    rate_hz: 4.562820504554769
+    depth_cents: 18
+  envelope:
+    attack_ms: 140
+    hold_ms: 600
+    release_ms: 450
+  effects:
+  - effect: lowpass
+    cutoff_hz: 1100
+  - effect: bandpass
+    center_hz: 700
+    q: 0.6
+- name: voice_4
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 345.86321049585337
+    - - 0.3
+      - 360.2741775998473
+    - - 1
+      - 236.33986050549981
+  gain_db: -20
+  start_ms: 86
+  duration_ms: 1250
+  pan: 0.15
+  vibrato:
+    rate_hz: 5.423344056867856
+    depth_cents: 18
+  envelope:
+    attack_ms: 140
+    hold_ms: 600
+    release_ms: 450
+  effects:
+  - effect: lowpass
+    cutoff_hz: 1100
+  - effect: bandpass
+    center_hz: 700
+    q: 0.6
+- name: voice_5
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 246.89929141681947
+    - - 0.3
+      - 257.1867618925203
+    - - 1
+      - 168.7145158014933
+  gain_db: -20
+  start_ms: 1
+  duration_ms: 1250
+  pan: 0.03
+  vibrato:
+    rate_hz: 4.589326657753283
+    depth_cents: 18
+  envelope:
+    attack_ms: 140
+    hold_ms: 600
+    release_ms: 450
+  effects:
+  - effect: lowpass
+    cutoff_hz: 1100
+  - effect: bandpass
+    center_hz: 700
+    q: 0.6
+- name: voice_6
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 250.82499153575148
+    - - 0.3
+      - 261.2760328497411
+    - - 1
+      - 171.39707754943018
+  gain_db: -20
+  start_ms: 21
+  duration_ms: 1250
+  pan: -0.47
+  vibrato:
+    rate_hz: 5.195901691834926
+    depth_cents: 18
+  envelope:
+    attack_ms: 140
+    hold_ms: 600
+    release_ms: 450
+  effects:
+  - effect: lowpass
+    cutoff_hz: 1100
+  - effect: bandpass
+    center_hz: 700
+    q: 0.6
+- name: breath
+  kind: noise_burst
+  mode: burst
+  color: pink
+  gain_db: -26
+  start_ms: 0
+  duration_ms: 1200
+  envelope:
+    attack_ms: 150
+    hold_ms: 500
+    release_ms: 500
+  effects:
+  - effect: bandpass
+    center_hz: 900
+    q: 0.5
+postprocess:
+- effect: highpass
+  cutoff_hz: 100
+- effect: lowpass
+  cutoff_hz: 5000
+- effect: reverb
+  room_size: 0.45
+  damping: 0.55
+  wet_level: 0.15
+  dry_level: 0.85
+  width: 0.9
+- effect: soft_clip
+  drive: 0.3
+  mix: 0.2
+- effect: fade_edges
+  in_ms: 0.3
+  out_ms: 20
+- effect: normalize_peak
+  target_db: -9.0
+notes: The studio audience goes awww for the contestant who found a goat.
