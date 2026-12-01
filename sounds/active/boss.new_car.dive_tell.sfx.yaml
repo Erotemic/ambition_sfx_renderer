@@ -1,0 +1,94 @@
+schema: ambition.sfxir.v1
+id: boss.new_car.dive_tell
+# The tell of the dive: a falling-bomb whistle over the engine's roar, so the
+# ear says "down from above" where the portal jump's honk says "across".
+duration_ms: 1100
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 51031
+  buffer_size: 128
+layers:
+- name: whistle
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 2100
+    - - 0.85
+      - 720
+    - - 1
+      - 640
+  gain_db: -8
+  start_ms: 0
+  duration_ms: 1050
+  pan: 0.0
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -22
+  vibrato:
+    rate_hz: 9.0
+    depth_cents: 12
+  envelope:
+    attack_ms: 40
+    hold_ms: 880
+    release_ms: 130
+- name: fall_air
+  kind: noise_burst
+  mode: scrape
+  color: pink
+  gain_db: -30
+  start_ms: 0
+  duration_ms: 1000
+  pan: 0.0
+  envelope:
+    attack_ms: 60
+    hold_ms: 800
+    release_ms: 140
+  effects:
+  - effect: bandpass
+    center_hz: 1400
+    q: 0.7
+- name: engine
+  kind: noise_burst
+  mode: engine
+  gain_db: -9
+  start_ms: 0
+  duration_ms: 1100
+  pan: 0.0
+  envelope:
+    attack_ms: 30
+    hold_ms: 900
+    release_ms: 170
+  seed: 51031
+  engine:
+    rpm:
+    - - 0
+      - 1400
+    - - 1
+      - 2600
+    throttle:
+    - - 0
+      - 0.8
+    - - 1
+      - 1
+    cylinders: 8
+    lope: 0.2
+    rasp: 0.3
+    pipe_hz: 105
+    growl: 0.5
+    bright_hz: 1600
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+- effect: lowpass
+  cutoff_hz: 7000
+- effect: fade_edges
+  fade_in_ms: 0.3
+  fade_out_ms: 25
+- effect: normalize_peak
+  target_db: -6
+notes: 'A NEW CAR!: the tell of the dive out of the ceiling. A falling whistle, high to low, over its engine.'
