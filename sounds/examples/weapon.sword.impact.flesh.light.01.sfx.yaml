@@ -1,0 +1,212 @@
+schema: ambition.sfxir.v1
+id: weapon.sword.impact.flesh.light.01
+duration_ms: 355
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 821848
+  buffer_size: 128
+  safety_lowpass_hz: 13500
+  final_peak_db: -4.0
+  deharsh_amount: 0.0
+  safety_clip_mix: 0.0
+layers:
+- name: fitted_contact
+  kind: noise_burst
+  mode: modal_foley
+  modes:
+  - onset_ms: 61.05594
+    attack_ms: 32.51404
+    decay_ms: 76.33614
+    start_hz: 49.06539
+    end_hz: 40.69694
+    sweep_ms: 64.57386
+    bandwidth_hz: 3.30425
+    power: 7.04092
+  - onset_ms: 125.0
+    attack_ms: 22.67035
+    decay_ms: 64.79714
+    start_hz: 64.17006
+    end_hz: 60.62301
+    sweep_ms: 67.33597
+    bandwidth_hz: 4.91595
+    power: 2.23103
+  - onset_ms: 61.61747
+    attack_ms: 24.87556
+    decay_ms: 15.98146
+    start_hz: 71.98558
+    end_hz: 84.60233
+    sweep_ms: 64.48505
+    bandwidth_hz: 26.97724
+    power: 16.07501
+  - onset_ms: 0.88544
+    attack_ms: 15.58545
+    decay_ms: 124.5074
+    start_hz: 4942.67933
+    end_hz: 4590.67307
+    sweep_ms: 64.99931
+    bandwidth_hz: 2327.88784
+    power: 0.70289
+  - onset_ms: -7.21737
+    attack_ms: 10.70493
+    decay_ms: 28.17802
+    start_hz: 75.0
+    end_hz: 62.89093
+    sweep_ms: 65.53129
+    bandwidth_hz: 24.63383
+    power: 0.74287
+  - onset_ms: 71.96268
+    attack_ms: 16.29308
+    decay_ms: 18.87643
+    start_hz: 67.5
+    end_hz: 110.94219
+    sweep_ms: 63.4267
+    bandwidth_hz: 4.88759
+    power: 7.12214
+  - onset_ms: 76.18617
+    attack_ms: 8.57745
+    decay_ms: 14.59872
+    start_hz: 52.16179
+    end_hz: 46.41004
+    sweep_ms: 64.93657
+    bandwidth_hz: 4.94014
+    power: 0.23552
+  - onset_ms: -2.97765
+    attack_ms: 11.61424
+    decay_ms: 104.31768
+    start_hz: 6841.07797
+    end_hz: 6630.06453
+    sweep_ms: 66.76061
+    bandwidth_hz: 228.70526
+    power: 0.30385
+  - onset_ms: 28.02123
+    attack_ms: 8.02579
+    decay_ms: 18.82007
+    start_hz: 44.99872
+    end_hz: 46.49148
+    sweep_ms: 65.00998
+    bandwidth_hz: 4.78543
+    power: 0.86642
+  - onset_ms: 12.45939
+    attack_ms: 16.33047
+    decay_ms: 57.14941
+    start_hz: 4440.60094
+    end_hz: 4068.29472
+    sweep_ms: 68.50202
+    bandwidth_hz: 117.76285
+    power: 0.30696
+  - onset_ms: 8.23356
+    attack_ms: 22.60558
+    decay_ms: 87.34681
+    start_hz: 480.0
+    end_hz: 517.5
+    sweep_ms: 64.83974
+    bandwidth_hz: 222.35113
+    power: 0.19426
+  - onset_ms: 56.34612
+    attack_ms: 8.25799
+    decay_ms: 15.72635
+    start_hz: 6845.72082
+    end_hz: 5370.74972
+    sweep_ms: 63.79953
+    bandwidth_hz: 127.69957
+    power: 0.4226
+  - onset_ms: -2.42861
+    attack_ms: 22.71624
+    decay_ms: 166.76951
+    start_hz: 10654.35495
+    end_hz: 10785.59354
+    sweep_ms: 64.79849
+    bandwidth_hz: 717.72252
+    power: 0.19004
+  - onset_ms: 125.0
+    attack_ms: 21.26827
+    decay_ms: 69.01438
+    start_hz: 72.16401
+    end_hz: 75.76097
+    sweep_ms: 64.89725
+    bandwidth_hz: 5.02142
+    power: 0.01708
+  - onset_ms: 2.54781
+    attack_ms: 9.04365
+    decay_ms: 14.699
+    start_hz: 120.52187
+    end_hz: 117.78812
+    sweep_ms: 65.00081
+    bandwidth_hz: 4.94228
+    power: 0.13042
+  - onset_ms: 13.3488
+    attack_ms: 19.55423
+    decay_ms: 12.55064
+    start_hz: 2687.56537
+    end_hz: 2373.97375
+    sweep_ms: 64.75814
+    bandwidth_hz: 89.20121
+    power: 1.50258
+  - onset_ms: 92.0848
+    attack_ms: 2.9653
+    decay_ms: 14.46431
+    start_hz: 90.70524
+    end_hz: 100.57188
+    sweep_ms: 64.95128
+    bandwidth_hz: 4.95293
+    power: 0.07524
+  - onset_ms: 61.46507
+    attack_ms: 2.98542
+    decay_ms: 15.54143
+    start_hz: 4107.48531
+    end_hz: 3278.93375
+    sweep_ms: 64.07203
+    bandwidth_hz: 46.66915
+    power: 0.13344
+  - onset_ms: 52.90473
+    attack_ms: 19.48914
+    decay_ms: 16.99753
+    start_hz: 7399.90114
+    end_hz: 5936.41291
+    sweep_ms: 65.60878
+    bandwidth_hz: 111.3297
+    power: 0.52674
+  - onset_ms: 21.87153
+    attack_ms: 7.84868
+    decay_ms: 17.18992
+    start_hz: 7050.04326
+    end_hz: 7180.77394
+    sweep_ms: 64.85495
+    bandwidth_hz: 43.47548
+    power: 0.56578
+  amplitude_curve:
+  - - 0.0
+    - 0.96874
+  - - 15.0
+    - 0.88317
+  - - 36.0
+    - 0.98431
+  - - 60.0
+    - 0.76331
+  - - 90.0
+    - 1.09013
+  - - 120.0
+    - 0.78089
+  - - 159.0
+    - 0.86457
+  - - 201.0
+    - 1.59394
+  - - 249.0
+    - 0.62699
+  - - 300.0
+    - 0.74499
+  seed: 821848
+  start_ms: 0.0
+  gain_db: 0.0
+  duration_ms: 355
+postprocess:
+- effect: highpass
+  cutoff_hz: 32
+- effect: fade_edges
+  fade_in_ms: 0.25
+  fade_out_ms: 8
+- effect: normalize_peak
+  target_db: -4.0
+notes: Optional procedural contact; modal fit to 215014__taira-komori__katana_cut1.mp3 from 0.133s for 300ms. No
+  samples.

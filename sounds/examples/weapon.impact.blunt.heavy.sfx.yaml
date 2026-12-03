@@ -1,0 +1,212 @@
+schema: ambition.sfxir.v1
+id: weapon.impact.blunt.heavy
+duration_ms: 355
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 821711
+  buffer_size: 128
+  safety_lowpass_hz: 13500
+  final_peak_db: -4.0
+  deharsh_amount: 0.0
+  safety_clip_mix: 0.0
+layers:
+- name: fitted_contact
+  kind: noise_burst
+  mode: modal_foley
+  modes:
+  - onset_ms: 79.9796
+    attack_ms: 8.39148
+    decay_ms: 109.32449
+    start_hz: 55.97671
+    end_hz: 45.54498
+    sweep_ms: 46.6167
+    bandwidth_hz: 2.18711
+    power: 1.10031
+  - onset_ms: 5.68524
+    attack_ms: 19.5343
+    decay_ms: 26.36021
+    start_hz: 45.0
+    end_hz: 37.92061
+    sweep_ms: 66.53215
+    bandwidth_hz: 21.91025
+    power: 3.78695
+  - onset_ms: 33.21871
+    attack_ms: 10.12362
+    decay_ms: 22.56626
+    start_hz: 30.37042
+    end_hz: 31.26296
+    sweep_ms: 65.00173
+    bandwidth_hz: 20.50314
+    power: 9.63583
+  - onset_ms: 110.76618
+    attack_ms: 17.4866
+    decay_ms: 16.72362
+    start_hz: 52.5839
+    end_hz: 39.84375
+    sweep_ms: 50.16241
+    bandwidth_hz: 2.91476
+    power: 19.83703
+  - onset_ms: 125.0
+    attack_ms: 26.70368
+    decay_ms: 478.21512
+    start_hz: 21.09375
+    end_hz: 27.05097
+    sweep_ms: 70.19269
+    bandwidth_hz: 4.36228
+    power: 1.24614
+  - onset_ms: 41.70868
+    attack_ms: 19.89198
+    decay_ms: 16.09546
+    start_hz: 69.92156
+    end_hz: 44.3083
+    sweep_ms: 58.26543
+    bandwidth_hz: 4.20767
+    power: 13.44718
+  - onset_ms: 125.0
+    attack_ms: 7.79605
+    decay_ms: 17.58795
+    start_hz: 42.1875
+    end_hz: 40.28283
+    sweep_ms: 66.15269
+    bandwidth_hz: 4.10295
+    power: 10.2508
+  - onset_ms: 26.78144
+    attack_ms: 2.77878
+    decay_ms: 16.64814
+    start_hz: 36.40983
+    end_hz: 39.79083
+    sweep_ms: 65.0398
+    bandwidth_hz: 4.52202
+    power: 0.19611
+  - onset_ms: 0.31531
+    attack_ms: 2.66412
+    decay_ms: 15.91022
+    start_hz: 55.34887
+    end_hz: 54.30846
+    sweep_ms: 65.08293
+    bandwidth_hz: 5.05063
+    power: 0.10855
+  - onset_ms: 121.67174
+    attack_ms: 2.98364
+    decay_ms: 13.8286
+    start_hz: 46.74057
+    end_hz: 49.32479
+    sweep_ms: 65.19912
+    bandwidth_hz: 4.78282
+    power: 0.15803
+  - onset_ms: 71.63191
+    attack_ms: 8.97499
+    decay_ms: 28.91102
+    start_hz: 157.14988
+    end_hz: 174.60308
+    sweep_ms: 64.97984
+    bandwidth_hz: 5.12049
+    power: 0.053
+  - onset_ms: 1.34694
+    attack_ms: 9.17804
+    decay_ms: 126.5653
+    start_hz: 246.33891
+    end_hz: 245.12608
+    sweep_ms: 65.0199
+    bandwidth_hz: 11.50039
+    power: 0.00869
+  - onset_ms: 102.30803
+    attack_ms: 20.58024
+    decay_ms: 15.37996
+    start_hz: 101.79892
+    end_hz: 110.55474
+    sweep_ms: 64.99768
+    bandwidth_hz: 5.14417
+    power: 0.27184
+  - onset_ms: -1.8536
+    attack_ms: 3.0994
+    decay_ms: 60.01336
+    start_hz: 351.49634
+    end_hz: 308.19171
+    sweep_ms: 64.45575
+    bandwidth_hz: 26.24537
+    power: 0.01566
+  - onset_ms: 0.87727
+    attack_ms: 2.92977
+    decay_ms: 14.77806
+    start_hz: 68.70271
+    end_hz: 71.20788
+    sweep_ms: 64.9776
+    bandwidth_hz: 4.95494
+    power: 0.03117
+  - onset_ms: -2.63439
+    attack_ms: 2.92034
+    decay_ms: 163.71901
+    start_hz: 1019.6284
+    end_hz: 849.98238
+    sweep_ms: 65.61053
+    bandwidth_hz: 774.70593
+    power: 0.02088
+  - onset_ms: 125.0
+    attack_ms: 23.78483
+    decay_ms: 313.1809
+    start_hz: 178.53911
+    end_hz: 150.17571
+    sweep_ms: 64.92153
+    bandwidth_hz: 34.70917
+    power: 0.00342
+  - onset_ms: 41.19178
+    attack_ms: 2.99467
+    decay_ms: 14.07711
+    start_hz: 35.22258
+    end_hz: 35.16738
+    sweep_ms: 65.00003
+    bandwidth_hz: 4.98943
+    power: 0.03275
+  - onset_ms: 125.0
+    attack_ms: 22.0781
+    decay_ms: 312.6594
+    start_hz: 98.31655
+    end_hz: 82.73916
+    sweep_ms: 63.64999
+    bandwidth_hz: 4.91577
+    power: 0.00299
+  - onset_ms: -1.74435
+    attack_ms: 2.97492
+    decay_ms: 268.70789
+    start_hz: 564.98737
+    end_hz: 507.26507
+    sweep_ms: 64.48957
+    bandwidth_hz: 61.06921
+    power: 0.00416
+  amplitude_curve:
+  - - 0.0
+    - 0.71245
+  - - 15.0
+    - 1.03039
+  - - 36.0
+    - 0.72364
+  - - 60.0
+    - 0.77364
+  - - 90.0
+    - 1.34434
+  - - 120.0
+    - 0.90897
+  - - 159.0
+    - 0.83392
+  - - 201.0
+    - 0.73475
+  - - 249.0
+    - 0.6429
+  - - 300.0
+    - 0.97745
+  seed: 821711
+  start_ms: 0.0
+  gain_db: 0.0
+  duration_ms: 355
+postprocess:
+- effect: highpass
+  cutoff_hz: 32
+- effect: fade_edges
+  fade_in_ms: 0.25
+  fade_out_ms: 8
+- effect: normalize_peak
+  target_db: -4.0
+notes: Deep designed pressure hit; candidate for heavy blunt weapons or knockback, not a sword cut. Modal fit to
+  daviddumaisaudio-sword-slash-with-a-designed-impact-185434.mp3 from 0.565s for 300ms. No samples.

@@ -1,0 +1,30 @@
+schema: ambition.sfxir.v1
+id: weapon.sword.swing.foley.thrust
+duration_ms: 205
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 731937
+  buffer_size: 128
+  safety_lowpass_hz: 9600
+  final_peak_db: -8.5
+  deharsh_amount: 0.08
+layers:
+- name: blade_pass
+  kind: noise_burst
+  mode: blade_pass_foley
+  peak_ms: 25
+  decay_ms: 18
+  speed: 1.21
+  edge_amount: 0.91
+  pressure_amount: 0.45
+postprocess:
+- effect: highpass
+  cutoff_hz: 70
+- effect: fade_edges
+  fade_in_ms: 0.3
+  fade_out_ms: 8
+- effect: normalize_peak
+  target_db: -8.5
+notes: Procedural air displacement with a concentrated blade pass and rapidly softening
+  wake. No impact.

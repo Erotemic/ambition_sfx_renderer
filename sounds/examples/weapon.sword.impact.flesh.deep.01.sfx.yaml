@@ -1,0 +1,212 @@
+schema: ambition.sfxir.v1
+id: weapon.sword.impact.flesh.deep.01
+duration_ms: 355
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 822533
+  buffer_size: 128
+  safety_lowpass_hz: 13500
+  final_peak_db: -4.0
+  deharsh_amount: 0.0
+  safety_clip_mix: 0.0
+layers:
+- name: fitted_contact
+  kind: noise_burst
+  mode: modal_foley
+  modes:
+  - onset_ms: 11.92074
+    attack_ms: 13.85099
+    decay_ms: 62.10052
+    start_hz: 4108.53915
+    end_hz: 2732.53216
+    sweep_ms: 67.05363
+    bandwidth_hz: 1603.12068
+    power: 6.07944
+  - onset_ms: 37.88993
+    attack_ms: 2.84427
+    decay_ms: 16.14463
+    start_hz: 3175.50785
+    end_hz: 3595.27671
+    sweep_ms: 64.9745
+    bandwidth_hz: 242.57089
+    power: 2.0766
+  - onset_ms: 58.29534
+    attack_ms: 18.80543
+    decay_ms: 24.69389
+    start_hz: 5032.5567
+    end_hz: 6618.37862
+    sweep_ms: 63.89958
+    bandwidth_hz: 837.96986
+    power: 9.87938
+  - onset_ms: 21.6268
+    attack_ms: 8.22743
+    decay_ms: 15.29019
+    start_hz: 4507.49838
+    end_hz: 4075.83532
+    sweep_ms: 65.2075
+    bandwidth_hz: 94.48287
+    power: 2.49459
+  - onset_ms: 17.57188
+    attack_ms: 22.44386
+    decay_ms: 13.28644
+    start_hz: 1216.85165
+    end_hz: 1755.01822
+    sweep_ms: 64.63224
+    bandwidth_hz: 50.84356
+    power: 15.65679
+  - onset_ms: 18.44361
+    attack_ms: 3.13042
+    decay_ms: 33.6963
+    start_hz: 1734.02038
+    end_hz: 1843.07388
+    sweep_ms: 65.10326
+    bandwidth_hz: 42.70008
+    power: 0.83374
+  - onset_ms: 72.98688
+    attack_ms: 22.25357
+    decay_ms: 15.26884
+    start_hz: 4376.77537
+    end_hz: 4206.5896
+    sweep_ms: 64.96835
+    bandwidth_hz: 108.65491
+    power: 9.88545
+  - onset_ms: 81.01343
+    attack_ms: 7.85888
+    decay_ms: 12.54188
+    start_hz: 5413.99903
+    end_hz: 5209.57112
+    sweep_ms: 64.95793
+    bandwidth_hz: 41.97601
+    power: 1.83528
+  - onset_ms: 48.34463
+    attack_ms: 3.07476
+    decay_ms: 14.99465
+    start_hz: 5798.54036
+    end_hz: 6839.94463
+    sweep_ms: 64.64078
+    bandwidth_hz: 94.19063
+    power: 1.15179
+  - onset_ms: 28.73194
+    attack_ms: 7.84582
+    decay_ms: 19.22483
+    start_hz: 3574.75381
+    end_hz: 3463.43596
+    sweep_ms: 65.07385
+    bandwidth_hz: 44.2598
+    power: 1.97305
+  - onset_ms: 42.30775
+    attack_ms: 7.20888
+    decay_ms: 15.31458
+    start_hz: 3072.13033
+    end_hz: 3019.10874
+    sweep_ms: 64.9894
+    bandwidth_hz: 42.5089
+    power: 2.41585
+  - onset_ms: 31.96937
+    attack_ms: 9.17596
+    decay_ms: 12.46977
+    start_hz: 1169.65595
+    end_hz: 1200.98514
+    sweep_ms: 64.9858
+    bandwidth_hz: 294.43284
+    power: 4.08539
+  - onset_ms: 17.73022
+    attack_ms: 7.6242
+    decay_ms: 42.70232
+    start_hz: 2681.77463
+    end_hz: 2529.07887
+    sweep_ms: 65.04703
+    bandwidth_hz: 44.08997
+    power: 1.40363
+  - onset_ms: 62.42528
+    attack_ms: 2.90087
+    decay_ms: 15.21113
+    start_hz: 5397.89986
+    end_hz: 5362.28332
+    sweep_ms: 64.99222
+    bandwidth_hz: 43.14557
+    power: 0.68001
+  - onset_ms: 72.37814
+    attack_ms: 9.55336
+    decay_ms: 21.42115
+    start_hz: 7266.62966
+    end_hz: 8544.17555
+    sweep_ms: 64.30495
+    bandwidth_hz: 375.42545
+    power: 0.63771
+  - onset_ms: 98.1598
+    attack_ms: 2.81939
+    decay_ms: 16.61802
+    start_hz: 2621.29373
+    end_hz: 3231.63017
+    sweep_ms: 64.75974
+    bandwidth_hz: 46.45051
+    power: 0.59293
+  - onset_ms: -3.86036
+    attack_ms: 24.8549
+    decay_ms: 14.13638
+    start_hz: 4495.69366
+    end_hz: 4622.83413
+    sweep_ms: 65.39625
+    bandwidth_hz: 1334.88116
+    power: 9.29626
+  - onset_ms: 71.45497
+    attack_ms: 19.36197
+    decay_ms: 17.7255
+    start_hz: 3436.57974
+    end_hz: 3322.2364
+    sweep_ms: 65.05248
+    bandwidth_hz: 46.96966
+    power: 4.92873
+  - onset_ms: 88.29058
+    attack_ms: 2.70943
+    decay_ms: 15.63156
+    start_hz: 4484.40355
+    end_hz: 4556.03796
+    sweep_ms: 64.96744
+    bandwidth_hz: 229.53109
+    power: 0.92924
+  - onset_ms: 31.405
+    attack_ms: 2.84555
+    decay_ms: 13.91528
+    start_hz: 1328.04992
+    end_hz: 1553.02682
+    sweep_ms: 64.65062
+    bandwidth_hz: 24.27799
+    power: 0.24825
+  amplitude_curve:
+  - - 0.0
+    - 1.15089
+  - - 15.0
+    - 0.81321
+  - - 36.0
+    - 1.12446
+  - - 60.0
+    - 0.77226
+  - - 90.0
+    - 1.02777
+  - - 120.0
+    - 0.73506
+  - - 159.0
+    - 0.81885
+  - - 201.0
+    - 0.97212
+  - - 249.0
+    - 1.08237
+  - - 300.0
+    - 1.00436
+  seed: 822533
+  start_ms: 0.0
+  gain_db: 0.0
+  duration_ms: 355
+postprocess:
+- effect: highpass
+  cutoff_hz: 32
+- effect: fade_edges
+  fade_in_ms: 0.25
+  fade_out_ms: 8
+- effect: normalize_peak
+  target_db: -4.0
+notes: Optional procedural contact; modal fit to 420674__sypherzent__deep-cut-slash-gash.wav from 0.066s for 300ms.
+  No samples.

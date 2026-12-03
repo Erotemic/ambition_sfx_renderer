@@ -1,0 +1,281 @@
+{
+  "schema": "optional-authoring-bank-v1",
+  "notes": "Authoring inventory only; not loaded by the audio engine.",
+  "groups": {
+    "neutral": [
+      {
+        "id": "weapon.sword.impact.modal",
+        "method": "accepted_pruned_fit",
+        "description": "Bright descending blade edge with a delayed pressure response.",
+        "references": [
+          "547035__cogfirestudios__hit-impact-sword.wav from 0.000s for 300ms"
+        ]
+      },
+      {
+        "id": "weapon.sword.impact.neutral.02",
+        "method": "reference_fit",
+        "references": [
+          "547037__cogfirestudios__hit-swing-sword.wav from 0.035s for 300ms"
+        ],
+        "description": "Weighty all-purpose contact with a trailing cutting texture."
+      },
+      {
+        "id": "weapon.sword.impact.neutral.03",
+        "method": "reference_fit",
+        "references": [
+          "547041__cogfirestudios__hit-swing-sword-small-3.wav from 0.027s for 300ms"
+        ],
+        "description": "Shorter, lighter all-purpose contact with a bright tail."
+      },
+      {
+        "id": "weapon.sword.impact.neutral.04",
+        "method": "shaped_reference_fit",
+        "references": [
+          "864778__arkturusg__single-sword-strikes-sfx-with-gore.wav from 13.875s for 300ms"
+        ],
+        "description": "Sharp decisive slash with a compact body."
+      },
+      {
+        "id": "weapon.sword.impact.neutral.05",
+        "method": "shaped_reference_fit",
+        "references": [
+          "816366__artninja__mcu_corvus_glaive_inspired_sword_stab_sound_final_07162025.wav from 0.235s for 300ms"
+        ],
+        "description": "Bright penetrating contact with a separate low response."
+      }
+    ],
+    "flesh.light": [
+      {
+        "id": "weapon.sword.impact.flesh.light.01",
+        "method": "reference_fit",
+        "references": [
+          "215014__taira-komori__katana_cut1.mp3 from 0.133s for 300ms"
+        ],
+        "description": "Fine katana-like cut with a little soft body."
+      },
+      {
+        "id": "weapon.sword.impact.flesh.light.02",
+        "method": "reference_fit",
+        "references": [
+          "334238__liamg_sfx__sword-slice.wav from 0.780s for 300ms"
+        ],
+        "description": "Dry, bright slicing rasp with very little bass."
+      },
+      {
+        "id": "weapon.sword.impact.flesh.light.03",
+        "method": "reference_fit",
+        "references": [
+          "816366__artninja__mcu_corvus_glaive_inspired_sword_stab_sound_final_07162025.wav from 2.515s for 250ms"
+        ],
+        "description": "Quick, bright shallow incision with minimal ringing."
+      },
+      {
+        "id": "weapon.sword.impact.flesh.light.04",
+        "method": "reference_fit",
+        "references": [
+          "873151__artninja__sword_throat_slitting_sound_10032026.wav from 19.180s for 260ms"
+        ],
+        "description": "Short soft contact with a compact low pulse."
+      },
+      {
+        "id": "weapon.sword.impact.flesh.light.05",
+        "method": "reference_fit",
+        "references": [
+          "816366__artninja__mcu_corvus_glaive_inspired_sword_stab_sound_final_07162025.wav from 4.865s for 240ms"
+        ],
+        "description": "Quick, slightly rougher slicing contact without a metallic tail."
+      }
+    ],
+    "flesh.deep": [
+      {
+        "id": "weapon.sword.impact.flesh.deep.01",
+        "method": "reference_fit",
+        "references": [
+          "420674__sypherzent__deep-cut-slash-gash.wav from 0.066s for 300ms"
+        ],
+        "description": "Extended ripping slash with strong cutting texture."
+      },
+      {
+        "id": "weapon.sword.impact.flesh.deep.02",
+        "method": "reference_fit",
+        "references": [
+          "864778__arkturusg__single-sword-strikes-sfx-with-gore.wav from 1.247s for 300ms"
+        ],
+        "description": "Heavy cutting strike with a substantial low response."
+      },
+      {
+        "id": "weapon.sword.impact.flesh.deep.03",
+        "method": "reference_fit",
+        "references": [
+          "864778__arkturusg__single-sword-strikes-sfx-with-gore.wav from 4.269s for 300ms"
+        ],
+        "description": "Weighty cut with a lower-midrange tearing body."
+      },
+      {
+        "id": "weapon.sword.impact.flesh.deep.04",
+        "method": "reference_fit",
+        "references": [
+          "864778__arkturusg__single-sword-strikes-sfx-with-gore.wav from 7.769s for 300ms"
+        ],
+        "description": "Compact heavy strike with a defined cutting accent."
+      },
+      {
+        "id": "weapon.sword.impact.flesh.deep.05",
+        "method": "reference_fit",
+        "references": [
+          "816366__artninja__mcu_corvus_glaive_inspired_sword_stab_sound_final_07162025.wav from 9.169s for 300ms"
+        ],
+        "description": "Penetrating strike with a low-midrange body and later edge."
+      }
+    ],
+    "metal.chink": [
+      {
+        "id": "weapon.sword.impact.metal.chink.01",
+        "method": "reference_fit",
+        "references": [
+          "420675__sypherzent__cut-through-armor-slice-clang.wav from 0.052s for 250ms"
+        ],
+        "description": "Direct armor-cut contact with a short bright clang."
+      },
+      {
+        "id": "weapon.sword.impact.metal.chink.02",
+        "method": "designed_from_armor",
+        "references": [
+          "420675__sypherzent__cut-through-armor-slice-clang.wav from 0.052s for 250ms"
+        ],
+        "description": "High, thin metal tick and short ring."
+      },
+      {
+        "id": "weapon.sword.impact.metal.chink.03",
+        "method": "designed_from_armor",
+        "references": [
+          "420675__sypherzent__cut-through-armor-slice-clang.wav from 0.052s for 250ms"
+        ],
+        "description": "Lower, thicker plate chink."
+      },
+      {
+        "id": "weapon.sword.impact.metal.chink.04",
+        "method": "designed_from_armor",
+        "references": [
+          "420675__sypherzent__cut-through-armor-slice-clang.wav from 0.052s for 250ms"
+        ],
+        "description": "Very high, quick glancing metallic tick."
+      },
+      {
+        "id": "weapon.sword.impact.metal.chink.05",
+        "method": "designed_from_armor",
+        "references": [
+          "420675__sypherzent__cut-through-armor-slice-clang.wav from 0.052s for 250ms"
+        ],
+        "description": "Mid-pitched metal chink with several brief resonances."
+      }
+    ],
+    "metal.gong": [
+      {
+        "id": "weapon.sword.impact.metal.gong.01",
+        "method": "designed_from_armor",
+        "references": [
+          "420675__sypherzent__cut-through-armor-slice-clang.wav from 0.052s for 250ms"
+        ],
+        "description": "Low, rounded gong with an inharmonic melodic tail."
+      },
+      {
+        "id": "weapon.sword.impact.metal.gong.02",
+        "method": "designed_from_armor",
+        "references": [
+          "420675__sypherzent__cut-through-armor-slice-clang.wav from 0.052s for 250ms"
+        ],
+        "description": "Brighter medium-pitched ringing metal body."
+      },
+      {
+        "id": "weapon.sword.impact.metal.gong.03",
+        "method": "designed_from_armor",
+        "references": [
+          "420675__sypherzent__cut-through-armor-slice-clang.wav from 0.052s for 250ms"
+        ],
+        "description": "Deepest, longest low gong."
+      },
+      {
+        "id": "weapon.sword.impact.metal.gong.04",
+        "method": "designed_from_armor",
+        "references": [
+          "420675__sypherzent__cut-through-armor-slice-clang.wav from 0.052s for 250ms"
+        ],
+        "description": "Higher, shorter and more pointed metal ring."
+      },
+      {
+        "id": "weapon.sword.impact.metal.gong.05",
+        "method": "designed_from_armor",
+        "references": [
+          "420675__sypherzent__cut-through-armor-slice-clang.wav from 0.052s for 250ms"
+        ],
+        "description": "Layered low and middle ringing tones."
+      }
+    ],
+    "robot": [
+      {
+        "id": "weapon.sword.impact.robot.01",
+        "method": "layered_mechanical_fit",
+        "references": [
+          "420675__sypherzent__cut-through-armor-slice-clang.wav from 0.052s for 250ms",
+          "218270__jarredgibb__transformer-12.wav from 0.070s for 270ms"
+        ],
+        "description": "Hard shell strike with a short mechanical response."
+      },
+      {
+        "id": "weapon.sword.impact.robot.02",
+        "method": "layered_mechanical_fit",
+        "references": [
+          "420675__sypherzent__cut-through-armor-slice-clang.wav from 0.052s for 250ms",
+          "218270__jarredgibb__transformer-12.wav from 0.330s for 270ms"
+        ],
+        "description": "Brighter shell hit with a compact moving-mechanism accent."
+      },
+      {
+        "id": "weapon.sword.impact.robot.03",
+        "method": "layered_mechanical_fit",
+        "references": [
+          "420675__sypherzent__cut-through-armor-slice-clang.wav from 0.052s for 250ms",
+          "218270__jarredgibb__transformer-12.wav from 0.745s for 270ms"
+        ],
+        "description": "Lower shell contact with a restrained mechanical response."
+      },
+      {
+        "id": "weapon.sword.impact.robot.04",
+        "method": "layered_mechanical_fit",
+        "references": [
+          "420675__sypherzent__cut-through-armor-slice-clang.wav from 0.052s for 250ms",
+          "218270__jarredgibb__transformer-12.wav from 1.270s for 270ms"
+        ],
+        "description": "Sharper, higher shell edge with prominent machinery texture."
+      },
+      {
+        "id": "weapon.sword.impact.robot.05",
+        "method": "layered_mechanical_fit",
+        "references": [
+          "420675__sypherzent__cut-through-armor-slice-clang.wav from 0.052s for 250ms",
+          "218270__jarredgibb__transformer-12.wav from 1.465s for 270ms"
+        ],
+        "description": "Mid-low shell hit with a longer mechanical response."
+      }
+    ]
+  },
+  "standalone": [
+    {
+      "id": "weapon.impact.blunt.compact",
+      "method": "reference_fit",
+      "references": [
+        "782966__grayepic__sword-swing-connect.wav from 0.155s for 300ms"
+      ],
+      "description": "Compact bass-dominated thump; candidate for blunt weapons or solid-body collisions, not a sword cut."
+    },
+    {
+      "id": "weapon.impact.blunt.heavy",
+      "method": "reference_fit",
+      "references": [
+        "daviddumaisaudio-sword-slash-with-a-designed-impact-185434.mp3 from 0.565s for 300ms"
+      ],
+      "description": "Deep designed pressure hit; candidate for heavy blunt weapons or knockback, not a sword cut."
+    }
+  ]
+}

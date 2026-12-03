@@ -63,6 +63,37 @@ in full, whether or not its license asks for it.
   - `universfield-double-car-honk-352443.mp3`
   - `vvqne-applause-383901.mp3`
 
+- **Optional sword Foley** (2026-12-02). References supplied for procedural
+  sword swings and contacts, not used as playable samples:
+  - qubodup, [Fast Sword Swing](https://freesound.org/people/qubodup/sounds/60004/).
+  - CogFireStudios, [Hit Impact Sword](https://freesound.org/people/CogFireStudios/sounds/547035/),
+    [Hit Swing Sword](https://freesound.org/people/CogFireStudios/sounds/547037/), and
+    [Hit Swing Sword Small 3](https://freesound.org/people/CogFireStudios/sounds/547041/).
+  - David Dumais Audio, [Sword Slash with a Designed Impact](https://pixabay.com/sound-effects/film-special-effects-sword-slash-with-a-designed-impact-185434/).
+
+  The four hand-authored `weapon.sword.swing.foley.*` cues and the fitted
+  `weapon.sword.impact.modal` cue live in `sounds/examples/` so that the
+  active collection, default SFX bank, and existing player cues are unchanged.
+  Render individually by ID, or use `render-all --group examples`.
+  To promote a cue to the default bank later, move its YAML into `sounds/active/`
+  and regenerate the bank; gameplay must still explicitly select its ID.
+
+  The fitted impact models the first 300 ms of Hit Impact Sword (547035).
+  Its 20 stochastic modes and ten-point amplitude curve retain no waveform,
+  phase or dense spectrum. Reproduce the original fit and then prune its two
+  trailing low-energy modes using a local copy of the reference:
+
+  ```bash
+  uv run python scripts/fit_modal_foley.py /path/to/reference.wav /tmp/modal-fit.json \
+      --duration-ms 300 --render-ms 390 --maxiter 200 --seed 831517 --refine --prune-tail 2
+  ```
+
+  Copy `modes` and `amplitude_curve` from the output into the cue layer.
+  Pruning does not re-fit or reorder the retained modes, so it preserves the
+  seeded excitation of the leading 20 modes. The two removed modes were
+  secondary low-frequency responses, not the main bass mode. The fitter
+  is an offline authoring tool; it and the reference are not needed to render.
+
 ## Noted for later
 
 - **"Wolf monster sound"**, OpenGameArt,

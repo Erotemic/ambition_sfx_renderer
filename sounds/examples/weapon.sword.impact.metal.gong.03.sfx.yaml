@@ -1,0 +1,252 @@
+schema: ambition.sfxir.v1
+id: weapon.sword.impact.metal.gong.03
+duration_ms: 525
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 853409
+  buffer_size: 128
+  safety_lowpass_hz: 13500
+  final_peak_db: -4.0
+  deharsh_amount: 0.0
+  safety_clip_mix: 0.0
+layers:
+- name: armor_edge
+  kind: noise_burst
+  mode: modal_foley
+  modes:
+  - onset_ms: 10.78336
+    attack_ms: 17.50363
+    decay_ms: 39.64375
+    start_hz: 6453.8141
+    end_hz: 3752.93994
+    sweep_ms: 46.35387
+    bandwidth_hz: 2094.19515
+    power: 7.88952
+  - onset_ms: 36.32811
+    attack_ms: 15.74287
+    decay_ms: 8.25539
+    start_hz: 2585.34631
+    end_hz: 2588.39464
+    sweep_ms: 46.42038
+    bandwidth_hz: 31.57845
+    power: 6.47384
+  - onset_ms: 40.94176
+    attack_ms: 15.34803
+    decay_ms: 17.53039
+    start_hz: 7824.16124
+    end_hz: 10036.57496
+    sweep_ms: 46.09361
+    bandwidth_hz: 876.87102
+    power: 11.29343
+  - onset_ms: 50.78189
+    attack_ms: 14.79079
+    decay_ms: 10.20611
+    start_hz: 7734.60955
+    end_hz: 7764.31246
+    sweep_ms: 46.40564
+    bandwidth_hz: 32.44747
+    power: 8.48949
+  - onset_ms: 26.52531
+    attack_ms: 17.94491
+    decay_ms: 8.85828
+    start_hz: 1801.6294
+    end_hz: 1777.76014
+    sweep_ms: 46.42821
+    bandwidth_hz: 1741.57203
+    power: 4.10513
+  - onset_ms: 12.53198
+    attack_ms: 6.50555
+    decay_ms: 9.39594
+    start_hz: 7877.9597
+    end_hz: 7683.28084
+    sweep_ms: 46.53086
+    bandwidth_hz: 32.73836
+    power: 2.25564
+  - onset_ms: 20.60826
+    attack_ms: 2.11523
+    decay_ms: 11.28749
+    start_hz: 6254.01992
+    end_hz: 6547.11119
+    sweep_ms: 46.44485
+    bandwidth_hz: 69.64104
+    power: 1.04522
+  - onset_ms: 27.07908
+    attack_ms: 5.82882
+    decay_ms: 9.96012
+    start_hz: 4319.73157
+    end_hz: 4826.4908
+    sweep_ms: 46.34141
+    bandwidth_hz: 75.40429
+    power: 3.70601
+  - onset_ms: 34.37271
+    attack_ms: 5.94241
+    decay_ms: 12.28702
+    start_hz: 8609.67379
+    end_hz: 8819.46769
+    sweep_ms: 46.46477
+    bandwidth_hz: 78.05686
+    power: 3.02165
+  - onset_ms: 22.88186
+    attack_ms: 16.95201
+    decay_ms: 9.00186
+    start_hz: 1799.50922
+    end_hz: 1889.59251
+    sweep_ms: 46.42824
+    bandwidth_hz: 339.0349
+    power: 7.84383
+  - onset_ms: 27.26931
+    attack_ms: 2.06701
+    decay_ms: 11.02874
+    start_hz: 5179.31339
+    end_hz: 5155.89884
+    sweep_ms: 46.42164
+    bandwidth_hz: 31.79102
+    power: 0.55679
+  - onset_ms: 42.01149
+    attack_ms: 14.67957
+    decay_ms: 26.11102
+    start_hz: 6972.90751
+    end_hz: 7066.25023
+    sweep_ms: 46.39511
+    bandwidth_hz: 32.36874
+    power: 0.81655
+  - onset_ms: 15.6435
+    attack_ms: 6.25379
+    decay_ms: 9.49581
+    start_hz: 3101.26401
+    end_hz: 3567.39534
+    sweep_ms: 46.31423
+    bandwidth_hz: 32.95776
+    power: 1.38908
+  - onset_ms: 23.38881
+    attack_ms: 6.24986
+    decay_ms: 24.60687
+    start_hz: 3780.80808
+    end_hz: 3740.79368
+    sweep_ms: 46.4837
+    bandwidth_hz: 32.44944
+    power: 0.54298
+  - onset_ms: 19.6515
+    attack_ms: 15.31241
+    decay_ms: 10.20916
+    start_hz: 2484.19668
+    end_hz: 2623.9547
+    sweep_ms: 46.40552
+    bandwidth_hz: 32.22217
+    power: 3.82218
+  - onset_ms: -2.16404
+    attack_ms: 16.53269
+    decay_ms: 10.73735
+    start_hz: 7151.13217
+    end_hz: 7660.69684
+    sweep_ms: 46.41356
+    bandwidth_hz: 1789.02526
+    power: 11.77516
+  - onset_ms: 29.32752
+    attack_ms: 2.07586
+    decay_ms: 26.19376
+    start_hz: 4853.41892
+    end_hz: 5020.28127
+    sweep_ms: 46.44447
+    bandwidth_hz: 31.80419
+    power: 0.52845
+  - onset_ms: 54.94486
+    attack_ms: 5.79643
+    decay_ms: 12.53457
+    start_hz: 6356.34456
+    end_hz: 5931.07147
+    sweep_ms: 46.44291
+    bandwidth_hz: 159.73294
+    power: 1.69868
+  - onset_ms: 18.74595
+    attack_ms: 15.76856
+    decay_ms: 9.44861
+    start_hz: 1793.22265
+    end_hz: 2239.82704
+    sweep_ms: 46.01522
+    bandwidth_hz: 32.75389
+    power: 3.32229
+  - onset_ms: 8.75289
+    attack_ms: 15.93044
+    decay_ms: 9.70079
+    start_hz: 9473.79858
+    end_hz: 9432.46465
+    sweep_ms: 46.43003
+    bandwidth_hz: 32.56879
+    power: 3.91193
+  amplitude_curve:
+  - - 0.0
+    - 0.87443
+  - - 8.92857
+    - 0.87702
+  - - 21.42857
+    - 0.93423
+  - - 35.71429
+    - 0.95505
+  - - 53.57143
+    - 0.81447
+  - - 71.42857
+    - 1.00759
+  - - 94.64286
+    - 0.83853
+  - - 119.64286
+    - 0.69547
+  - - 148.21429
+    - 0.91703
+  - - 178.57143
+    - 1.0042
+  seed: 853409
+  start_ms: 0.0
+  gain_db: -1.0
+  duration_ms: 115
+- name: heavy_metal_response
+  kind: noise_burst
+  mode: modal_foley
+  modes:
+  - onset_ms: 0.0
+    attack_ms: 2.0
+    decay_ms: 250
+    start_hz: 115.71
+    end_hz: 114
+    sweep_ms: 15.0
+    bandwidth_hz: 2.5
+    power: 1.0
+  - onset_ms: 0.0
+    attack_ms: 2.0
+    decay_ms: 205
+    start_hz: 190.82
+    end_hz: 188
+    sweep_ms: 15.0
+    bandwidth_hz: 3.0
+    power: 0.75
+  - onset_ms: 0.0
+    attack_ms: 2.0
+    decay_ms: 160
+    start_hz: 311.60499999999996
+    end_hz: 307
+    sweep_ms: 15.0
+    bandwidth_hz: 4.0
+    power: 0.45
+  - onset_ms: 0.0
+    attack_ms: 2.0
+    decay_ms: 100
+    start_hz: 497.34999999999997
+    end_hz: 490
+    sweep_ms: 15.0
+    bandwidth_hz: 7.0
+    power: 0.24
+  seed: 853410
+  duration_ms: 520
+  start_ms: 5
+  gain_db: 1.0
+postprocess:
+- effect: highpass
+  cutoff_hz: 32
+- effect: fade_edges
+  fade_in_ms: 0.25
+  fade_out_ms: 8
+- effect: normalize_peak
+  target_db: -4.0
+notes: Optional large metal impact 3; fitted armor edge based on 420675__sypherzent__cut-through-armor-slice-clang.wav
+  from 0.052s for 250ms; designed body. No samples.

@@ -2156,6 +2156,62 @@ def _blade_impact(n: int, sample_rate: int, rng: np.random.Generator) -> np.ndar
     drag *= np.exp(-t / 0.058)
     return _normalized(np.tanh((body * 0.73 + crack * 0.67 + bite * 0.58 + drag * 0.40) * 1.35))
 
+def _blade_band(
+    n: int, sample_rate: int, rng: np.random.Generator, low: float, high: float
+) -> np.ndarray:
+    """Band-limited turbulence at unit RMS, for predictable relative band levels."""
+    nyquist = sample_rate / 2.0
+    high = min(high, nyquist * 0.92)
+    low = min(low, high * 0.8)
+    # Run the filter through a little noise before the onset, so its settling
+    # time does not determine the attack of the foley.
+    pre = ms_to_samples(30.0, sample_rate)
+    band = _butter(_white(n + pre, rng), sample_rate, "bandpass", (low, high), 2)[pre:]
+    return band / max(1e-9, float(np.sqrt(np.mean(band * band))))
+
+
+def _blade_pass_foley(
+    n: int, sample_rate: int, rng: np.random.Generator, layer: dict[str, Any]
+) -> np.ndarray:
+    """A blade passing the ear: speed, closest approach, then turbulent wake.
+
+    Independent broadband pressure and edge components have different time
+    constants. In particular, the edge is brightest *at* closest approach,
+    not a sustained resonant sweep. The trailing wake is quieter and softer.
+    The model synthesizes new turbulence; it does not use recorded audio.
+    """
+    t = 1000.0 * np.arange(n, dtype=np.float32) / sample_rate
+    peak = float(layer.get("peak_ms", 38.0))
+    decay = float(layer.get("decay_ms", 25.0))
+    speed = float(layer.get("speed", 1.0))
+    edge_gain = float(layer.get("edge_amount", 0.55))
+    pressure_gain = float(layer.get("pressure_amount", 0.65))
+
+    def pass_shape(at: float, rise: float, tail: float) -> np.ndarray:
+        delta = t - at
+        return np.exp(-0.5 * (np.minimum(delta, 0) / rise) ** 2
+                      - np.maximum(delta, 0) / tail)
+
+    # Broad overlapping bands instead of a narrow resonant whistle. The
+    # faster edge leads the low air-pressure pulse by a few milliseconds.
+    edge = _blade_band(n, sample_rate, rng, 1700 * speed, 6200 * speed)
+    air = _blade_band(n, sample_rate, rng, 450 * speed, 2200 * speed)
+    pressure = _blade_band(n, sample_rate, rng, 125 * speed, 690 * speed)
+    wake = _blade_band(n, sample_rate, rng, 260 * speed, 1200 * speed)
+    roughness = 0.70 + 0.45 * _smooth_random_curve(
+        n, sample_rate, rng, smooth_ms=5.5
+    )
+    x = (
+        edge * edge_gain * pass_shape(peak - 7.0, 11.0, decay * 0.44)
+        + air * pass_shape(peak - 2.0, 16.0, decay * 0.78)
+        + pressure * pressure_gain * pass_shape(peak + 3.0, 8.0, decay * 0.60)
+        + wake * 0.23 * pass_shape(peak + 24.0, 13.0, decay * 1.42)
+    ) * roughness
+    # No abrupt onset or tail, even if a short cue truncates the wake.
+    x *= np.clip(t / 4.0, 0.0, 1.0) * np.clip((n * 1000 / sample_rate - t) / 12.0, 0.0, 1.0)
+    return _normalized(x)
+
+
 def render_noise_layer(layer: dict[str, Any], context: dict[str, Any]) -> np.ndarray:
     sample_rate = int(context["sample_rate"])
     channels = int(context["channels"])
@@ -2191,6 +2247,12 @@ def render_noise_layer(layer: dict[str, Any], context: dict[str, Any]) -> np.nda
             end_hz=float(layer.get("end_hz", 850.0)),
             q=float(layer.get("q", 0.82)),
         )
+    elif mode == "blade_pass_foley":
+        mono = _blade_pass_foley(n, sample_rate, rng, layer)
+    elif mode == "modal_foley":
+        from ambition_sfx_renderer.backends.modal_foley import render_modal_foley
+
+        mono = render_modal_foley(n, sample_rate, rng, layer)
     elif mode in {"wet_impact", "flesh", "flesh_hit", "flesh_light"}:
         mono = _flesh_impact(n, sample_rate, rng, deep=False)
     elif mode in {"flesh_deep", "deep_flesh", "flesh_heavy"}:
@@ -2224,7 +2286,7 @@ def render_noise_layer(layer: dict[str, Any], context: dict[str, Any]) -> np.nda
     else:
         raise ValueError(
             f"unknown noise mode {mode!r}; expected burst, grains, thud, scrape, "
-            "air_sweep, flesh_light, flesh_deep, flesh_strike, roar, creature, howl, engine, tire_squeal, crash, "
+            "air_sweep, blade_pass_foley, modal_foley, flesh_light, flesh_deep, flesh_strike, roar, creature, howl, engine, tire_squeal, crash, "
             "applause, crowd_voices, robot_crunch, metal_chink, "
             "metal_gong, pogo_impact, or blade_impact"
         )
