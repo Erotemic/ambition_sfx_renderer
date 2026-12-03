@@ -1,0 +1,55 @@
+schema: ambition.sfxir.v1
+id: world.crystal.break
+duration_ms: 236
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 89234
+  buffer_size: 128
+layers:
+- name: stone_snap
+  kind: noise_burst
+  color: pink
+  gain_db: -9
+  start_ms: 0
+  duration_ms: 39
+  envelope:
+    attack_ms: 0.25
+    hold_ms: 1
+    release_ms: 37
+  effects:
+  - effect: bandpass
+    hz: 1310
+    q: 0.7
+- name: facet
+  kind: synth_tone
+  waveform: bell
+  frequency_hz: 1140
+  gain_db: -12
+  start_ms: 2
+  duration_ms: 126
+  envelope:
+    attack_ms: 0.35
+    hold_ms: 1
+    release_ms: 124
+- name: small_facet
+  kind: synth_tone
+  waveform: bell
+  frequency_hz: 1650
+  gain_db: -23
+  start_ms: 21
+  duration_ms: 143
+  envelope:
+    attack_ms: 0.35
+    hold_ms: 1
+    release_ms: 141
+postprocess:
+- effect: highpass
+  cutoff_hz: 90
+- effect: lowpass
+  cutoff_hz: 4900
+- effect: fade_edges
+  fade_in_ms: 0.2
+  fade_out_ms: 8
+- effect: normalize_peak
+  target_db: -14

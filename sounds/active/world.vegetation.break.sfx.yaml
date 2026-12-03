@@ -1,0 +1,61 @@
+schema: ambition.sfxir.v1
+id: world.vegetation.break
+duration_ms: 186
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 89235
+  buffer_size: 128
+layers:
+- name: stem_snap
+  kind: noise_burst
+  color: brown
+  gain_db: -12
+  start_ms: 0
+  duration_ms: 20
+  envelope:
+    attack_ms: 0.25
+    hold_ms: 1
+    release_ms: 18
+  effects:
+  - effect: bandpass
+    hz: 810
+    q: 0.7
+- name: dry_leaf
+  kind: noise_burst
+  color: pink
+  gain_db: -17
+  start_ms: 14
+  duration_ms: 112
+  envelope:
+    attack_ms: 0.25
+    hold_ms: 1
+    release_ms: 110
+  effects:
+  - effect: bandpass
+    hz: 2170
+    q: 0.7
+- name: soft_leaf
+  kind: noise_burst
+  color: pink
+  gain_db: -21
+  start_ms: 54
+  duration_ms: 41
+  envelope:
+    attack_ms: 0.25
+    hold_ms: 1
+    release_ms: 39
+  effects:
+  - effect: bandpass
+    hz: 1240
+    q: 0.7
+postprocess:
+- effect: highpass
+  cutoff_hz: 90
+- effect: lowpass
+  cutoff_hz: 4900
+- effect: fade_edges
+  fade_in_ms: 0.2
+  fade_out_ms: 8
+- effect: normalize_peak
+  target_db: -17
