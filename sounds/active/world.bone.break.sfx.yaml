@@ -1,0 +1,83 @@
+schema: ambition.sfxir.v1
+id: world.bone.break
+duration_ms: 196
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 92302
+  buffer_size: 128
+layers:
+- name: first_bone
+  kind: noise_burst
+  color: pink
+  gain_db: -10
+  start_ms: 0
+  duration_ms: 21
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 19.7
+  effects:
+  - effect: bandpass
+    hz: 1250
+    q: 0.8
+- name: shaft
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 640
+  gain_db: -13
+  start_ms: 1
+  duration_ms: 31
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 29.7
+- name: second_bone
+  kind: noise_burst
+  color: pink
+  gain_db: -13
+  start_ms: 28
+  duration_ms: 13
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 11.7
+  effects:
+  - effect: bandpass
+    hz: 2100
+    q: 0.8
+- name: loose_bones
+  kind: noise_burst
+  color: pink
+  gain_db: -18
+  start_ms: 69
+  duration_ms: 20
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 18.7
+  effects:
+  - effect: bandpass
+    hz: 1650
+    q: 0.8
+- name: last_bone
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 770
+  gain_db: -20
+  start_ms: 102
+  duration_ms: 45
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 43.7
+postprocess:
+- effect: highpass
+  cutoff_hz: 110
+- effect: lowpass
+  cutoff_hz: 6200
+- effect: fade_edges
+  fade_in_ms: 0.2
+  fade_out_ms: 6
+- effect: normalize_peak
+  target_db: -10
