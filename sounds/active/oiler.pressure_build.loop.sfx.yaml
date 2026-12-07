@@ -1,0 +1,710 @@
+schema: ambition.sfxir.v1
+id: oiler.pressure_build.loop
+duration_ms: 800
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 8230
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: hiss
+  kind: noise_burst
+  mode: burst
+  seed: 8231
+  color: white
+  gain_db: -17
+  start_ms: 0
+  duration_ms: 1250
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 0
+    release_ms: 0
+  effects:
+  - effect: highpass
+    cutoff_hz: 1500
+    order: 3
+  - effect: bandpass
+    center_hz: 3000
+    q: 0.5
+- name: chuff_0
+  kind: noise_burst
+  mode: burst
+  seed: 8232
+  color: pink
+  gain_db: -8
+  start_ms: 0.0
+  duration_ms: 90
+  pan: 0.0
+  envelope:
+    attack_ms: 3
+    hold_ms: 0
+    release_ms: 75
+  effects:
+  - effect: bandpass
+    center_hz: 1100
+    q: 0.7
+  - effect: lowpass
+    cutoff_hz: 3000
+    order: 2
+- name: chuff_1
+  kind: noise_burst
+  mode: burst
+  seed: 8232
+  color: pink
+  gain_db: -8
+  start_ms: 200.0
+  duration_ms: 90
+  pan: 0.0
+  envelope:
+    attack_ms: 3
+    hold_ms: 0
+    release_ms: 75
+  effects:
+  - effect: bandpass
+    center_hz: 1100
+    q: 0.7
+  - effect: lowpass
+    cutoff_hz: 3000
+    order: 2
+- name: chuff_2
+  kind: noise_burst
+  mode: burst
+  seed: 8232
+  color: pink
+  gain_db: -8
+  start_ms: 400.0
+  duration_ms: 90
+  pan: 0.0
+  envelope:
+    attack_ms: 3
+    hold_ms: 0
+    release_ms: 75
+  effects:
+  - effect: bandpass
+    center_hz: 1100
+    q: 0.7
+  - effect: lowpass
+    cutoff_hz: 3000
+    order: 2
+- name: chuff_3
+  kind: noise_burst
+  mode: burst
+  seed: 8232
+  color: pink
+  gain_db: -8
+  start_ms: 600.0
+  duration_ms: 90
+  pan: 0.0
+  envelope:
+    attack_ms: 3
+    hold_ms: 0
+    release_ms: 75
+  effects:
+  - effect: bandpass
+    center_hz: 1100
+    q: 0.7
+  - effect: lowpass
+    cutoff_hz: 3000
+    order: 2
+- name: chuff_4
+  kind: noise_burst
+  mode: burst
+  seed: 8232
+  color: pink
+  gain_db: -8
+  start_ms: 800.0
+  duration_ms: 90
+  pan: 0.0
+  envelope:
+    attack_ms: 3
+    hold_ms: 0
+    release_ms: 75
+  effects:
+  - effect: bandpass
+    center_hz: 1100
+    q: 0.7
+  - effect: lowpass
+    cutoff_hz: 3000
+    order: 2
+- name: chuff_5
+  kind: noise_burst
+  mode: burst
+  seed: 8232
+  color: pink
+  gain_db: -8
+  start_ms: 1000.0
+  duration_ms: 90
+  pan: 0.0
+  envelope:
+    attack_ms: 3
+    hold_ms: 0
+    release_ms: 75
+  effects:
+  - effect: bandpass
+    center_hz: 1100
+    q: 0.7
+  - effect: lowpass
+    cutoff_hz: 3000
+    order: 2
+- name: chuff_6
+  kind: noise_burst
+  mode: burst
+  seed: 8232
+  color: pink
+  gain_db: -8
+  start_ms: 1200.0
+  duration_ms: 90
+  pan: 0.0
+  envelope:
+    attack_ms: 3
+    hold_ms: 0
+    release_ms: 75
+  effects:
+  - effect: bandpass
+    center_hz: 1100
+    q: 0.7
+  - effect: lowpass
+    cutoff_hz: 3000
+    order: 2
+- name: blip_0
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 1170.0
+    - - 0.25
+      - 1500
+    - - 1
+      - 1500
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.2
+    - 1
+  - - 0.7
+    - 0.8
+  - - 1
+    - 0
+  gain_db: -13
+  start_ms: 30.0
+  duration_ms: 170
+  pan: 0.0
+  envelope:
+    attack_ms: 12
+    hold_ms: 0
+    release_ms: 40
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -16
+  - ratio: 3
+    gain_db: -24
+  seed: 8233
+  noise_amount: 0.25
+  vibrato:
+    rate_hz: 5.5
+    depth_cents: 12
+- name: blip_1
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 1170.0
+    - - 0.25
+      - 1500
+    - - 1
+      - 1500
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.2
+    - 1
+  - - 0.7
+    - 0.8
+  - - 1
+    - 0
+  gain_db: -13
+  start_ms: 230.0
+  duration_ms: 170
+  pan: 0.0
+  envelope:
+    attack_ms: 12
+    hold_ms: 0
+    release_ms: 40
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -16
+  - ratio: 3
+    gain_db: -24
+  seed: 8233
+  noise_amount: 0.25
+  vibrato:
+    rate_hz: 5.5
+    depth_cents: 12
+- name: blip_2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 1170.0
+    - - 0.25
+      - 1500
+    - - 1
+      - 1500
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.2
+    - 1
+  - - 0.7
+    - 0.8
+  - - 1
+    - 0
+  gain_db: -13
+  start_ms: 430.0
+  duration_ms: 170
+  pan: 0.0
+  envelope:
+    attack_ms: 12
+    hold_ms: 0
+    release_ms: 40
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -16
+  - ratio: 3
+    gain_db: -24
+  seed: 8233
+  noise_amount: 0.25
+  vibrato:
+    rate_hz: 5.5
+    depth_cents: 12
+- name: blip_3
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 1170.0
+    - - 0.25
+      - 1500
+    - - 1
+      - 1500
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.2
+    - 1
+  - - 0.7
+    - 0.8
+  - - 1
+    - 0
+  gain_db: -13
+  start_ms: 630.0
+  duration_ms: 170
+  pan: 0.0
+  envelope:
+    attack_ms: 12
+    hold_ms: 0
+    release_ms: 40
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -16
+  - ratio: 3
+    gain_db: -24
+  seed: 8233
+  noise_amount: 0.25
+  vibrato:
+    rate_hz: 5.5
+    depth_cents: 12
+- name: blip_4
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 1170.0
+    - - 0.25
+      - 1500
+    - - 1
+      - 1500
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.2
+    - 1
+  - - 0.7
+    - 0.8
+  - - 1
+    - 0
+  gain_db: -13
+  start_ms: 830.0
+  duration_ms: 170
+  pan: 0.0
+  envelope:
+    attack_ms: 12
+    hold_ms: 0
+    release_ms: 40
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -16
+  - ratio: 3
+    gain_db: -24
+  seed: 8233
+  noise_amount: 0.25
+  vibrato:
+    rate_hz: 5.5
+    depth_cents: 12
+- name: blip_5
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 1170.0
+    - - 0.25
+      - 1500
+    - - 1
+      - 1500
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.2
+    - 1
+  - - 0.7
+    - 0.8
+  - - 1
+    - 0
+  gain_db: -13
+  start_ms: 1030.0
+  duration_ms: 170
+  pan: 0.0
+  envelope:
+    attack_ms: 12
+    hold_ms: 0
+    release_ms: 40
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -16
+  - ratio: 3
+    gain_db: -24
+  seed: 8233
+  noise_amount: 0.25
+  vibrato:
+    rate_hz: 5.5
+    depth_cents: 12
+- name: blip_6
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 1170.0
+    - - 0.25
+      - 1500
+    - - 1
+      - 1500
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.2
+    - 1
+  - - 0.7
+    - 0.8
+  - - 1
+    - 0
+  gain_db: -13
+  start_ms: 1230.0
+  duration_ms: 170
+  pan: 0.0
+  envelope:
+    attack_ms: 12
+    hold_ms: 0
+    release_ms: 40
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -16
+  - ratio: 3
+    gain_db: -24
+  seed: 8233
+  noise_amount: 0.25
+  vibrato:
+    rate_hz: 5.5
+    depth_cents: 12
+- name: lever_0
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 32
+    - - 1
+      - 44
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.4
+    - 1
+  - - 1
+    - 0
+  gain_db: -16
+  start_ms: 0.0
+  duration_ms: 120
+  pan: 0.0
+  envelope:
+    attack_ms: 0.6
+    hold_ms: 0
+    release_ms: 6
+  effects:
+  - effect: bandpass
+    center_hz: 720
+    q: 2.5
+  - effect: highpass
+    cutoff_hz: 288.0
+    order: 2
+  seed: 8234
+  noise_amount: 0.25
+- name: lever_1
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 32
+    - - 1
+      - 44
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.4
+    - 1
+  - - 1
+    - 0
+  gain_db: -16
+  start_ms: 200.0
+  duration_ms: 120
+  pan: 0.0
+  envelope:
+    attack_ms: 0.6
+    hold_ms: 0
+    release_ms: 6
+  effects:
+  - effect: bandpass
+    center_hz: 720
+    q: 2.5
+  - effect: highpass
+    cutoff_hz: 288.0
+    order: 2
+  seed: 8234
+  noise_amount: 0.25
+- name: lever_2
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 32
+    - - 1
+      - 44
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.4
+    - 1
+  - - 1
+    - 0
+  gain_db: -16
+  start_ms: 400.0
+  duration_ms: 120
+  pan: 0.0
+  envelope:
+    attack_ms: 0.6
+    hold_ms: 0
+    release_ms: 6
+  effects:
+  - effect: bandpass
+    center_hz: 720
+    q: 2.5
+  - effect: highpass
+    cutoff_hz: 288.0
+    order: 2
+  seed: 8234
+  noise_amount: 0.25
+- name: lever_3
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 32
+    - - 1
+      - 44
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.4
+    - 1
+  - - 1
+    - 0
+  gain_db: -16
+  start_ms: 600.0
+  duration_ms: 120
+  pan: 0.0
+  envelope:
+    attack_ms: 0.6
+    hold_ms: 0
+    release_ms: 6
+  effects:
+  - effect: bandpass
+    center_hz: 720
+    q: 2.5
+  - effect: highpass
+    cutoff_hz: 288.0
+    order: 2
+  seed: 8234
+  noise_amount: 0.25
+- name: lever_4
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 32
+    - - 1
+      - 44
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.4
+    - 1
+  - - 1
+    - 0
+  gain_db: -16
+  start_ms: 800.0
+  duration_ms: 120
+  pan: 0.0
+  envelope:
+    attack_ms: 0.6
+    hold_ms: 0
+    release_ms: 6
+  effects:
+  - effect: bandpass
+    center_hz: 720
+    q: 2.5
+  - effect: highpass
+    cutoff_hz: 288.0
+    order: 2
+  seed: 8234
+  noise_amount: 0.25
+- name: lever_5
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 32
+    - - 1
+      - 44
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.4
+    - 1
+  - - 1
+    - 0
+  gain_db: -16
+  start_ms: 1000.0
+  duration_ms: 120
+  pan: 0.0
+  envelope:
+    attack_ms: 0.6
+    hold_ms: 0
+    release_ms: 6
+  effects:
+  - effect: bandpass
+    center_hz: 720
+    q: 2.5
+  - effect: highpass
+    cutoff_hz: 288.0
+    order: 2
+  seed: 8234
+  noise_amount: 0.25
+- name: lever_6
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 32
+    - - 1
+      - 44
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.4
+    - 1
+  - - 1
+    - 0
+  gain_db: -16
+  start_ms: 1200.0
+  duration_ms: 120
+  pan: 0.0
+  envelope:
+    attack_ms: 0.6
+    hold_ms: 0
+    release_ms: 6
+  effects:
+  - effect: bandpass
+    center_hz: 720
+    q: 2.5
+  - effect: highpass
+    cutoff_hz: 288.0
+    order: 2
+  seed: 8234
+  noise_amount: 0.25
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+  order: 3
+- effect: lowpass
+  cutoff_hz: 12000
+  order: 2
+notes: 'Oiler, Pressure Burst builds (a loop): a hand pump: four strokes per 0.8 s loop, each a chuff, a lever creak
+  and a short whistle that slides up into 1.5 kHz, over a hiss: rhythmic, it ''pumps up''. Candidate pressure_build
+  B_hand_pump of untracked/sfx-candidates/oiler/make_candidates.py (same layers and seeds).'
+loop:
+  preroll_ms: 400
+  crossfade_ms: 10
+  postroll_ms: 40
+  normalize_peak_db: -15.0

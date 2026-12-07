@@ -1,0 +1,88 @@
+schema: ambition.sfxir.v1
+id: oiler_buff.armor.absorb
+duration_ms: 300
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 9030
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: bong
+  kind: noise_burst
+  mode: modal_foley
+  seed: 9031
+  modes:
+  - onset_ms: 0.0
+    attack_ms: 0.3
+    decay_ms: 160
+    start_hz: 178
+    end_hz: 178
+    sweep_ms: 40.0
+    bandwidth_hz: 4
+    power: 1
+  - onset_ms: 0.0
+    attack_ms: 0.3
+    decay_ms: 110
+    start_hz: 463
+    end_hz: 463
+    sweep_ms: 40.0
+    bandwidth_hz: 6
+    power: 0.5
+  - onset_ms: 0.0
+    attack_ms: 0.3
+    decay_ms: 70
+    start_hz: 850
+    end_hz: 850
+    sweep_ms: 40.0
+    bandwidth_hz: 9
+    power: 0.3
+  gain_db: -3
+  start_ms: 0
+  duration_ms: 290
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 0
+    release_ms: 20
+  effects: []
+- name: felt
+  kind: noise_burst
+  mode: thud
+  seed: 9032
+  color: pink
+  gain_db: -8
+  start_ms: 0
+  duration_ms: 50
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 0
+    release_ms: 10.0
+  effects:
+  - effect: bandpass
+    center_hz: 600
+    q: 0.6
+  - effect: lowpass
+    cutoff_hz: 1500
+    order: 2
+postprocess:
+- effect: highpass
+  cutoff_hz: 30
+  order: 3
+- effect: lowpass
+  cutoff_hz: 9000
+  order: 2
+- effect: compressor
+  threshold_db: -16
+  ratio: 2.0
+  attack_ms: 1.5
+  release_ms: 90
+- effect: fade_edges
+  in_ms: 0.1
+  out_ms: 25
+- effect: normalize_peak
+  target_db: -9
+notes: 'Oiler at max power, armor absorbs a hit: a hollow brass boiler struck through padding: a short ''bong''
+  (178/463/850 Hz, 0.16 s) under a felt thud; rings the most, the lowest. Candidate armor.absorb B_boiler_bong of
+  untracked/sfx-candidates/oiler/make_candidates.py (same layers and seeds).'

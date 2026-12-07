@@ -1,0 +1,113 @@
+schema: ambition.sfxir.v1
+id: oiler_buff.swing.heavy
+duration_ms: 320
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 9130
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: chuff
+  kind: noise_burst
+  mode: burst
+  seed: 9131
+  color: white
+  gain_db: -10
+  start_ms: 0
+  duration_ms: 70
+  pan: 0.0
+  envelope:
+    attack_ms: 2
+    hold_ms: 0
+    release_ms: 55
+  effects:
+  - effect: highpass
+    cutoff_hz: 1500
+    order: 3
+  - effect: bandpass
+    center_hz: 2600
+    q: 0.7
+- name: piston
+  kind: noise_burst
+  mode: modal_foley
+  seed: 9132
+  modes:
+  - onset_ms: 0.0
+    attack_ms: 0.3
+    decay_ms: 15
+    start_hz: 1800
+    end_hz: 1800
+    sweep_ms: 40.0
+    bandwidth_hz: 40
+    power: 1
+  - onset_ms: 0.0
+    attack_ms: 0.3
+    decay_ms: 10
+    start_hz: 3100
+    end_hz: 3100
+    sweep_ms: 40.0
+    bandwidth_hz: 60
+    power: 0.5
+  gain_db: -16
+  start_ms: 0
+  duration_ms: 50
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 0
+    release_ms: 10.0
+  effects: []
+- name: air
+  kind: noise_burst
+  mode: air_sweep
+  seed: 9133
+  start_hz: 1300
+  end_hz: 150
+  q: 0.5
+  gain_db: -4
+  start_ms: 20
+  duration_ms: 290
+  pan: 0.0
+  envelope:
+    attack_ms: 40
+    hold_ms: 0
+    release_ms: 130
+  effects: []
+- name: weight
+  kind: noise_burst
+  mode: burst
+  seed: 9134
+  color: brown
+  gain_db: -6
+  start_ms: 30
+  duration_ms: 260
+  pan: 0.0
+  envelope:
+    attack_ms: 80
+    hold_ms: 0
+    release_ms: 140
+  effects:
+  - effect: lowpass
+    cutoff_hz: 240
+    order: 2
+postprocess:
+- effect: highpass
+  cutoff_hz: 30
+  order: 3
+- effect: lowpass
+  cutoff_hz: 10000
+  order: 2
+- effect: compressor
+  threshold_db: -18
+  ratio: 2.0
+  attack_ms: 1.5
+  release_ms: 90
+- effect: fade_edges
+  in_ms: 0.1
+  out_ms: 25
+- effect: normalize_peak
+  target_db: -9
+notes: 'Oiler at max power, a heavy swing: steam-driven: a piston''s exhaust chuff and a click at the start, then
+  the arm''s air 1.3 kHz-150 Hz and its weight. Candidate swing.heavy B_piston_arm of untracked/sfx-candidates/oiler/make_candidates.py
+  (same layers and seeds).'

@@ -1,0 +1,203 @@
+schema: ambition.sfxir.v1
+id: oiler_buff.taunt.roar
+duration_ms: 1100
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 9330
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: roar
+  kind: noise_burst
+  mode: creature
+  seed: 9331
+  start_ms: 0
+  duration_ms: 950
+  gain_db: 0
+  voices:
+  - start_ms: 0
+    duration_ms: 900
+    level: 1.0
+    f0_hz:
+    - - 0
+      - 95
+    - - 0.2
+      - 140
+    - - 0.6
+      - 128
+    - - 1
+      - 100
+    jaw:
+    - - 0
+      - 0.3
+    - - 0.15
+      - 1.0
+    - - 0.8
+      - 0.8
+    - - 1
+      - 0.4
+    amp:
+    - - 0
+      - 0
+    - - 0.06
+      - 1
+    - - 0.8
+      - 0.9
+    - - 1
+      - 0
+    doubling:
+    - - 0
+      - 0.5
+    - - 1
+      - 0.5
+    spacing_hz: 960
+    f1_hz:
+    - 320
+    - 760
+    breath: 0.5
+    jitter: 0.07
+    tilt_hz: 2200
+    flutter: 0.08
+  finish:
+    shape_db:
+    - - 0
+      - 0.0
+    - - 0.85
+      - 0.0
+    - - 1
+      - -40.0
+    saturate: 1.6
+    room_s: 0.25
+    room_mix: 0.12
+    room_seed: 7
+    cut_ms: 20
+    peak_db: -6.0
+- name: whistle_0
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 499.2
+    - - 0.25
+      - 587.3
+    - - 1
+      - 587.3
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.1
+    - 1
+  - - 0.85
+    - 0.9
+  - - 1
+    - 0
+  gain_db: -10
+  start_ms: 180
+  duration_ms: 800
+  pan: -0.25
+  envelope:
+    attack_ms: 12
+    hold_ms: 0
+    release_ms: 40
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -16
+  - ratio: 3
+    gain_db: -24
+  seed: 9332
+  noise_amount: 0.25
+  vibrato:
+    rate_hz: 6
+    depth_cents: 12
+- name: whistle_1
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 748.0
+    - - 0.25
+      - 880.0
+    - - 1
+      - 880.0
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.1
+    - 1
+  - - 0.85
+    - 0.9
+  - - 1
+    - 0
+  gain_db: -12
+  start_ms: 180
+  duration_ms: 800
+  pan: 0.25
+  envelope:
+    attack_ms: 12
+    hold_ms: 0
+    release_ms: 40
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -16
+  - ratio: 3
+    gain_db: -24
+  seed: 9333
+  noise_amount: 0.25
+  vibrato:
+    rate_hz: 6
+    depth_cents: 12
+- name: whistle_hiss
+  kind: noise_burst
+  mode: burst
+  seed: 9335
+  color: white
+  gain_db: -14
+  start_ms: 180
+  duration_ms: 800
+  pan: 0.0
+  envelope:
+    attack_ms: 40
+    hold_ms: 0
+    release_ms: 250
+  effects:
+  - effect: highpass
+    cutoff_hz: 1500
+    order: 3
+  - effect: bandpass
+    center_hz: 3500
+    q: 0.5
+postprocess:
+- effect: highpass
+  cutoff_hz: 30
+  order: 3
+- effect: lowpass
+  cutoff_hz: 12000
+  order: 2
+- effect: compressor
+  threshold_db: -18
+  ratio: 2.0
+  attack_ms: 1.5
+  release_ms: 90
+- effect: reverb
+  room_size: 0.22
+  damping: 0.55
+  wet_level: 0.12
+  dry_level: 1.0
+  width: 1.0
+- effect: fade_edges
+  in_ms: 0.1
+  out_ms: 25
+- effect: normalize_peak
+  target_db: -7
+notes: 'Oiler at max power, the taunt (Redline): a long strained roar (0.9 s, more growl) with a two-note whistle
+  (D and A) sliding up into it from 0.18 s: both at once, the biggest. Candidate taunt.roar B_roar_over_whistle
+  of untracked/sfx-candidates/oiler/make_candidates.py (same layers and seeds).'

@@ -1,0 +1,151 @@
+schema: ambition.sfxir.v1
+id: oiler_buff.power_down
+duration_ms: 1300
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 9200
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: valve
+  kind: noise_burst
+  mode: modal_foley
+  seed: 9201
+  modes:
+  - onset_ms: 0.0
+    attack_ms: 0.3
+    decay_ms: 40
+    start_hz: 900
+    end_hz: 900
+    sweep_ms: 40.0
+    bandwidth_hz: 30
+    power: 1
+  - onset_ms: 0.0
+    attack_ms: 0.3
+    decay_ms: 30
+    start_hz: 1600
+    end_hz: 1600
+    sweep_ms: 40.0
+    bandwidth_hz: 40
+    power: 0.6
+  gain_db: -8
+  start_ms: 0
+  duration_ms: 120
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 0
+    release_ms: 20
+  effects: []
+- name: exhale
+  kind: noise_burst
+  mode: burst
+  seed: 9202
+  color: white
+  gain_db: -6
+  start_ms: 10
+  duration_ms: 1250
+  pan: 0.0
+  envelope:
+    attack_ms: 30
+    hold_ms: 0
+    release_ms: 1150
+  effects:
+  - effect: highpass
+    cutoff_hz: 1200
+    order: 3
+  - effect: bandpass
+    center_hz: 2600
+    q: 0.5
+- name: exhale_fall
+  kind: noise_burst
+  mode: air_sweep
+  seed: 9203
+  start_hz: 4800
+  end_hz: 700
+  q: 0.5
+  gain_db: -8
+  start_ms: 20
+  duration_ms: 1200
+  pan: 0.0
+  envelope:
+    attack_ms: 10
+    hold_ms: 0
+    release_ms: 500
+  effects: []
+- name: whistle_fall
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 1150.0
+    - - 0.25
+      - 1150
+    - - 1
+      - 1150
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 1
+  - - 1
+    - 0
+  gain_db: -17
+  start_ms: 20
+  duration_ms: 900
+  pan: 0.0
+  envelope:
+    attack_ms: 12
+    hold_ms: 0
+    release_ms: 40
+  harmonics:
+  - ratio: 1
+    gain_db: 0
+  - ratio: 2
+    gain_db: -16
+  - ratio: 3
+    gain_db: -24
+  seed: 9204
+  noise_amount: 0.25
+  vibrato:
+    rate_hz: 4
+    depth_cents: 10
+- name: sigh
+  kind: noise_burst
+  mode: burst
+  seed: 9205
+  color: brown
+  gain_db: -10
+  start_ms: 0
+  duration_ms: 900
+  pan: 0.0
+  envelope:
+    attack_ms: 40
+    hold_ms: 0
+    release_ms: 800
+  effects:
+  - effect: lowpass
+    cutoff_hz: 300
+    order: 2
+postprocess:
+- effect: highpass
+  cutoff_hz: 30
+  order: 3
+- effect: lowpass
+  cutoff_hz: 12000
+  order: 2
+- effect: reverb
+  room_size: 0.2
+  damping: 0.55
+  wet_level: 0.08
+  dry_level: 1.0
+  width: 1.0
+- effect: fade_edges
+  in_ms: 0.1
+  out_ms: 25
+- effect: normalize_peak
+  target_db: -9
+notes: 'Oiler leaves max power (Ease Off): a valve clicks and the pressure goes out in one long breath: a hiss falling
+  from 4.8 kHz to 700 Hz over 1.2 s, a fading whistle, a low sigh. Candidate power_down A_long_exhale of untracked/sfx-candidates/oiler/make_candidates.py
+  (same layers and seeds).'

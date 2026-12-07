@@ -1,0 +1,346 @@
+schema: ambition.sfxir.v1
+id: oiler_buff.steam.charge.loop
+duration_ms: 1000
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 8700
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: hiss_0
+  kind: noise_burst
+  mode: air_sweep
+  seed: 8701
+  start_hz: 1100
+  end_hz: 4400
+  q: 0.6
+  gain_db: -5
+  start_ms: 0.0
+  duration_ms: 500
+  pan: -0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 0
+    release_ms: 0
+  effects: []
+- name: hiss_1
+  kind: noise_burst
+  mode: air_sweep
+  seed: 8702
+  start_hz: 1100
+  end_hz: 4400
+  q: 0.6
+  gain_db: -5
+  start_ms: 166.667
+  duration_ms: 500
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 0
+    release_ms: 0
+  effects: []
+- name: hiss_2
+  kind: noise_burst
+  mode: air_sweep
+  seed: 8703
+  start_hz: 1100
+  end_hz: 4400
+  q: 0.6
+  gain_db: -5
+  start_ms: 333.333
+  duration_ms: 500
+  pan: -0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 0
+    release_ms: 0
+  effects: []
+- name: hiss_3
+  kind: noise_burst
+  mode: air_sweep
+  seed: 8704
+  start_hz: 1100
+  end_hz: 4400
+  q: 0.6
+  gain_db: -5
+  start_ms: 500.0
+  duration_ms: 500
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 0
+    release_ms: 0
+  effects: []
+- name: hiss_4
+  kind: noise_burst
+  mode: air_sweep
+  seed: 8705
+  start_hz: 1100
+  end_hz: 4400
+  q: 0.6
+  gain_db: -5
+  start_ms: 666.667
+  duration_ms: 500
+  pan: -0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 0
+    release_ms: 0
+  effects: []
+- name: hiss_5
+  kind: noise_burst
+  mode: air_sweep
+  seed: 8706
+  start_hz: 1100
+  end_hz: 4400
+  q: 0.6
+  gain_db: -5
+  start_ms: 833.333
+  duration_ms: 500
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 0
+    release_ms: 0
+  effects: []
+- name: hiss_6
+  kind: noise_burst
+  mode: air_sweep
+  seed: 8707
+  start_hz: 1100
+  end_hz: 4400
+  q: 0.6
+  gain_db: -5
+  start_ms: 1000.0
+  duration_ms: 500
+  pan: -0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 0
+    release_ms: 0
+  effects: []
+- name: hiss_7
+  kind: noise_burst
+  mode: air_sweep
+  seed: 8708
+  start_hz: 1100
+  end_hz: 4400
+  q: 0.6
+  gain_db: -5
+  start_ms: 1166.667
+  duration_ms: 500
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 0
+    release_ms: 0
+  effects: []
+- name: hiss_8
+  kind: noise_burst
+  mode: air_sweep
+  seed: 8709
+  start_hz: 1100
+  end_hz: 4400
+  q: 0.6
+  gain_db: -5
+  start_ms: 1333.333
+  duration_ms: 500
+  pan: -0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 0
+    release_ms: 0
+  effects: []
+- name: hiss_9
+  kind: noise_burst
+  mode: air_sweep
+  seed: 8710
+  start_hz: 1100
+  end_hz: 4400
+  q: 0.6
+  gain_db: -5
+  start_ms: 1500.0
+  duration_ms: 500
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 0
+    release_ms: 0
+  effects: []
+- name: gauge_0
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 24
+    - - 1
+      - 38
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.3
+    - 0.7
+  - - 0.75
+    - 1
+  - - 1
+    - 0
+  gain_db: -9
+  start_ms: 40.0
+  duration_ms: 420
+  pan: 0.2
+  envelope:
+    attack_ms: 0.6
+    hold_ms: 0
+    release_ms: 6
+  effects:
+  - effect: bandpass
+    center_hz: 640
+    q: 2.5
+  - effect: highpass
+    cutoff_hz: 256.0
+    order: 2
+  seed: 8720
+  noise_amount: 0.25
+- name: gauge_1
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 24
+    - - 1
+      - 38
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.3
+    - 0.7
+  - - 0.75
+    - 1
+  - - 1
+    - 0
+  gain_db: -9
+  start_ms: 540.0
+  duration_ms: 420
+  pan: 0.2
+  envelope:
+    attack_ms: 0.6
+    hold_ms: 0
+    release_ms: 6
+  effects:
+  - effect: bandpass
+    center_hz: 640
+    q: 2.5
+  - effect: highpass
+    cutoff_hz: 256.0
+    order: 2
+  seed: 8720
+  noise_amount: 0.25
+- name: gauge_2
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 24
+    - - 1
+      - 38
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.3
+    - 0.7
+  - - 0.75
+    - 1
+  - - 1
+    - 0
+  gain_db: -9
+  start_ms: 1040.0
+  duration_ms: 420
+  pan: 0.2
+  envelope:
+    attack_ms: 0.6
+    hold_ms: 0
+    release_ms: 6
+  effects:
+  - effect: bandpass
+    center_hz: 640
+    q: 2.5
+  - effect: highpass
+    cutoff_hz: 256.0
+    order: 2
+  seed: 8720
+  noise_amount: 0.25
+- name: gauge_3
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points:
+    - - 0
+      - 24
+    - - 1
+      - 38
+    curve: exp
+  amplitude_points:
+  - - 0
+    - 0
+  - - 0.3
+    - 0.7
+  - - 0.75
+    - 1
+  - - 1
+    - 0
+  gain_db: -9
+  start_ms: 1540.0
+  duration_ms: 420
+  pan: 0.2
+  envelope:
+    attack_ms: 0.6
+    hold_ms: 0
+    release_ms: 6
+  effects:
+  - effect: bandpass
+    center_hz: 640
+    q: 2.5
+  - effect: highpass
+    cutoff_hz: 256.0
+    order: 2
+  seed: 8720
+  noise_amount: 0.25
+- name: body
+  kind: noise_burst
+  mode: burst
+  seed: 8721
+  color: brown
+  gain_db: -14
+  start_ms: 0
+  duration_ms: 1550
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 0
+    release_ms: 0
+  effects:
+  - effect: lowpass
+    cutoff_hz: 170
+    order: 2
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+  order: 3
+- effect: lowpass
+  cutoff_hz: 12000
+  order: 2
+notes: 'Oiler at max power, steam charge (a loop): a hiss rising for ever (air 1.1-4.4 kHz, an endless climb every
+  0.5 s) and a gauge creaking twice a second (stick-slip 24-38 Hz at 640 Hz) over a low body. Candidate steam.charge
+  A_rising_hiss_creak of untracked/sfx-candidates/oiler/make_candidates.py (same layers and seeds).'
+loop:
+  preroll_ms: 500
+  crossfade_ms: 10
+  postroll_ms: 40
+  normalize_peak_db: -13.0
