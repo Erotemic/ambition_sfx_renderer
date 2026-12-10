@@ -1,0 +1,66 @@
+schema: ambition.sfxir.v1
+id: world.lift.doors_close
+duration_ms: 620
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 731002
+  buffer_size: 128
+layers:
+- name: slide
+  kind: noise_burst
+  color: pink
+  gain_db: -16
+  start_ms: 0
+  duration_ms: 520
+  envelope:
+    attack_ms: 60
+    hold_ms: 260
+    release_ms: 200
+  effects:
+  - effect: bandpass
+    hz: 600
+    q: 0.4
+- name: runner_rattle
+  kind: noise_burst
+  color: white
+  gain_db: -30
+  start_ms: 20
+  duration_ms: 460
+  envelope:
+    attack_ms: 20
+    hold_ms: 300
+    release_ms: 140
+  effects:
+  - effect: bandpass
+    hz: 2400
+    q: 0.9
+- name: meet_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -12
+  start_ms: 500
+  duration_ms: 110
+  envelope:
+    attack_ms: 0
+    hold_ms: 10
+    release_ms: 100
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.6
+postprocess:
+- effect: highpass
+  cutoff_hz: 28
+- effect: lowpass
+  cutoff_hz: 3200
+- effect: deharsh
+  amount: 0.25
+- effect: soft_clip
+  drive: 0.3
+- effect: fade_edges
+  fade_in_ms: 0.1
+  fade_out_ms: 12
+- effect: normalize_peak
+  target_db: -10
+notes: "brass lift doors slide shut on their runner and meet"

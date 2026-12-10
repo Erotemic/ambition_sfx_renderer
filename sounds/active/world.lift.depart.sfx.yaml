@@ -1,0 +1,68 @@
+schema: ambition.sfxir.v1
+id: world.lift.depart
+duration_ms: 900
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 731004
+  buffer_size: 128
+layers:
+- name: brake_release
+  kind: noise_burst
+  color: pink
+  gain_db: -18
+  start_ms: 0
+  duration_ms: 140
+  envelope:
+    attack_ms: 0
+    hold_ms: 10
+    release_ms: 120
+  effects:
+  - effect: bandpass
+    hz: 900
+    q: 0.7
+- name: motor_spin_up
+  kind: dawdreamer_faust
+  dsp: patches/faust/tone.dsp
+  gain_db: -16
+  start_ms: 40
+  duration_ms: 860
+  parameters:
+    /AmbitionTone/freq:
+      start: 40
+      end: 78
+      curve: linear
+    /AmbitionTone/gain: -18
+  envelope:
+    attack_ms: 260
+    hold_ms: 300
+    release_ms: 300
+- name: cable_creak
+  kind: noise_burst
+  color: brown
+  gain_db: -24
+  start_ms: 80
+  duration_ms: 600
+  envelope:
+    attack_ms: 80
+    hold_ms: 200
+    release_ms: 320
+  effects:
+  - effect: bandpass
+    hz: 340
+    q: 0.5
+postprocess:
+- effect: highpass
+  cutoff_hz: 28
+- effect: lowpass
+  cutoff_hz: 2400
+- effect: deharsh
+  amount: 0.25
+- effect: soft_clip
+  drive: 0.3
+- effect: fade_edges
+  fade_in_ms: 0.1
+  fade_out_ms: 12
+- effect: normalize_peak
+  target_db: -11
+notes: "the cabin's brake lets go and its motor spins up"
