@@ -1,16 +1,16 @@
 schema: ambition.sfxir.v1
 id: poker.card.shuffle
-duration_ms: 700
+duration_ms: 982
 render:
   sample_rate: 48000
   channels: 2
   seed: 4104
   buffer_size: 128
 layers:
-- name: r0_snap
+- name: r0_0_snap
   kind: noise_burst
   color: white
-  gain_db: -21.7
+  gain_db: -15
   start_ms: 0
   duration_ms: 14
   envelope:
@@ -19,27 +19,41 @@ layers:
     release_ms: 12.7
   effects:
   - effect: bandpass
-    hz: 2861
-    q: 0.8
-- name: r0_paper
+    hz: 6539
+    q: 0.7
+- name: r0_0_paper
   kind: noise_burst
   color: pink
-  gain_db: -31.7
-  start_ms: 2
-  duration_ms: 34
+  gain_db: -30
+  start_ms: 1
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 32.7
+    release_ms: 20.7
   effects:
   - effect: bandpass
-    hz: 1500
+    hz: 1100
     q: 0.6
-- name: r1_snap
+- name: r0_0_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -31
+  start_ms: 0
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r0_1_snap
   kind: noise_burst
   color: white
-  gain_db: -20.2
-  start_ms: 26
+  gain_db: -15
+  start_ms: 11.1
   duration_ms: 14
   envelope:
     attack_ms: 0.3
@@ -47,27 +61,41 @@ layers:
     release_ms: 12.7
   effects:
   - effect: bandpass
-    hz: 2597
-    q: 0.8
-- name: r1_paper
+    hz: 5833
+    q: 0.7
+- name: r0_1_paper
   kind: noise_burst
   color: pink
-  gain_db: -30.2
-  start_ms: 28
-  duration_ms: 34
+  gain_db: -30
+  start_ms: 12.1
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 32.7
+    release_ms: 20.7
   effects:
   - effect: bandpass
-    hz: 1500
+    hz: 1100
     q: 0.6
-- name: r2_snap
+- name: r0_1_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -31
+  start_ms: 11.1
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r0_2_snap
   kind: noise_burst
   color: white
-  gain_db: -20.5
-  start_ms: 50.9
+  gain_db: -13.5
+  start_ms: 20.9
   duration_ms: 14
   envelope:
     attack_ms: 0.3
@@ -75,27 +103,391 @@ layers:
     release_ms: 12.7
   effects:
   - effect: bandpass
-    hz: 2867
-    q: 0.8
-- name: r2_paper
+    hz: 7049
+    q: 0.7
+- name: r0_2_paper
+  kind: noise_burst
+  color: pink
+  gain_db: -28.5
+  start_ms: 21.9
+  duration_ms: 22
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 20.7
+  effects:
+  - effect: bandpass
+    hz: 1100
+    q: 0.6
+- name: r0_2_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -29.5
+  start_ms: 20.9
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r0_3_snap
+  kind: noise_burst
+  color: white
+  gain_db: -12.3
+  start_ms: 30.2
+  duration_ms: 14
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 12.7
+  effects:
+  - effect: bandpass
+    hz: 8038
+    q: 0.7
+- name: r0_3_paper
+  kind: noise_burst
+  color: pink
+  gain_db: -27.3
+  start_ms: 31.2
+  duration_ms: 22
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 20.7
+  effects:
+  - effect: bandpass
+    hz: 1100
+    q: 0.6
+- name: r0_3_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -28.3
+  start_ms: 30.2
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r0_4_snap
+  kind: noise_burst
+  color: white
+  gain_db: -11.9
+  start_ms: 42.2
+  duration_ms: 14
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 12.7
+  effects:
+  - effect: bandpass
+    hz: 6159
+    q: 0.7
+- name: r0_4_paper
+  kind: noise_burst
+  color: pink
+  gain_db: -26.9
+  start_ms: 43.2
+  duration_ms: 22
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 20.7
+  effects:
+  - effect: bandpass
+    hz: 1100
+    q: 0.6
+- name: r0_4_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -27.9
+  start_ms: 42.2
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r0_5_snap
+  kind: noise_burst
+  color: white
+  gain_db: -11.7
+  start_ms: 51.5
+  duration_ms: 14
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 12.7
+  effects:
+  - effect: bandpass
+    hz: 6392
+    q: 0.7
+- name: r0_5_paper
+  kind: noise_burst
+  color: pink
+  gain_db: -26.7
+  start_ms: 52.5
+  duration_ms: 22
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 20.7
+  effects:
+  - effect: bandpass
+    hz: 1100
+    q: 0.6
+- name: r0_5_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -27.7
+  start_ms: 51.5
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r0_6_snap
+  kind: noise_burst
+  color: white
+  gain_db: -11.3
+  start_ms: 62.3
+  duration_ms: 14
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 12.7
+  effects:
+  - effect: bandpass
+    hz: 6434
+    q: 0.7
+- name: r0_6_paper
+  kind: noise_burst
+  color: pink
+  gain_db: -26.3
+  start_ms: 63.3
+  duration_ms: 22
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 20.7
+  effects:
+  - effect: bandpass
+    hz: 1100
+    q: 0.6
+- name: r0_6_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -27.3
+  start_ms: 62.3
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r0_7_snap
+  kind: noise_burst
+  color: white
+  gain_db: -13
+  start_ms: 75.1
+  duration_ms: 14
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 12.7
+  effects:
+  - effect: bandpass
+    hz: 8147
+    q: 0.7
+- name: r0_7_paper
+  kind: noise_burst
+  color: pink
+  gain_db: -28
+  start_ms: 76.1
+  duration_ms: 22
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 20.7
+  effects:
+  - effect: bandpass
+    hz: 1100
+    q: 0.6
+- name: r0_7_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -29
+  start_ms: 75.1
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r0_8_snap
+  kind: noise_burst
+  color: white
+  gain_db: -10
+  start_ms: 87.1
+  duration_ms: 14
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 12.7
+  effects:
+  - effect: bandpass
+    hz: 6537
+    q: 0.7
+- name: r0_8_paper
+  kind: noise_burst
+  color: pink
+  gain_db: -25
+  start_ms: 88.1
+  duration_ms: 22
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 20.7
+  effects:
+  - effect: bandpass
+    hz: 1100
+    q: 0.6
+- name: r0_8_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -26
+  start_ms: 87.1
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: body0
+  kind: noise_burst
+  color: brown
+  gain_db: -3
+  start_ms: -2
+  duration_ms: 110
+  envelope:
+    attack_ms: 20
+    hold_ms: 1
+    release_ms: 89
+  effects:
+  - effect: bandpass
+    hz: 110
+    q: 0.6
+- name: r1_0_snap
+  kind: noise_burst
+  color: white
+  gain_db: -13.8
+  start_ms: 238
+  duration_ms: 14
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 12.7
+  effects:
+  - effect: bandpass
+    hz: 7149
+    q: 0.7
+- name: r1_0_paper
+  kind: noise_burst
+  color: pink
+  gain_db: -28.8
+  start_ms: 239
+  duration_ms: 22
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 20.7
+  effects:
+  - effect: bandpass
+    hz: 1100
+    q: 0.6
+- name: r1_0_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -29.8
+  start_ms: 238
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r1_1_snap
+  kind: noise_burst
+  color: white
+  gain_db: -15.5
+  start_ms: 250.7
+  duration_ms: 14
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 12.7
+  effects:
+  - effect: bandpass
+    hz: 6235
+    q: 0.7
+- name: r1_1_paper
   kind: noise_burst
   color: pink
   gain_db: -30.5
-  start_ms: 52.9
-  duration_ms: 34
+  start_ms: 251.7
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 32.7
+    release_ms: 20.7
   effects:
   - effect: bandpass
-    hz: 1500
+    hz: 1100
     q: 0.6
-- name: r3_snap
+- name: r1_1_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -31.5
+  start_ms: 250.7
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r1_2_snap
   kind: noise_burst
   color: white
-  gain_db: -19.1
-  start_ms: 74.7
+  gain_db: -12.2
+  start_ms: 261.2
   duration_ms: 14
   envelope:
     attack_ms: 0.3
@@ -103,27 +495,125 @@ layers:
     release_ms: 12.7
   effects:
   - effect: bandpass
-    hz: 2716
-    q: 0.8
-- name: r3_paper
+    hz: 6851
+    q: 0.7
+- name: r1_2_paper
+  kind: noise_burst
+  color: pink
+  gain_db: -27.2
+  start_ms: 262.2
+  duration_ms: 22
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 20.7
+  effects:
+  - effect: bandpass
+    hz: 1100
+    q: 0.6
+- name: r1_2_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -28.2
+  start_ms: 261.2
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r1_3_snap
+  kind: noise_burst
+  color: white
+  gain_db: -12.7
+  start_ms: 273.8
+  duration_ms: 14
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 12.7
+  effects:
+  - effect: bandpass
+    hz: 6107
+    q: 0.7
+- name: r1_3_paper
+  kind: noise_burst
+  color: pink
+  gain_db: -27.7
+  start_ms: 274.8
+  duration_ms: 22
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 20.7
+  effects:
+  - effect: bandpass
+    hz: 1100
+    q: 0.6
+- name: r1_3_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -28.7
+  start_ms: 273.8
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r1_4_snap
+  kind: noise_burst
+  color: white
+  gain_db: -14.1
+  start_ms: 285.6
+  duration_ms: 14
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 12.7
+  effects:
+  - effect: bandpass
+    hz: 6008
+    q: 0.7
+- name: r1_4_paper
   kind: noise_burst
   color: pink
   gain_db: -29.1
-  start_ms: 76.7
-  duration_ms: 34
+  start_ms: 286.6
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 32.7
+    release_ms: 20.7
   effects:
   - effect: bandpass
-    hz: 1500
+    hz: 1100
     q: 0.6
-- name: r4_snap
+- name: r1_4_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -30.1
+  start_ms: 285.6
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r1_5_snap
   kind: noise_burst
   color: white
-  gain_db: -20.5
-  start_ms: 97.5
+  gain_db: -11.3
+  start_ms: 297.9
   duration_ms: 14
   envelope:
     attack_ms: 0.3
@@ -131,27 +621,41 @@ layers:
     release_ms: 12.7
   effects:
   - effect: bandpass
-    hz: 2952
-    q: 0.8
-- name: r4_paper
+    hz: 7954
+    q: 0.7
+- name: r1_5_paper
   kind: noise_burst
   color: pink
-  gain_db: -30.5
-  start_ms: 99.5
-  duration_ms: 34
+  gain_db: -26.3
+  start_ms: 298.9
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 32.7
+    release_ms: 20.7
   effects:
   - effect: bandpass
-    hz: 1500
+    hz: 1100
     q: 0.6
-- name: r5_snap
+- name: r1_5_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -27.3
+  start_ms: 297.9
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r1_6_snap
   kind: noise_burst
   color: white
-  gain_db: -21
-  start_ms: 119.1
+  gain_db: -13.4
+  start_ms: 309.2
   duration_ms: 14
   envelope:
     attack_ms: 0.3
@@ -159,27 +663,41 @@ layers:
     release_ms: 12.7
   effects:
   - effect: bandpass
-    hz: 2617
-    q: 0.8
-- name: r5_paper
+    hz: 7201
+    q: 0.7
+- name: r1_6_paper
   kind: noise_burst
   color: pink
-  gain_db: -31
-  start_ms: 121.1
-  duration_ms: 34
+  gain_db: -28.4
+  start_ms: 310.2
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 32.7
+    release_ms: 20.7
   effects:
   - effect: bandpass
-    hz: 1500
+    hz: 1100
     q: 0.6
-- name: r6_snap
+- name: r1_6_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -29.4
+  start_ms: 309.2
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r1_7_snap
   kind: noise_burst
   color: white
-  gain_db: -20.4
-  start_ms: 139.6
+  gain_db: -13.1
+  start_ms: 321.3
   duration_ms: 14
   envelope:
     attack_ms: 0.3
@@ -187,27 +705,41 @@ layers:
     release_ms: 12.7
   effects:
   - effect: bandpass
-    hz: 2425
-    q: 0.8
-- name: r6_paper
+    hz: 5564
+    q: 0.7
+- name: r1_7_paper
   kind: noise_burst
   color: pink
-  gain_db: -30.4
-  start_ms: 141.6
-  duration_ms: 34
+  gain_db: -28.1
+  start_ms: 322.3
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 32.7
+    release_ms: 20.7
   effects:
   - effect: bandpass
-    hz: 1500
+    hz: 1100
     q: 0.6
-- name: r7_snap
+- name: r1_7_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -29.1
+  start_ms: 321.3
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r1_8_snap
   kind: noise_burst
   color: white
-  gain_db: -21.8
-  start_ms: 159.1
+  gain_db: -12.5
+  start_ms: 334
   duration_ms: 14
   envelope:
     attack_ms: 0.3
@@ -215,27 +747,55 @@ layers:
     release_ms: 12.7
   effects:
   - effect: bandpass
-    hz: 2611
-    q: 0.8
-- name: r7_paper
+    hz: 6662
+    q: 0.7
+- name: r1_8_paper
   kind: noise_burst
   color: pink
-  gain_db: -31.8
-  start_ms: 161.1
-  duration_ms: 34
+  gain_db: -27.5
+  start_ms: 335
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 32.7
+    release_ms: 20.7
   effects:
   - effect: bandpass
-    hz: 1500
+    hz: 1100
     q: 0.6
-- name: r8_snap
+- name: r1_8_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -28.5
+  start_ms: 334
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: body1
+  kind: noise_burst
+  color: brown
+  gain_db: -3
+  start_ms: 246.5
+  duration_ms: 110
+  envelope:
+    attack_ms: 20
+    hold_ms: 1
+    release_ms: 89
+  effects:
+  - effect: bandpass
+    hz: 110
+    q: 0.6
+- name: r2_0_snap
   kind: noise_burst
   color: white
-  gain_db: -20.7
-  start_ms: 177.5
+  gain_db: -15.6
+  start_ms: 486.5
   duration_ms: 14
   envelope:
     attack_ms: 0.3
@@ -243,111 +803,41 @@ layers:
     release_ms: 12.7
   effects:
   - effect: bandpass
-    hz: 2777
-    q: 0.8
-- name: r8_paper
-  kind: noise_burst
-  color: pink
-  gain_db: -30.7
-  start_ms: 179.5
-  duration_ms: 34
-  envelope:
-    attack_ms: 0.3
-    hold_ms: 1
-    release_ms: 32.7
-  effects:
-  - effect: bandpass
-    hz: 1500
-    q: 0.6
-- name: r9_snap
-  kind: noise_burst
-  color: white
-  gain_db: -19.5
-  start_ms: 194.7
-  duration_ms: 14
-  envelope:
-    attack_ms: 0.3
-    hold_ms: 1
-    release_ms: 12.7
-  effects:
-  - effect: bandpass
-    hz: 3441
-    q: 0.8
-- name: r9_paper
-  kind: noise_burst
-  color: pink
-  gain_db: -29.5
-  start_ms: 196.7
-  duration_ms: 34
-  envelope:
-    attack_ms: 0.3
-    hold_ms: 1
-    release_ms: 32.7
-  effects:
-  - effect: bandpass
-    hz: 1500
-    q: 0.6
-- name: r10_snap
-  kind: noise_burst
-  color: white
-  gain_db: -19.8
-  start_ms: 210.9
-  duration_ms: 14
-  envelope:
-    attack_ms: 0.3
-    hold_ms: 1
-    release_ms: 12.7
-  effects:
-  - effect: bandpass
-    hz: 2908
-    q: 0.8
-- name: r10_paper
-  kind: noise_burst
-  color: pink
-  gain_db: -29.8
-  start_ms: 212.9
-  duration_ms: 34
-  envelope:
-    attack_ms: 0.3
-    hold_ms: 1
-    release_ms: 32.7
-  effects:
-  - effect: bandpass
-    hz: 1500
-    q: 0.6
-- name: r11_snap
-  kind: noise_burst
-  color: white
-  gain_db: -20.6
-  start_ms: 226
-  duration_ms: 14
-  envelope:
-    attack_ms: 0.3
-    hold_ms: 1
-    release_ms: 12.7
-  effects:
-  - effect: bandpass
-    hz: 2611
-    q: 0.8
-- name: r11_paper
+    hz: 6834
+    q: 0.7
+- name: r2_0_paper
   kind: noise_burst
   color: pink
   gain_db: -30.6
-  start_ms: 228
-  duration_ms: 34
+  start_ms: 487.5
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 32.7
+    release_ms: 20.7
   effects:
   - effect: bandpass
-    hz: 1500
+    hz: 1100
     q: 0.6
-- name: r12_snap
+- name: r2_0_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -31.6
+  start_ms: 486.5
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r2_1_snap
   kind: noise_burst
   color: white
-  gain_db: -20.4
-  start_ms: 240
+  gain_db: -15.1
+  start_ms: 495.8
   duration_ms: 14
   envelope:
     attack_ms: 0.3
@@ -355,27 +845,41 @@ layers:
     release_ms: 12.7
   effects:
   - effect: bandpass
-    hz: 2468
-    q: 0.8
-- name: r12_paper
+    hz: 6650
+    q: 0.7
+- name: r2_1_paper
   kind: noise_burst
   color: pink
-  gain_db: -30.4
-  start_ms: 242
-  duration_ms: 34
+  gain_db: -30.1
+  start_ms: 496.8
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 32.7
+    release_ms: 20.7
   effects:
   - effect: bandpass
-    hz: 1500
+    hz: 1100
     q: 0.6
-- name: r13_snap
+- name: r2_1_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -31.1
+  start_ms: 495.8
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r2_2_snap
   kind: noise_burst
   color: white
-  gain_db: -19.7
-  start_ms: 255.1
+  gain_db: -13.7
+  start_ms: 505.8
   duration_ms: 14
   envelope:
     attack_ms: 0.3
@@ -383,27 +887,41 @@ layers:
     release_ms: 12.7
   effects:
   - effect: bandpass
-    hz: 2678
-    q: 0.8
-- name: r13_paper
+    hz: 7319
+    q: 0.7
+- name: r2_2_paper
   kind: noise_burst
   color: pink
+  gain_db: -28.7
+  start_ms: 506.8
+  duration_ms: 22
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 20.7
+  effects:
+  - effect: bandpass
+    hz: 1100
+    q: 0.6
+- name: r2_2_thud
+  kind: noise_burst
+  color: brown
   gain_db: -29.7
-  start_ms: 257.1
-  duration_ms: 34
+  start_ms: 505.8
+  duration_ms: 24
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 32.7
+    release_ms: 22.7
   effects:
   - effect: bandpass
-    hz: 1500
-    q: 0.6
-- name: r14_snap
+    hz: 180
+    q: 0.7
+- name: r2_3_snap
   kind: noise_burst
   color: white
-  gain_db: -19.2
-  start_ms: 271.3
+  gain_db: -13
+  start_ms: 517.6
   duration_ms: 14
   envelope:
     attack_ms: 0.3
@@ -411,27 +929,41 @@ layers:
     release_ms: 12.7
   effects:
   - effect: bandpass
-    hz: 2619
-    q: 0.8
-- name: r14_paper
+    hz: 6539
+    q: 0.7
+- name: r2_3_paper
   kind: noise_burst
   color: pink
-  gain_db: -29.2
-  start_ms: 273.3
-  duration_ms: 34
+  gain_db: -28
+  start_ms: 518.6
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 32.7
+    release_ms: 20.7
   effects:
   - effect: bandpass
-    hz: 1500
+    hz: 1100
     q: 0.6
-- name: r15_snap
+- name: r2_3_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -29
+  start_ms: 517.6
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r2_4_snap
   kind: noise_burst
   color: white
-  gain_db: -19.1
-  start_ms: 288.5
+  gain_db: -14.1
+  start_ms: 530
   duration_ms: 14
   envelope:
     attack_ms: 0.3
@@ -439,27 +971,41 @@ layers:
     release_ms: 12.7
   effects:
   - effect: bandpass
-    hz: 3350
-    q: 0.8
-- name: r15_paper
+    hz: 6786
+    q: 0.7
+- name: r2_4_paper
   kind: noise_burst
   color: pink
   gain_db: -29.1
-  start_ms: 290.5
-  duration_ms: 34
+  start_ms: 531
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 32.7
+    release_ms: 20.7
   effects:
   - effect: bandpass
-    hz: 1500
+    hz: 1100
     q: 0.6
-- name: r16_snap
+- name: r2_4_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -30.1
+  start_ms: 530
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r2_5_snap
   kind: noise_burst
   color: white
-  gain_db: -20.4
-  start_ms: 306.9
+  gain_db: -12.6
+  start_ms: 540.1
   duration_ms: 14
   envelope:
     attack_ms: 0.3
@@ -467,27 +1013,41 @@ layers:
     release_ms: 12.7
   effects:
   - effect: bandpass
-    hz: 2583
-    q: 0.8
-- name: r16_paper
+    hz: 6479
+    q: 0.7
+- name: r2_5_paper
   kind: noise_burst
   color: pink
-  gain_db: -30.4
-  start_ms: 308.9
-  duration_ms: 34
+  gain_db: -27.6
+  start_ms: 541.1
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 32.7
+    release_ms: 20.7
   effects:
   - effect: bandpass
-    hz: 1500
+    hz: 1100
     q: 0.6
-- name: r17_snap
+- name: r2_5_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -28.6
+  start_ms: 540.1
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r2_6_snap
   kind: noise_burst
   color: white
-  gain_db: -19.8
-  start_ms: 326.4
+  gain_db: -13.5
+  start_ms: 549.4
   duration_ms: 14
   envelope:
     attack_ms: 0.3
@@ -495,27 +1055,41 @@ layers:
     release_ms: 12.7
   effects:
   - effect: bandpass
-    hz: 3020
-    q: 0.8
-- name: r17_paper
+    hz: 5768
+    q: 0.7
+- name: r2_6_paper
   kind: noise_burst
   color: pink
-  gain_db: -29.8
-  start_ms: 328.4
-  duration_ms: 34
+  gain_db: -28.5
+  start_ms: 550.4
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 32.7
+    release_ms: 20.7
   effects:
   - effect: bandpass
-    hz: 1500
+    hz: 1100
     q: 0.6
-- name: r18_snap
+- name: r2_6_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -29.5
+  start_ms: 549.4
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r2_7_snap
   kind: noise_burst
   color: white
-  gain_db: -19.2
-  start_ms: 346.9
+  gain_db: -11.7
+  start_ms: 561.9
   duration_ms: 14
   envelope:
     attack_ms: 0.3
@@ -523,27 +1097,41 @@ layers:
     release_ms: 12.7
   effects:
   - effect: bandpass
-    hz: 2430
-    q: 0.8
-- name: r18_paper
+    hz: 7570
+    q: 0.7
+- name: r2_7_paper
   kind: noise_burst
   color: pink
-  gain_db: -29.2
-  start_ms: 348.9
-  duration_ms: 34
+  gain_db: -26.7
+  start_ms: 562.9
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 32.7
+    release_ms: 20.7
   effects:
   - effect: bandpass
-    hz: 1500
+    hz: 1100
     q: 0.6
-- name: r19_snap
+- name: r2_7_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -27.7
+  start_ms: 561.9
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
+- name: r2_8_snap
   kind: noise_burst
   color: white
-  gain_db: -21.9
-  start_ms: 368.5
+  gain_db: -9.9
+  start_ms: 571.5
   duration_ms: 14
   envelope:
     attack_ms: 0.3
@@ -551,91 +1139,63 @@ layers:
     release_ms: 12.7
   effects:
   - effect: bandpass
-    hz: 2989
-    q: 0.8
-- name: r19_paper
+    hz: 6631
+    q: 0.7
+- name: r2_8_paper
   kind: noise_burst
   color: pink
-  gain_db: -31.9
-  start_ms: 370.5
-  duration_ms: 34
+  gain_db: -24.9
+  start_ms: 572.5
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 32.7
+    release_ms: 20.7
   effects:
   - effect: bandpass
-    hz: 1500
+    hz: 1100
     q: 0.6
-- name: r20_snap
+- name: r2_8_thud
   kind: noise_burst
-  color: white
-  gain_db: -21.6
-  start_ms: 391.3
-  duration_ms: 14
+  color: brown
+  gain_db: -25.9
+  start_ms: 571.5
+  duration_ms: 24
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 12.7
+    release_ms: 22.7
   effects:
   - effect: bandpass
-    hz: 3553
-    q: 0.8
-- name: r20_paper
+    hz: 180
+    q: 0.7
+- name: body2
   kind: noise_burst
-  color: pink
-  gain_db: -31.6
-  start_ms: 393.3
-  duration_ms: 34
+  color: brown
+  gain_db: -3
+  start_ms: 482.5
+  duration_ms: 110
   envelope:
-    attack_ms: 0.3
+    attack_ms: 20
     hold_ms: 1
-    release_ms: 32.7
+    release_ms: 89
   effects:
   - effect: bandpass
-    hz: 1500
-    q: 0.6
-- name: r21_snap
-  kind: noise_burst
-  color: white
-  gain_db: -19.9
-  start_ms: 415.1
-  duration_ms: 14
-  envelope:
-    attack_ms: 0.3
-    hold_ms: 1
-    release_ms: 12.7
-  effects:
-  - effect: bandpass
-    hz: 2436
-    q: 0.8
-- name: r21_paper
-  kind: noise_burst
-  color: pink
-  gain_db: -29.9
-  start_ms: 417.1
-  duration_ms: 34
-  envelope:
-    attack_ms: 0.3
-    hold_ms: 1
-    release_ms: 32.7
-  effects:
-  - effect: bandpass
-    hz: 1500
+    hz: 110
     q: 0.6
 - name: bridge
   kind: noise_burst
   color: pink
-  gain_db: -16
-  start_ms: 460
+  gain_db: -18
+  start_ms: 722.5
   duration_ms: 220
   envelope:
-    attack_ms: 0.3
+    attack_ms: 30
     hold_ms: 1
-    release_ms: 218.7
+    release_ms: 189
   effects:
   - effect: bandpass
-    hz: 1800
+    hz: 3600
     q: 0.5
 postprocess:
 - effect: highpass

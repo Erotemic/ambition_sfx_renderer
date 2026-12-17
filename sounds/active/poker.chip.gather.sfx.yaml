@@ -1,530 +1,602 @@
 schema: ambition.sfxir.v1
 id: poker.chip.gather
-duration_ms: 460
+duration_ms: 540
 render:
   sample_rate: 48000
   channels: 2
   seed: 4108
   buffer_size: 128
 layers:
-- name: slide
+- name: rake
   kind: noise_burst
   color: brown
-  gain_db: -14
+  gain_db: 0
   start_ms: 0
-  duration_ms: 380
+  duration_ms: 480
   envelope:
-    attack_ms: 30
+    attack_ms: 40
     hold_ms: 1
-    release_ms: 349
+    release_ms: 439
   effects:
   - effect: bandpass
-    hz: 900
-    q: 0.5
+    hz: 250
+    q: 0.6
 - name: g0_click
   kind: noise_burst
   color: white
-  gain_db: -23.8
-  start_ms: 352.5
-  duration_ms: 9
+  gain_db: -28.4
+  start_ms: 383
+  duration_ms: 6
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 7.7
+    release_ms: 4.7
   effects:
   - effect: bandpass
-    hz: 4251
-    q: 1.2
+    hz: 7401
+    q: 1
 - name: g0_ring
   kind: synth_tone
   waveform: sine
-  frequency_hz: 2378.4
-  gain_db: -29.8
-  start_ms: 352.5
-  duration_ms: 38
+  frequency_hz: 5497.9
+  gain_db: -37.4
+  start_ms: 383
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 36.7
+    release_ms: 20.7
 - name: g0_ring2
   kind: synth_tone
   waveform: sine
-  frequency_hz: 3765
-  gain_db: -34.8
-  start_ms: 352.5
-  duration_ms: 26
+  frequency_hz: 8352.5
+  gain_db: -41.4
+  start_ms: 383
+  duration_ms: 14
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 24.7
+    release_ms: 12.7
 - name: g1_click
   kind: noise_burst
   color: white
-  gain_db: -22.4
-  start_ms: 42.4
-  duration_ms: 9
+  gain_db: -28.6
+  start_ms: 155.9
+  duration_ms: 6
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 7.7
+    release_ms: 4.7
   effects:
   - effect: bandpass
-    hz: 4375
-    q: 1.2
+    hz: 7309
+    q: 1
 - name: g1_ring
   kind: synth_tone
   waveform: sine
-  frequency_hz: 2448
-  gain_db: -28.4
-  start_ms: 42.4
-  duration_ms: 38
+  frequency_hz: 5429.5
+  gain_db: -37.6
+  start_ms: 155.9
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 36.7
+    release_ms: 20.7
 - name: g1_ring2
   kind: synth_tone
   waveform: sine
-  frequency_hz: 3875.1
-  gain_db: -33.4
-  start_ms: 42.4
-  duration_ms: 26
+  frequency_hz: 8248.7
+  gain_db: -41.6
+  start_ms: 155.9
+  duration_ms: 14
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 24.7
+    release_ms: 12.7
 - name: g2_click
   kind: noise_burst
   color: white
-  gain_db: -20.1
-  start_ms: 292.2
-  duration_ms: 9
+  gain_db: -27.8
+  start_ms: 427.5
+  duration_ms: 6
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 7.7
+    release_ms: 4.7
   effects:
   - effect: bandpass
-    hz: 3870
-    q: 1.2
+    hz: 7560
+    q: 1
 - name: g2_ring
   kind: synth_tone
   waveform: sine
-  frequency_hz: 2165.1
-  gain_db: -26.1
-  start_ms: 292.2
-  duration_ms: 38
+  frequency_hz: 5615.8
+  gain_db: -36.8
+  start_ms: 427.5
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 36.7
+    release_ms: 20.7
 - name: g2_ring2
   kind: synth_tone
   waveform: sine
-  frequency_hz: 3427.3
-  gain_db: -31.1
-  start_ms: 292.2
-  duration_ms: 26
+  frequency_hz: 8531.7
+  gain_db: -40.8
+  start_ms: 427.5
+  duration_ms: 14
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 24.7
+    release_ms: 12.7
 - name: g3_click
   kind: noise_burst
   color: white
-  gain_db: -24.6
-  start_ms: 51.7
-  duration_ms: 9
+  gain_db: -27.7
+  start_ms: 220.8
+  duration_ms: 6
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 7.7
+    release_ms: 4.7
   effects:
   - effect: bandpass
-    hz: 3940
-    q: 1.2
+    hz: 7315
+    q: 1
 - name: g3_ring
   kind: synth_tone
   waveform: sine
-  frequency_hz: 2204.7
-  gain_db: -30.6
-  start_ms: 51.7
-  duration_ms: 38
+  frequency_hz: 5433.9
+  gain_db: -36.7
+  start_ms: 220.8
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 36.7
+    release_ms: 20.7
 - name: g3_ring2
   kind: synth_tone
   waveform: sine
-  frequency_hz: 3489.9
-  gain_db: -35.6
-  start_ms: 51.7
-  duration_ms: 26
+  frequency_hz: 8255.4
+  gain_db: -40.7
+  start_ms: 220.8
+  duration_ms: 14
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 24.7
+    release_ms: 12.7
 - name: g4_click
   kind: noise_burst
   color: white
-  gain_db: -22.4
-  start_ms: 160.5
-  duration_ms: 9
+  gain_db: -26.5
+  start_ms: 240.3
+  duration_ms: 6
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 7.7
+    release_ms: 4.7
   effects:
   - effect: bandpass
-    hz: 4458
-    q: 1.2
+    hz: 6888
+    q: 1
 - name: g4_ring
   kind: synth_tone
   waveform: sine
-  frequency_hz: 2494.3
-  gain_db: -28.4
-  start_ms: 160.5
-  duration_ms: 38
+  frequency_hz: 5117.1
+  gain_db: -35.5
+  start_ms: 240.3
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 36.7
+    release_ms: 20.7
 - name: g4_ring2
   kind: synth_tone
   waveform: sine
-  frequency_hz: 3948.4
-  gain_db: -33.4
-  start_ms: 160.5
-  duration_ms: 26
+  frequency_hz: 7774.1
+  gain_db: -39.5
+  start_ms: 240.3
+  duration_ms: 14
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 24.7
+    release_ms: 12.7
 - name: g5_click
   kind: noise_burst
   color: white
-  gain_db: -21.3
-  start_ms: 68.8
-  duration_ms: 9
+  gain_db: -25.9
+  start_ms: 384.8
+  duration_ms: 6
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 7.7
+    release_ms: 4.7
   effects:
   - effect: bandpass
-    hz: 4383
-    q: 1.2
+    hz: 7276
+    q: 1
 - name: g5_ring
   kind: synth_tone
   waveform: sine
-  frequency_hz: 2452.2
-  gain_db: -27.3
-  start_ms: 68.8
-  duration_ms: 38
+  frequency_hz: 5405.1
+  gain_db: -34.9
+  start_ms: 384.8
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 36.7
+    release_ms: 20.7
 - name: g5_ring2
   kind: synth_tone
   waveform: sine
-  frequency_hz: 3881.9
-  gain_db: -32.3
-  start_ms: 68.8
-  duration_ms: 26
+  frequency_hz: 8211.6
+  gain_db: -38.9
+  start_ms: 384.8
+  duration_ms: 14
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 24.7
+    release_ms: 12.7
 - name: g6_click
   kind: noise_burst
   color: white
-  gain_db: -20.8
-  start_ms: 50.9
-  duration_ms: 9
+  gain_db: -27.5
+  start_ms: 256
+  duration_ms: 6
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 7.7
+    release_ms: 4.7
   effects:
   - effect: bandpass
-    hz: 3881
-    q: 1.2
+    hz: 6786
+    q: 1
 - name: g6_ring
   kind: synth_tone
   waveform: sine
-  frequency_hz: 2171.4
-  gain_db: -26.8
-  start_ms: 50.9
-  duration_ms: 38
+  frequency_hz: 5041.2
+  gain_db: -36.5
+  start_ms: 256
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 36.7
+    release_ms: 20.7
 - name: g6_ring2
   kind: synth_tone
   waveform: sine
-  frequency_hz: 3437.3
-  gain_db: -31.8
-  start_ms: 50.9
-  duration_ms: 26
+  frequency_hz: 7658.8
+  gain_db: -40.5
+  start_ms: 256
+  duration_ms: 14
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 24.7
+    release_ms: 12.7
 - name: g7_click
   kind: noise_burst
   color: white
-  gain_db: -21.2
-  start_ms: 365
-  duration_ms: 9
+  gain_db: -27.4
+  start_ms: 53.1
+  duration_ms: 6
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 7.7
+    release_ms: 4.7
   effects:
   - effect: bandpass
-    hz: 4201
-    q: 1.2
+    hz: 6602
+    q: 1
 - name: g7_ring
   kind: synth_tone
   waveform: sine
-  frequency_hz: 2350.6
-  gain_db: -27.2
-  start_ms: 365
-  duration_ms: 38
+  frequency_hz: 4904.7
+  gain_db: -36.4
+  start_ms: 53.1
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 36.7
+    release_ms: 20.7
 - name: g7_ring2
   kind: synth_tone
   waveform: sine
-  frequency_hz: 3720.9
-  gain_db: -32.2
-  start_ms: 365
-  duration_ms: 26
+  frequency_hz: 7451.3
+  gain_db: -40.4
+  start_ms: 53.1
+  duration_ms: 14
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 24.7
+    release_ms: 12.7
 - name: g8_click
   kind: noise_burst
   color: white
-  gain_db: -24.9
-  start_ms: 156.5
-  duration_ms: 9
+  gain_db: -27.9
+  start_ms: 171
+  duration_ms: 6
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 7.7
+    release_ms: 4.7
   effects:
   - effect: bandpass
-    hz: 4342
-    q: 1.2
+    hz: 6495
+    q: 1
 - name: g8_ring
   kind: synth_tone
   waveform: sine
-  frequency_hz: 2429.7
-  gain_db: -30.9
-  start_ms: 156.5
-  duration_ms: 38
+  frequency_hz: 4824.8
+  gain_db: -36.9
+  start_ms: 171
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 36.7
+    release_ms: 20.7
 - name: g8_ring2
   kind: synth_tone
   waveform: sine
-  frequency_hz: 3846.2
-  gain_db: -35.9
-  start_ms: 156.5
-  duration_ms: 26
+  frequency_hz: 7329.9
+  gain_db: -40.9
+  start_ms: 171
+  duration_ms: 14
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 24.7
+    release_ms: 12.7
 - name: g9_click
   kind: noise_burst
   color: white
-  gain_db: -22.4
-  start_ms: 236.4
-  duration_ms: 9
+  gain_db: -26.9
+  start_ms: 402.6
+  duration_ms: 6
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 7.7
+    release_ms: 4.7
   effects:
   - effect: bandpass
-    hz: 4044
-    q: 1.2
+    hz: 7068
+    q: 1
 - name: g9_ring
   kind: synth_tone
   waveform: sine
-  frequency_hz: 2262.7
-  gain_db: -28.4
-  start_ms: 236.4
-  duration_ms: 38
+  frequency_hz: 5250.8
+  gain_db: -35.9
+  start_ms: 402.6
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 36.7
+    release_ms: 20.7
 - name: g9_ring2
   kind: synth_tone
   waveform: sine
-  frequency_hz: 3581.8
-  gain_db: -33.4
-  start_ms: 236.4
-  duration_ms: 26
+  frequency_hz: 7977.1
+  gain_db: -39.9
+  start_ms: 402.6
+  duration_ms: 14
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 24.7
+    release_ms: 12.7
 - name: g10_click
   kind: noise_burst
   color: white
-  gain_db: -20.5
-  start_ms: 322.1
-  duration_ms: 9
+  gain_db: -24.3
+  start_ms: 304.4
+  duration_ms: 6
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 7.7
+    release_ms: 4.7
   effects:
   - effect: bandpass
-    hz: 4282
-    q: 1.2
+    hz: 6465
+    q: 1
 - name: g10_ring
   kind: synth_tone
   waveform: sine
-  frequency_hz: 2395.8
-  gain_db: -26.5
-  start_ms: 322.1
-  duration_ms: 38
+  frequency_hz: 4802.4
+  gain_db: -33.3
+  start_ms: 304.4
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 36.7
+    release_ms: 20.7
 - name: g10_ring2
   kind: synth_tone
   waveform: sine
-  frequency_hz: 3792.5
-  gain_db: -31.5
-  start_ms: 322.1
-  duration_ms: 26
+  frequency_hz: 7296
+  gain_db: -37.3
+  start_ms: 304.4
+  duration_ms: 14
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 24.7
+    release_ms: 12.7
 - name: g11_click
   kind: noise_burst
   color: white
-  gain_db: -21.4
-  start_ms: 126.2
-  duration_ms: 9
+  gain_db: -26.9
+  start_ms: 322.6
+  duration_ms: 6
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 7.7
+    release_ms: 4.7
   effects:
   - effect: bandpass
-    hz: 4169
-    q: 1.2
+    hz: 7156
+    q: 1
 - name: g11_ring
   kind: synth_tone
   waveform: sine
-  frequency_hz: 2332.6
-  gain_db: -27.4
-  start_ms: 126.2
-  duration_ms: 38
+  frequency_hz: 5316
+  gain_db: -35.9
+  start_ms: 322.6
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 36.7
+    release_ms: 20.7
 - name: g11_ring2
   kind: synth_tone
   waveform: sine
-  frequency_hz: 3692.5
-  gain_db: -32.4
-  start_ms: 126.2
-  duration_ms: 26
+  frequency_hz: 8076.3
+  gain_db: -39.9
+  start_ms: 322.6
+  duration_ms: 14
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 24.7
+    release_ms: 12.7
 - name: g12_click
   kind: noise_burst
   color: white
-  gain_db: -23
-  start_ms: 88.1
-  duration_ms: 9
+  gain_db: -25.4
+  start_ms: 365.7
+  duration_ms: 6
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 7.7
+    release_ms: 4.7
   effects:
   - effect: bandpass
-    hz: 3912
-    q: 1.2
+    hz: 6620
+    q: 1
 - name: g12_ring
   kind: synth_tone
   waveform: sine
-  frequency_hz: 2188.6
-  gain_db: -29
-  start_ms: 88.1
-  duration_ms: 38
+  frequency_hz: 4917.9
+  gain_db: -34.4
+  start_ms: 365.7
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 36.7
+    release_ms: 20.7
 - name: g12_ring2
   kind: synth_tone
   waveform: sine
-  frequency_hz: 3464.5
-  gain_db: -34
-  start_ms: 88.1
-  duration_ms: 26
+  frequency_hz: 7471.4
+  gain_db: -38.4
+  start_ms: 365.7
+  duration_ms: 14
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 24.7
+    release_ms: 12.7
 - name: g13_click
   kind: noise_burst
   color: white
-  gain_db: -20.7
-  start_ms: 26.8
-  duration_ms: 9
+  gain_db: -24.3
+  start_ms: 426.9
+  duration_ms: 6
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 7.7
+    release_ms: 4.7
   effects:
   - effect: bandpass
-    hz: 3924
-    q: 1.2
+    hz: 7018
+    q: 1
 - name: g13_ring
   kind: synth_tone
   waveform: sine
-  frequency_hz: 2195.8
-  gain_db: -26.7
-  start_ms: 26.8
-  duration_ms: 38
+  frequency_hz: 5213
+  gain_db: -33.3
+  start_ms: 426.9
+  duration_ms: 22
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 36.7
+    release_ms: 20.7
 - name: g13_ring2
   kind: synth_tone
   waveform: sine
-  frequency_hz: 3475.9
-  gain_db: -31.7
-  start_ms: 26.8
-  duration_ms: 26
+  frequency_hz: 7919.8
+  gain_db: -37.3
+  start_ms: 426.9
+  duration_ms: 14
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 24.7
+    release_ms: 12.7
+- name: g14_click
+  kind: noise_burst
+  color: white
+  gain_db: -28.8
+  start_ms: 282.1
+  duration_ms: 6
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 4.7
+  effects:
+  - effect: bandpass
+    hz: 6537
+    q: 1
+- name: g14_ring
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 4856.1
+  gain_db: -37.8
+  start_ms: 282.1
+  duration_ms: 22
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 20.7
+- name: g14_ring2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 7377.5
+  gain_db: -41.8
+  start_ms: 282.1
+  duration_ms: 14
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 12.7
+- name: g15_click
+  kind: noise_burst
+  color: white
+  gain_db: -24.4
+  start_ms: 315
+  duration_ms: 6
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 4.7
+  effects:
+  - effect: bandpass
+    hz: 6948
+    q: 1
+- name: g15_ring
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 5161.6
+  gain_db: -33.4
+  start_ms: 315
+  duration_ms: 22
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 20.7
+- name: g15_ring2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 7841.6
+  gain_db: -37.4
+  start_ms: 315
+  duration_ms: 14
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 12.7
 postprocess:
 - effect: highpass
   cutoff_hz: 90

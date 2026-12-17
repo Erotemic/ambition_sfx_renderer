@@ -63,6 +63,24 @@ in full, whether or not its license asks for it.
   - `universfield-double-car-honk-352443.mp3`
   - `vvqne-applause-383901.mp3`
 
+- **Saloon poker: cards and chips** (2026-12-17). **"Casino Audio" 1.1** by
+  **Kenney** (Kenney Vleugels, <https://www.kenney.nl>),
+  <https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips>,
+  licensed [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The
+  game repo keeps the pack at
+  `untracked/reference-sounds/poker/kenney_casino-audio.zip` (sha256
+  `f36250766ac5bc378c13708ddf12a23a8e54a3251f8d482c7536e51b5dbafa18`).
+  Measuring it (`scripts/measure/sfx_reference_measure.py`) taught the shapes
+  of the `poker.*` card and chip cues, which
+  `game/ambition_poker/art/make_poker_sfx.py` writes: a dealt card is a low
+  felt thump under 400 Hz, gone in about 45 ms; a card set down is a bright
+  snap, mostly above 4 kHz, with a small thud; cards shoved away are a
+  0.35 s scrape above 1.5 kHz; a clay chip is a click and rings above 4 kHz;
+  a pot raked in is a low rumble with clicks over it. No data from the
+  recordings is in a recipe. Measured against: `card-slide-3`,
+  `card-place-2`, `card-shove-1`, `card-shuffle`, `card-fan-1`, `chip-lay-1`
+  and `-2`, `chips-stack-3`, `chips-handle-5`.
+
 - **Optional sword Foley** (2026-12-02). References supplied for procedural
   sword swings and contacts, not used as playable samples:
   - qubodup, [Fast Sword Swing](https://freesound.org/people/qubodup/sounds/60004/).
