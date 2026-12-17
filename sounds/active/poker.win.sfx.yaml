@@ -1,0 +1,437 @@
+schema: ambition.sfxir.v1
+id: poker.win
+duration_ms: 800
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 4112
+  buffer_size: 128
+layers:
+- name: rake
+  kind: noise_burst
+  color: brown
+  gain_db: -16
+  start_ms: 0
+  duration_ms: 420
+  envelope:
+    attack_ms: 40
+    hold_ms: 1
+    release_ms: 379
+  effects:
+  - effect: bandpass
+    hz: 900
+    q: 0.5
+- name: w0_click
+  kind: noise_burst
+  color: white
+  gain_db: -22
+  start_ms: 40
+  duration_ms: 9
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 7.7
+  effects:
+  - effect: bandpass
+    hz: 4389
+    q: 1.2
+- name: w0_ring
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 2455.9
+  gain_db: -28
+  start_ms: 40
+  duration_ms: 38
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 36.7
+- name: w0_ring2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 3887.6
+  gain_db: -33
+  start_ms: 40
+  duration_ms: 26
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 24.7
+- name: w1_click
+  kind: noise_burst
+  color: white
+  gain_db: -22
+  start_ms: 74
+  duration_ms: 9
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 7.7
+  effects:
+  - effect: bandpass
+    hz: 3897
+    q: 1.2
+- name: w1_ring
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 2180.4
+  gain_db: -28
+  start_ms: 74
+  duration_ms: 38
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 36.7
+- name: w1_ring2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 3451.6
+  gain_db: -33
+  start_ms: 74
+  duration_ms: 26
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 24.7
+- name: w2_click
+  kind: noise_burst
+  color: white
+  gain_db: -22
+  start_ms: 108
+  duration_ms: 9
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 7.7
+  effects:
+  - effect: bandpass
+    hz: 4476
+    q: 1.2
+- name: w2_ring
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 2504.5
+  gain_db: -28
+  start_ms: 108
+  duration_ms: 38
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 36.7
+- name: w2_ring2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 3964.6
+  gain_db: -33
+  start_ms: 108
+  duration_ms: 26
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 24.7
+- name: w3_click
+  kind: noise_burst
+  color: white
+  gain_db: -22
+  start_ms: 142
+  duration_ms: 9
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 7.7
+  effects:
+  - effect: bandpass
+    hz: 4260
+    q: 1.2
+- name: w3_ring
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 2383.4
+  gain_db: -28
+  start_ms: 142
+  duration_ms: 38
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 36.7
+- name: w3_ring2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 3772.9
+  gain_db: -33
+  start_ms: 142
+  duration_ms: 26
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 24.7
+- name: w4_click
+  kind: noise_burst
+  color: white
+  gain_db: -22
+  start_ms: 176
+  duration_ms: 9
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 7.7
+  effects:
+  - effect: bandpass
+    hz: 4241
+    q: 1.2
+- name: w4_ring
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 2372.9
+  gain_db: -28
+  start_ms: 176
+  duration_ms: 38
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 36.7
+- name: w4_ring2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 3756.3
+  gain_db: -33
+  start_ms: 176
+  duration_ms: 26
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 24.7
+- name: w5_click
+  kind: noise_burst
+  color: white
+  gain_db: -22
+  start_ms: 210
+  duration_ms: 9
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 7.7
+  effects:
+  - effect: bandpass
+    hz: 4319
+    q: 1.2
+- name: w5_ring
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 2416.6
+  gain_db: -28
+  start_ms: 210
+  duration_ms: 38
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 36.7
+- name: w5_ring2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 3825.4
+  gain_db: -33
+  start_ms: 210
+  duration_ms: 26
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 24.7
+- name: w6_click
+  kind: noise_burst
+  color: white
+  gain_db: -22
+  start_ms: 244
+  duration_ms: 9
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 7.7
+  effects:
+  - effect: bandpass
+    hz: 3902
+    q: 1.2
+- name: w6_ring
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 2183.4
+  gain_db: -28
+  start_ms: 244
+  duration_ms: 38
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 36.7
+- name: w6_ring2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 3456.3
+  gain_db: -33
+  start_ms: 244
+  duration_ms: 26
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 24.7
+- name: w7_click
+  kind: noise_burst
+  color: white
+  gain_db: -22
+  start_ms: 278
+  duration_ms: 9
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 7.7
+  effects:
+  - effect: bandpass
+    hz: 3879
+    q: 1.2
+- name: w7_ring
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 2170.3
+  gain_db: -28
+  start_ms: 278
+  duration_ms: 38
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 36.7
+- name: w7_ring2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 3435.6
+  gain_db: -33
+  start_ms: 278
+  duration_ms: 26
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 24.7
+- name: w8_click
+  kind: noise_burst
+  color: white
+  gain_db: -22
+  start_ms: 312
+  duration_ms: 9
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 7.7
+  effects:
+  - effect: bandpass
+    hz: 4348
+    q: 1.2
+- name: w8_ring
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 2432.9
+  gain_db: -28
+  start_ms: 312
+  duration_ms: 38
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 36.7
+- name: w8_ring2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 3851.3
+  gain_db: -33
+  start_ms: 312
+  duration_ms: 26
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 24.7
+- name: w9_click
+  kind: noise_burst
+  color: white
+  gain_db: -22
+  start_ms: 346
+  duration_ms: 9
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 7.7
+  effects:
+  - effect: bandpass
+    hz: 4258
+    q: 1.2
+- name: w9_ring
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 2382.5
+  gain_db: -28
+  start_ms: 346
+  duration_ms: 38
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 36.7
+- name: w9_ring2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 3771.5
+  gain_db: -33
+  start_ms: 346
+  duration_ms: 26
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 24.7
+- name: note0
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz: 523.3
+  gain_db: -15
+  start_ms: 120
+  duration_ms: 420
+  envelope:
+    attack_ms: 2
+    hold_ms: 1
+    release_ms: 417
+- name: note1
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz: 659.3
+  gain_db: -15
+  start_ms: 210
+  duration_ms: 380
+  envelope:
+    attack_ms: 2
+    hold_ms: 1
+    release_ms: 377
+- name: note2
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz: 784
+  gain_db: -15
+  start_ms: 300
+  duration_ms: 340
+  envelope:
+    attack_ms: 2
+    hold_ms: 1
+    release_ms: 337
+- name: note3
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz: 1046.5
+  gain_db: -15
+  start_ms: 390
+  duration_ms: 300
+  envelope:
+    attack_ms: 2
+    hold_ms: 1
+    release_ms: 297
+postprocess:
+- effect: highpass
+  cutoff_hz: 90
+- effect: lowpass
+  cutoff_hz: 9000
+- effect: fade_edges
+  fade_in_ms: 0.2
+  fade_out_ms: 8
+- effect: normalize_peak
+  target_db: -14

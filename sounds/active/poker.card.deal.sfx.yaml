@@ -1,0 +1,61 @@
+schema: ambition.sfxir.v1
+id: poker.card.deal
+duration_ms: 150
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 4101
+  buffer_size: 128
+layers:
+- name: slide
+  kind: noise_burst
+  color: pink
+  gain_db: -16
+  start_ms: 0
+  duration_ms: 90
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 88.7
+  effects:
+  - effect: bandpass
+    hz: 2600
+    q: 0.5
+- name: land_snap
+  kind: noise_burst
+  color: white
+  gain_db: -16
+  start_ms: 92
+  duration_ms: 14
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 12.7
+  effects:
+  - effect: bandpass
+    hz: 3179
+    q: 0.8
+- name: land_paper
+  kind: noise_burst
+  color: pink
+  gain_db: -26
+  start_ms: 94
+  duration_ms: 34
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 32.7
+  effects:
+  - effect: bandpass
+    hz: 1500
+    q: 0.6
+postprocess:
+- effect: highpass
+  cutoff_hz: 90
+- effect: lowpass
+  cutoff_hz: 9000
+- effect: fade_edges
+  fade_in_ms: 0.2
+  fade_out_ms: 8
+- effect: normalize_peak
+  target_db: -14

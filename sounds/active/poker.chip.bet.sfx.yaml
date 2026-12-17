@@ -1,0 +1,163 @@
+schema: ambition.sfxir.v1
+id: poker.chip.bet
+duration_ms: 160
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 4107
+  buffer_size: 128
+layers:
+- name: c0_click
+  kind: noise_burst
+  color: white
+  gain_db: -14
+  start_ms: 0
+  duration_ms: 9
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 7.7
+  effects:
+  - effect: bandpass
+    hz: 4064
+    q: 1.2
+- name: c0_ring
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 2274.1
+  gain_db: -20
+  start_ms: 0
+  duration_ms: 38
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 36.7
+- name: c0_ring2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 3599.9
+  gain_db: -25
+  start_ms: 0
+  duration_ms: 26
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 24.7
+- name: c1_click
+  kind: noise_burst
+  color: white
+  gain_db: -15.5
+  start_ms: 32
+  duration_ms: 9
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 7.7
+  effects:
+  - effect: bandpass
+    hz: 3926
+    q: 1.2
+- name: c1_ring
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 2196.5
+  gain_db: -21.5
+  start_ms: 32
+  duration_ms: 38
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 36.7
+- name: c1_ring2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 3477.1
+  gain_db: -26.5
+  start_ms: 32
+  duration_ms: 26
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 24.7
+- name: c2_click
+  kind: noise_burst
+  color: white
+  gain_db: -17
+  start_ms: 58
+  duration_ms: 9
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 7.7
+  effects:
+  - effect: bandpass
+    hz: 4431
+    q: 1.2
+- name: c2_ring
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 2479.2
+  gain_db: -23
+  start_ms: 58
+  duration_ms: 38
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 36.7
+- name: c2_ring2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 3924.5
+  gain_db: -28
+  start_ms: 58
+  duration_ms: 26
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 24.7
+- name: c3_click
+  kind: noise_burst
+  color: white
+  gain_db: -18.5
+  start_ms: 90
+  duration_ms: 9
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 7.7
+  effects:
+  - effect: bandpass
+    hz: 4479
+    q: 1.2
+- name: c3_ring
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 2506.1
+  gain_db: -24.5
+  start_ms: 90
+  duration_ms: 38
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 36.7
+- name: c3_ring2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz: 3967.2
+  gain_db: -29.5
+  start_ms: 90
+  duration_ms: 26
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 24.7
+postprocess:
+- effect: highpass
+  cutoff_hz: 90
+- effect: lowpass
+  cutoff_hz: 9000
+- effect: fade_edges
+  fade_in_ms: 0.2
+  fade_out_ms: 8
+- effect: normalize_peak
+  target_db: -14
