@@ -1,10 +1,10 @@
 schema: ambition.sfxir.v1
-id: poker.card.flip
+id: poker.card.flip.03
 duration_ms: 90
 render:
   sample_rate: 48000
   channels: 2
-  seed: 4102
+  seed: 4124
   buffer_size: 128
 layers:
 - name: flip_snap
@@ -19,7 +19,7 @@ layers:
     release_ms: 12.7
   effects:
   - effect: bandpass
-    hz: 5449
+    hz: 5323
     q: 0.7
 - name: flip_paper
   kind: noise_burst

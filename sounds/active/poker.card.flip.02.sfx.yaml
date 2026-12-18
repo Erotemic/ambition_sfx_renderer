@@ -1,54 +1,54 @@
 schema: ambition.sfxir.v1
-id: poker.card.deal
-duration_ms: 110
+id: poker.card.flip.02
+duration_ms: 90
 render:
   sample_rate: 48000
   channels: 2
-  seed: 4101
+  seed: 4123
   buffer_size: 128
 layers:
-- name: land_felt
+- name: flip_snap
   kind: noise_burst
-  color: brown
-  gain_db: -8
-  start_ms: 6
-  duration_ms: 44
-  envelope:
-    attack_ms: 4
-    hold_ms: 1
-    release_ms: 39
-  effects:
-  - effect: bandpass
-    hz: 118
-    q: 0.7
-- name: land_body
-  kind: noise_burst
-  color: pink
-  gain_db: -17
-  start_ms: 8
-  duration_ms: 30
+  color: white
+  gain_db: -5
+  start_ms: 0
+  duration_ms: 14
   envelope:
     attack_ms: 0.3
     hold_ms: 1
-    release_ms: 28.7
+    release_ms: 12.7
   effects:
   - effect: bandpass
-    hz: 323
+    hz: 5683
     q: 0.7
-- name: land_edge
+- name: flip_paper
   kind: noise_burst
-  color: white
-  gain_db: -24
-  start_ms: 6
-  duration_ms: 26
+  color: pink
+  gain_db: -20
+  start_ms: 1
+  duration_ms: 22
   envelope:
-    attack_ms: 6
+    attack_ms: 0.3
     hold_ms: 1
-    release_ms: 19
+    release_ms: 20.7
   effects:
   - effect: bandpass
-    hz: 6455
+    hz: 1100
     q: 0.6
+- name: flip_thud
+  kind: noise_burst
+  color: brown
+  gain_db: -21
+  start_ms: 0
+  duration_ms: 24
+  envelope:
+    attack_ms: 0.3
+    hold_ms: 1
+    release_ms: 22.7
+  effects:
+  - effect: bandpass
+    hz: 180
+    q: 0.7
 postprocess:
 - effect: highpass
   cutoff_hz: 90

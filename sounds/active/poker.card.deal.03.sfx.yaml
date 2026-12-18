@@ -1,10 +1,10 @@
 schema: ambition.sfxir.v1
-id: poker.card.deal.2
+id: poker.card.deal.03
 duration_ms: 110
 render:
   sample_rate: 48000
   channels: 2
-  seed: 4121
+  seed: 4122
   buffer_size: 128
 layers:
 - name: land_felt
@@ -19,7 +19,7 @@ layers:
     release_ms: 39
   effects:
   - effect: bandpass
-    hz: 107
+    hz: 105
     q: 0.7
 - name: land_body
   kind: noise_burst
@@ -33,7 +33,7 @@ layers:
     release_ms: 28.7
   effects:
   - effect: bandpass
-    hz: 292
+    hz: 286
     q: 0.7
 - name: land_edge
   kind: noise_burst
@@ -47,7 +47,7 @@ layers:
     release_ms: 19
   effects:
   - effect: bandpass
-    hz: 5830
+    hz: 5717
     q: 0.6
 postprocess:
 - effect: highpass
