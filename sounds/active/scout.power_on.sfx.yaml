@@ -1,0 +1,184 @@
+schema: ambition.sfxir.v1
+id: scout.power_on
+duration_ms: 1200
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 262420
+  buffer_size: 128
+layers:
+- name: relay_armature
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -26
+  start_ms: 7
+  duration_ms: 42
+  envelope:
+    attack_ms: 1
+    hold_ms: 1
+    release_ms: 40
+  effects:
+  - effect: bandpass
+    center_hz: 1180
+    q: 1.9
+  pan: 0.0
+- name: contact
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -32
+  start_ms: 39
+  duration_ms: 29
+  envelope:
+    attack_ms: 1
+    hold_ms: 1
+    release_ms: 27
+  effects:
+  - effect: bandpass
+    center_hz: 3230
+    q: 0.85
+  pan: 0.08
+- name: cabinet
+  kind: dawdreamer_faust
+  dsp: patches/faust/tone.dsp
+  gain_db: -14
+  start_ms: 10
+  duration_ms: 131
+  parameters:
+    /AmbitionTone/freq:
+      start: 197
+      end: 95
+      curve: linear
+    /AmbitionTone/gain: -18
+  envelope:
+    attack_ms: 3
+    hold_ms: 10
+    release_ms: 118
+- name: transformer
+  kind: dawdreamer_faust
+  dsp: patches/faust/tone.dsp
+  gain_db: -22
+  start_ms: 42
+  duration_ms: 1064
+  parameters:
+    /AmbitionTone/freq:
+      start: 104
+      end: 120
+      curve: linear
+    /AmbitionTone/gain: -18
+  envelope:
+    attack_ms: 65
+    hold_ms: 609
+    release_ms: 390
+- name: warm_filament
+  kind: dawdreamer_faust
+  dsp: patches/faust/tone.dsp
+  gain_db: -20
+  start_ms: 70
+  duration_ms: 627
+  parameters:
+    /AmbitionTone/freq:
+      start: 127
+      end: 523
+      curve: linear
+    /AmbitionTone/gain: -18
+  envelope:
+    attack_ms: 63
+    hold_ms: 344
+    release_ms: 220
+- name: upper_partial
+  kind: dawdreamer_faust
+  dsp: patches/faust/tone.dsp
+  gain_db: -30
+  start_ms: 120
+  duration_ms: 567
+  parameters:
+    /AmbitionTone/freq:
+      start: 313
+      end: 1046
+      curve: linear
+    /AmbitionTone/gain: -18
+  envelope:
+    attack_ms: 140
+    hold_ms: 150
+    release_ms: 277
+- name: snow
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -34
+  start_ms: 217
+  duration_ms: 562
+  envelope:
+    attack_ms: 122
+    hold_ms: 199
+    release_ms: 241
+  effects:
+  - effect: bandpass
+    center_hz: 1930
+    q: 0.85
+  pan: -0.09
+- name: tracking
+  kind: noise_burst
+  mode: burst
+  color: white
+  gain_db: -40
+  start_ms: 357
+  duration_ms: 331
+  envelope:
+    attack_ms: 60
+    hold_ms: 52
+    release_ms: 219
+  effects:
+  - effect: bandpass
+    center_hz: 3750
+    q: 0.85
+  pan: 0.09
+- name: picture_lock
+  kind: dawdreamer_faust
+  dsp: patches/faust/tone.dsp
+  gain_db: -22
+  start_ms: 649
+  duration_ms: 525
+  parameters:
+    /AmbitionTone/freq:
+      start: 523
+      end: 523
+      curve: linear
+    /AmbitionTone/gain: -18
+  envelope:
+    attack_ms: 26
+    hold_ms: 25
+    release_ms: 474
+- name: bloom
+  kind: dawdreamer_faust
+  dsp: patches/faust/tone.dsp
+  gain_db: -28
+  start_ms: 693
+  duration_ms: 417
+  parameters:
+    /AmbitionTone/freq:
+      start: 784
+      end: 784
+      curve: linear
+    /AmbitionTone/gain: -18
+  envelope:
+    attack_ms: 58
+    hold_ms: 9
+    release_ms: 350
+postprocess:
+- effect: highpass
+  cutoff_hz: 28
+- effect: lowpass
+  cutoff_hz: 6800
+- effect: deharsh
+  amount: 0.2
+- effect: soft_clip
+  drive: 0.3
+- effect: fade_edges
+  fade_in_ms: 0.1
+  fade_out_ms: 8
+- effect: normalize_peak
+  target_db: -11.5
+notes: The relay closes. The raster rises and the picture locks.
