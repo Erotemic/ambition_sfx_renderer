@@ -1,0 +1,70 @@
+schema: ambition.sfxir.v1
+id: fighter.gunner.tether_cast
+duration_ms: 185
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 436152
+  buffer_size: 128
+layers:
+- name: release
+  kind: noise_burst
+  color: white
+  gain_db: -16
+  start_ms: 0
+  duration_ms: 22
+  envelope:
+    attack_ms: 1
+    hold_ms: 2
+    release_ms: 18
+  effects:
+  - effect: bandpass
+    hz: 2700
+    q: 1.2
+- name: spool
+  kind: synth_tone
+  waveform: pulse
+  pulse_width: 0.2
+  frequency_hz:
+    start: 190
+    end: 52
+    curve: exp
+  gain_db: -19
+  start_ms: 3
+  duration_ms: 145
+  envelope:
+    attack_ms: 5
+    hold_ms: 28
+    release_ms: 110
+  effects:
+  - effect: bandpass
+    hz: 1000
+    q: 0.7
+- name: cable
+  kind: noise_burst
+  mode: air_sweep
+  color: pink
+  start_hz: 4200
+  end_hz: 680
+  q: 1.1
+  gain_db: -12
+  start_ms: 5
+  duration_ms: 175
+  envelope:
+    attack_ms: 13
+    hold_ms: 20
+    release_ms: 140
+postprocess:
+- effect: highpass
+  cutoff_hz: 120
+- effect: lowpass
+  cutoff_hz: 7200
+- effect: soft_clip
+  drive: 0.32
+  mix: 0.25
+- effect: fade_edges
+  in_ms: 0.2
+  out_ms: 5
+- effect: normalize_peak
+  target_db: -10
+notes: The spool slows as the line extends. Only a catch plays the separate grip sound.
