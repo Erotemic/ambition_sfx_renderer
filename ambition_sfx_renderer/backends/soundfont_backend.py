@@ -128,7 +128,10 @@ def fluidsynth_version(executable: str) -> str:
     result = subprocess.run(
         [executable, "--version"], check=True, capture_output=True, text=True
     )
-    return result.stdout.strip().splitlines()[-1] if result.stdout.strip() else "unknown"
+    match = re.search(r"runtime version (\S+)", result.stdout)
+    if match is None:
+        raise RuntimeError(f"no version in the output of {executable} --version")
+    return match.group(1)
 
 
 def source_materials(layer: dict[str, Any], base_dir: Path | None) -> dict[str, Any]:

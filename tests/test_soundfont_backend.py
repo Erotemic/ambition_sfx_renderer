@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from ambition_sfx_renderer.backends.soundfont_backend import note_number
+from ambition_sfx_renderer.backends.soundfont_backend import fluidsynth_executable, fluidsynth_version, note_number
 from ambition_sfx_renderer.errors import SchemaError
 from ambition_sfx_renderer.layers import render_layer_source
 from ambition_sfx_renderer.prepared import prepare_layer
@@ -42,6 +42,11 @@ def test_soundfont_note_is_deterministic_and_at_pitch() -> None:
     assert abs(peak_hz - 523.25) < 15.0
     # The note-off at 300 ms releases the voice before the layer ends.
     assert np.abs(first[:, -2_400:]).max() < 0.05 * np.abs(first).max()
+
+
+@needs_fluidsynth
+def test_the_cue_hash_holds_the_fluidsynth_version() -> None:
+    assert fluidsynth_version(fluidsynth_executable())[0].isdigit()
 
 
 @needs_fluidsynth
