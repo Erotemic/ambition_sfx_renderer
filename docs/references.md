@@ -118,3 +118,16 @@ in full, whether or not its license asks for it.
   <https://opengameart.org/content/wolf-monster-sound>. Jon (2026-10-21):
   "good to have in the bank, although it's more of a grunt". Not used. Read
   its page for its author and license before it is used as a reference.
+
+## Officer
+
+The author supplied three Pixabay recordings in
+`untracked/reference-sounds/police/`. The game uses synthesized cues only.
+
+- `freesound_community-police-6007-siren.mp3` by freesound_community and
+  `kave_msri-police-sirens-316719.mp3` by kave_msri informed
+  `officer.siren`. The first sweep rises from about 600 to 1200 Hz.
+  The second reaches about 1500 Hz. Both fit in the time of the ride.
+- `freesound_community-ripping-cloth-85086.mp3` by freesound_community
+  informed `officer.shirt_rip`. Short groups of noise pulses above
+  a low rustle simulate the threads as they break.

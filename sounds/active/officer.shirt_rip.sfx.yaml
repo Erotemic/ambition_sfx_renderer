@@ -1,0 +1,62 @@
+schema: ambition.sfxir.v1
+id: officer.shirt_rip
+duration_ms: 450
+render: {sample_rate: 48000, channels: 2, seed: 60342, buffer_size: 128}
+layers:
+- name: cloth_pull
+  kind: noise_burst
+  mode: scrape
+  color: pink
+  seed: 83101
+  gain_db: -9
+  start_ms: 0
+  duration_ms: 340
+  envelope: {attack_ms: 43, hold_ms: 165, release_ms: 132}
+  effects:
+  - {effect: bandpass, center_hz: 315, q: 0.65}
+- name: caught_threads
+  kind: noise_burst
+  mode: grains
+  color: white
+  seed: 83102
+  grain_count: 9
+  grain_decay_ms: 4.5
+  spread_ms: 82
+  gain_db: -10
+  start_ms: 42
+  duration_ms: 115
+  envelope: {attack_ms: 4, hold_ms: 76, release_ms: 35}
+  effects:
+  - {effect: bandpass, center_hz: 1530, q: 0.85}
+- name: tearing_seam
+  kind: noise_burst
+  mode: grains
+  color: white
+  seed: 83103
+  grain_count: 54
+  grain_decay_ms: 3.2
+  spread_ms: 170
+  gain_db: -10
+  start_ms: 123
+  duration_ms: 211
+  envelope: {attack_ms: 8, hold_ms: 155, release_ms: 48}
+  effects:
+  - {effect: bandpass, center_hz: 2770, q: 0.75}
+- name: fabric_snap
+  kind: noise_burst
+  mode: burst
+  color: pink
+  seed: 83104
+  gain_db: -9
+  start_ms: 268
+  duration_ms: 180
+  envelope: {attack_ms: 2, hold_ms: 8, release_ms: 170}
+  effects:
+  - {effect: bandpass, center_hz: 165, q: 0.9}
+postprocess:
+- {effect: highpass, cutoff_hz: 67}
+- {effect: lowpass, cutoff_hz: 8600}
+- {effect: soft_clip, drive: 0.65, mix: 0.45}
+- {effect: fade_edges, in_ms: 1, out_ms: 12}
+- {effect: normalize_peak, target_db: -6}
+notes: A short pull puts the cloth under tension. The seam tears faster until the last threads snap.
