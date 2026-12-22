@@ -19,12 +19,14 @@ ALIASES = {
     **dict.fromkeys(("dawdreamer_faust", "faust"), "faust"),
     **dict.fromkeys(("dawdreamer_plugin", "plugin", "vst", "vst3", "audio_unit", "au"), "plugin"),
     **dict.fromkeys(("pyo", "pyo_patch"), "pyo"),
+    "soundfont": "soundfont",
 }
 REQUIREMENTS = {
     "faust": ("DawDreamer and Faust DSP compilation and control metadata",),
     "plugin": ("DawDreamer and plugin binary and control metadata",),
     "pyfxr": ("PyFXR",), "sample": ("sample decode and resampling",),
     "pyo": ("pyo offline patch implementation is unavailable",),
+    "soundfont": ("FluidSynth executable and SoundFont file",),
 }
 
 

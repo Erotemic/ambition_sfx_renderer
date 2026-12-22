@@ -226,6 +226,15 @@ The manifest records the block, and `ambition_sfx_pack` flags the entry LOOPING.
 - `synth_tone` — deterministic NumPy oscillator with pitch automation, harmonic stacks, vibrato, tremolo, and stereo detune for layered musical cues.
 - `pyfxr` — render a game-SFX seed with `pyfxr` presets or explicit SFX params.
 - `dawdreamer_faust` — render a Faust DSP patch through DawDreamer.
+- `soundfont` — play one note from a SoundFont through the `fluidsynth`
+  executable. Fields: `soundfont` (`.sf2` path), `midi_program` (0-based
+  Program Change value; GM #80 Ocarina is 79), `bank` (default 0), `note`
+  (MIDI number or name, C4 = 60), `velocity` (default 100), `note_ms`
+  (note-on to note-off), `synth_gain` (default 0.8), `fluid_reverb` and
+  `fluid_chorus` (default off). Give the layer a duration that holds the
+  release. The cue hash and the render record hold the SoundFont sha256 and
+  the FluidSynth version. A SoundFont holds recorded samples: use it only
+  when the user asks for a real instrument (the Ocarina, 2026-12-22).
 - `pyo_patch` — intentionally TODO / `NotImplementedError` for now.
 
 ## Effects

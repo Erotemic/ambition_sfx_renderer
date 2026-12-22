@@ -31,6 +31,10 @@ def render_layer_source(prepared: PreparedLayer, context: dict[str, Any]) -> np.
         from ambition_sfx_renderer.backends.noise_backend import render_noise_layer
 
         return render_noise_layer(layer, context)
+    if kind == "soundfont":
+        from ambition_sfx_renderer.backends.soundfont_backend import render_soundfont_layer
+
+        return render_soundfont_layer(layer, context)
     if kind == "faust":
         from ambition_sfx_renderer_gpl.dawdreamer_backend import render_faust_layer
 

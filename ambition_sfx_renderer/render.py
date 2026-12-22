@@ -15,6 +15,7 @@ import numpy as np
 
 from ambition_sfx_renderer import __version__
 from ambition_sfx_renderer.audio import audit_stats, mix_into, ms_to_samples, seconds_to_samples
+from ambition_sfx_renderer.backends.soundfont_backend import source_materials as soundfont_materials
 from ambition_sfx_renderer.effects import apply_effects
 from ambition_sfx_renderer.errors import SfxRenderError
 from ambition_sfx_renderer.io import write_audio, write_json
@@ -61,6 +62,10 @@ def cue_hash(path: Path) -> str:
                 h.update(sample.sha256.encode())
     def resources(node):
         if isinstance(node, dict):
+            if str(node.get("kind", "")).lower() == "soundfont":
+                # A SoundFont is large: hash its content once per process, and
+                # add the FluidSynth version that renders it.
+                h.update(json.dumps(soundfont_materials(node, path.parent), sort_keys=True).encode())
             for key, value in sorted(node.items()):
                 if key in {"path", "file", "plugin", "preset", "state", "dsp", "dsp_path"} and isinstance(value, str):
                     resource = resolve_path(value, base_dir=path.parent)
@@ -143,6 +148,10 @@ def render_cue(spec: CueSpec) -> tuple[np.ndarray, dict[str, Any]]:
                 "duration_seconds": clip.shape[1] / sample_rate,
             }
         )
+        if layer.kind == "soundfont":
+            layer_reports[-1]["source_materials"] = soundfont_materials(
+                layer.parameters, spec.path.parent
+            )
     if spec.postprocess:
         mix = apply_effects(mix, sample_rate, spec.postprocess, context)
     final_safety = list(program.final_safety)

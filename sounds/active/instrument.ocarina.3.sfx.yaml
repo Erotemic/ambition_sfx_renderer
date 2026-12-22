@@ -1,64 +1,28 @@
 schema: ambition.sfxir.v1
 id: instrument.ocarina.3
-duration_ms: 420
+duration_ms: 700
 render:
   sample_rate: 48000
   channels: 2
   seed: 731003
   buffer_size: 128
 layers:
-- name: ocarina_body
-  kind: dawdreamer_faust
-  dsp: patches/faust/tone.dsp
-  gain_db: -16
-  start_ms: 0
-  duration_ms: 400
-  pan: 0.0
-  parameters:
-    /AmbitionTone/freq: 659.25
-    /AmbitionTone/gain: -14
-  envelope:
-    attack_ms: 28
-    hold_ms: 150
-    release_ms: 200
-- name: ocarina_octave
-  kind: dawdreamer_faust
-  dsp: patches/faust/tone.dsp
-  gain_db: -30
-  start_ms: 4
-  duration_ms: 360
-  pan: 0.0
-  parameters:
-    /AmbitionTone/freq: 1318.5
-    /AmbitionTone/gain: -20
-  envelope:
-    attack_ms: 30
-    hold_ms: 110
-    release_ms: 200
-- name: ocarina_breath
-  kind: noise_burst
-  mode: grains
-  color: pink
-  gain_db: -40
-  start_ms: 0
-  duration_ms: 160
-  pan: 0.0
-  envelope:
-    attack_ms: 6
-    hold_ms: 20
-    release_ms: 120
-  effects:
-  - effect: bandpass
-    center_hz: 1978
-    q: 1.4
+- name: ocarina
+  kind: soundfont
+  soundfont: /usr/share/sounds/sf2/FluidR3_GM.sf2
+  midi_program: 79  # GM #80 Ocarina
+  note: E5
+  velocity: 100
+  note_ms: 300
+  fluid_reverb: true
+  fluid_chorus: true
+  duration_ms: 700
+  gain_db: 0
 postprocess:
-- effect: highpass
-  cutoff_hz: 120
-- effect: lowpass
-  cutoff_hz: 6800
 - effect: fade_edges
   in_ms: 1
-  out_ms: 30
+  out_ms: 120
 - effect: normalize_peak
   target_db: -12
-notes: The Ocarina's note 3 (E5), a soft breathy vessel-flute tone (story mechanics SM19).
+notes: The Ocarina's note 3 (E5), the General MIDI ocarina of FluidR3_GM played through
+  FluidSynth with its own reverb and chorus (story mechanics SM19).
