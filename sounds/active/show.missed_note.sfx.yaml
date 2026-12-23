@@ -1,0 +1,111 @@
+schema: ambition.sfxir.v1
+id: show.missed_note
+# A guitarist hits the wrong strings and chokes them: a dead clank, two notes a sour half step apart, and no ring.
+duration_ms: 300
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 31701
+  buffer_size: 128
+layers:
+- name: pick
+  kind: noise_burst
+  mode: scrape
+  color: white
+  gain_db: -10
+  start_ms: 0
+  duration_ms: 38
+  pan: 0.0
+  envelope:
+    attack_ms: 1
+    hold_ms: 8
+    release_ms: 28
+  effects:
+  - effect: bandpass
+    center_hz: 2600
+    q: 0.8
+- name: fret
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 233
+    end: 214
+    curve: exp
+  gain_db: -15
+  start_ms: 0
+  duration_ms: 120
+  envelope:
+    attack_ms: 1
+    hold_ms: 24
+    release_ms: 95
+- name: sour
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    start: 247
+    end: 223
+    curve: exp
+  gain_db: -14
+  start_ms: 3
+  duration_ms: 150
+  envelope:
+    attack_ms: 1
+    hold_ms: 29
+    release_ms: 120
+- name: string_buzz
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    start: 523
+    end: 470
+    curve: exp
+  gain_db: -19
+  start_ms: 6
+  duration_ms: 110
+  envelope:
+    attack_ms: 1
+    hold_ms: 19
+    release_ms: 90
+- name: dead_string
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 140
+    end: 92
+    curve: exp
+  gain_db: -8
+  start_ms: 0
+  duration_ms: 190
+  envelope:
+    attack_ms: 1
+    hold_ms: 29
+    release_ms: 160
+- name: choke
+  kind: noise_burst
+  mode: thud
+  color: pink
+  gain_db: -12
+  start_ms: 46
+  duration_ms: 90
+  pan: 0.0
+  envelope:
+    attack_ms: 2
+    hold_ms: 10
+    release_ms: 76
+  effects:
+  - effect: bandpass
+    center_hz: 420
+    q: 0.7
+postprocess:
+- effect: highpass
+  cutoff_hz: 110
+- effect: soft_clip
+  drive: 0.6
+- effect: lowpass
+  cutoff_hz: 5200
+- effect: fade_edges
+  fade_in_ms: 0.2
+  fade_out_ms: 15
+- effect: normalize_peak
+  target_db: -5
+notes: "A missed note. It plays when a blow or a cut spoils his playing."
