@@ -1,0 +1,31 @@
+# The clang of a perfect shield catching a strike. It rises, so it reads as
+# deflection and not as another impact, and it carries no noise, because everything
+# else in a contact exchange is noisy.
+schema: ambition.sfxir.v1
+id: player.parry
+duration_ms: 110
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 731201
+  buffer_size: 128
+layers:
+- name: tone
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 1180
+    end: 1760
+    curve: linear
+  gain_db: -10
+  start_ms: 0
+  duration_ms: 110
+  envelope:
+    attack_ms: 1
+    hold_ms: 39
+    release_ms: 70
+  noise_amount: 0.0
+postprocess:
+- effect: normalize_peak
+  target_db: -12.5
+notes: 'A caught parry: a clean metallic triangle rising 1180 to 1760 Hz.'

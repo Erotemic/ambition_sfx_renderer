@@ -1,0 +1,30 @@
+# A smash charge takes hold: a mechanical cock, low and mostly noise, over in a
+# twentieth of a second, so it reads as a mechanism catching and not as a hit.
+schema: ambition.sfxir.v1
+id: player.smash_charge.latch
+duration_ms: 55
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 731203
+  buffer_size: 128
+layers:
+- name: tone
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 300
+    end: 170
+    curve: linear
+  gain_db: -10
+  start_ms: 0
+  duration_ms: 55
+  envelope:
+    attack_ms: 1
+    hold_ms: 24
+    release_ms: 30
+  noise_amount: 0.55
+postprocess:
+- effect: normalize_peak
+  target_db: -14
+notes: 'A held smash latches: a low noisy click falling 300 to 170 Hz.'
