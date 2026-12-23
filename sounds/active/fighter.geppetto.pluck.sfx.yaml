@@ -1,0 +1,61 @@
+schema: ambition.sfxir.v1
+id: fighter.geppetto.pluck
+duration_ms: 131
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 82705
+  buffer_size: 128
+layers:
+- name: peg
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 2170
+    end: 1120
+    curve: exp
+  gain_db: -18
+  start_ms: 0
+  duration_ms: 22
+  envelope:
+    attack_ms: 2
+    hold_ms: 2
+    release_ms: 17
+- name: string
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 510
+    end: 148
+    curve: exp
+  gain_db: -12
+  start_ms: 0
+  duration_ms: 129
+  envelope:
+    attack_ms: 2
+    hold_ms: 2
+    release_ms: 124
+- name: octave
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 1020
+    end: 295
+    curve: exp
+  gain_db: -18
+  start_ms: 4
+  duration_ms: 100
+  envelope:
+    attack_ms: 2
+    hold_ms: 2
+    release_ms: 95
+postprocess:
+- effect: highpass
+  cutoff_hz: 65
+- effect: lowpass
+  cutoff_hz: 8400
+- effect: fade_edges
+  in_ms: 0.2
+  out_ms: 4
+- effect: normalize_peak
+  target_db: -14

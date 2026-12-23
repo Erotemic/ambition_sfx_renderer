@@ -1,0 +1,75 @@
+schema: ambition.sfxir.v1
+id: fighter.geppetto.clock
+duration_ms: 377
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 82705
+  buffer_size: 128
+layers:
+- name: escapement
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 2360
+    end: 1280
+    curve: exp
+  gain_db: -15
+  start_ms: 0
+  duration_ms: 31
+  envelope:
+    attack_ms: 2
+    hold_ms: 2
+    release_ms: 26
+- name: ratchet
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 1630
+    end: 970
+    curve: exp
+  gain_db: -17
+  start_ms: 78
+  duration_ms: 36
+  envelope:
+    attack_ms: 2
+    hold_ms: 2
+    release_ms: 31
+- name: spring
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 247
+    end: 988
+    curve: exp
+  gain_db: -15
+  start_ms: 104
+  duration_ms: 182
+  envelope:
+    attack_ms: 2
+    hold_ms: 2
+    release_ms: 177
+- name: ping
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 987.77
+    end: 987.77
+    curve: exp
+  gain_db: -20
+  start_ms: 223
+  duration_ms: 152
+  envelope:
+    attack_ms: 2
+    hold_ms: 2
+    release_ms: 147
+postprocess:
+- effect: highpass
+  cutoff_hz: 65
+- effect: lowpass
+  cutoff_hz: 8400
+- effect: fade_edges
+  in_ms: 0.2
+  out_ms: 4
+- effect: normalize_peak
+  target_db: -12

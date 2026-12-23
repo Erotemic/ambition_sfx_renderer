@@ -1,0 +1,75 @@
+schema: ambition.sfxir.v1
+id: fighter.geppetto.root
+duration_ms: 176
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 82704
+  buffer_size: 128
+layers:
+- name: pick
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 2900
+    end: 960
+    curve: exp
+  gain_db: -18
+  start_ms: 0
+  duration_ms: 23
+  envelope:
+    attack_ms: 2
+    hold_ms: 2
+    release_ms: 18
+- name: course
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 335.56334
+    end: 329.63
+    curve: exp
+  gain_db: -12
+  start_ms: 1
+  duration_ms: 173
+  envelope:
+    attack_ms: 2
+    hold_ms: 2
+    release_ms: 168
+- name: harmonic
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 662.5563
+    end: 659.26
+    curve: exp
+  gain_db: -18
+  start_ms: 1
+  duration_ms: 106
+  envelope:
+    attack_ms: 2
+    hold_ms: 2
+    release_ms: 101
+- name: bridge
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 989.5492599999999
+    end: 988.89
+    curve: exp
+  gain_db: -22
+  start_ms: 3
+  duration_ms: 79
+  envelope:
+    attack_ms: 2
+    hold_ms: 2
+    release_ms: 74
+postprocess:
+- effect: highpass
+  cutoff_hz: 65
+- effect: lowpass
+  cutoff_hz: 8400
+- effect: fade_edges
+  in_ms: 0.2
+  out_ms: 4
+- effect: normalize_peak
+  target_db: -16

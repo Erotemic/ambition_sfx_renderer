@@ -1,0 +1,89 @@
+schema: ambition.sfxir.v1
+id: fighter.geppetto.hoist
+duration_ms: 349
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 82705
+  buffer_size: 128
+layers:
+- name: pulley
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 130
+    end: 1318
+    curve: exp
+  gain_db: -17
+  start_ms: 0
+  duration_ms: 305
+  envelope:
+    attack_ms: 60
+    hold_ms: 2
+    release_ms: 242
+- name: chime_0
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 329.63
+    end: 329.63
+    curve: exp
+  gain_db: -16
+  start_ms: 0
+  duration_ms: 215
+  envelope:
+    attack_ms: 2
+    hold_ms: 2
+    release_ms: 210
+- name: chime_1
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 493.88
+    end: 493.88
+    curve: exp
+  gain_db: -16
+  start_ms: 44
+  duration_ms: 215
+  envelope:
+    attack_ms: 2
+    hold_ms: 2
+    release_ms: 210
+- name: chime_2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 659.26
+    end: 659.26
+    curve: exp
+  gain_db: -16
+  start_ms: 88
+  duration_ms: 215
+  envelope:
+    attack_ms: 2
+    hold_ms: 2
+    release_ms: 210
+- name: chime_3
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 987.77
+    end: 987.77
+    curve: exp
+  gain_db: -16
+  start_ms: 132
+  duration_ms: 215
+  envelope:
+    attack_ms: 2
+    hold_ms: 2
+    release_ms: 210
+postprocess:
+- effect: highpass
+  cutoff_hz: 65
+- effect: lowpass
+  cutoff_hz: 8400
+- effect: fade_edges
+  in_ms: 0.2
+  out_ms: 4
+- effect: normalize_peak
+  target_db: -12
