@@ -1,0 +1,30 @@
+# The clack of a tech: short, hard and bright, with a fast upward snap. It cuts
+# through the hit that caused it and is never the getup roll's dash whoosh.
+schema: ambition.sfxir.v1
+id: player.tech
+duration_ms: 50
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 731202
+  buffer_size: 128
+layers:
+- name: tone
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 520
+    end: 880
+    curve: linear
+  gain_db: -10
+  start_ms: 0
+  duration_ms: 50
+  envelope:
+    attack_ms: 1
+    hold_ms: 21
+    release_ms: 28
+  noise_amount: 0.3
+postprocess:
+- effect: normalize_peak
+  target_db: -14
+notes: 'A successful tech: a hard square clack snapping up 520 to 880 Hz.'

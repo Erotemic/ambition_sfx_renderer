@@ -1,0 +1,30 @@
+# A smash charge is full: an octave and a half over the latch, with no noise at all,
+# so it cuts through a busy match and is never the charge starting again.
+schema: ambition.sfxir.v1
+id: player.smash_charge.loaded
+duration_ms: 70
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 731204
+  buffer_size: 128
+layers:
+- name: tone
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 900
+    end: 1240
+    curve: linear
+  gain_db: -10
+  start_ms: 0
+  duration_ms: 70
+  envelope:
+    attack_ms: 2
+    hold_ms: 28
+    release_ms: 40
+  noise_amount: 0.0
+postprocess:
+- effect: normalize_peak
+  target_db: -15
+notes: 'A held smash is full: a clean sine rising 900 to 1240 Hz.'
