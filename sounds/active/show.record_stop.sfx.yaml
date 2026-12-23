@@ -1,0 +1,155 @@
+schema: ambition.sfxir.v1
+id: show.record_stop
+# A hand stops the record: two short strokes back and forward under the needle, and a drag to nothing.
+duration_ms: 430
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 31703
+  buffer_size: 128
+layers:
+- name: groove_1
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    start: 190
+    end: 980
+    curve: exp
+  gain_db: -13
+  start_ms: 0
+  duration_ms: 85
+  envelope:
+    attack_ms: 6
+    hold_ms: 51
+    release_ms: 28
+- name: groove_top_1
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 383.8
+    end: 1979.6
+    curve: exp
+  gain_db: -21
+  start_ms: 0
+  duration_ms: 85
+  envelope:
+    attack_ms: 6
+    hold_ms: 51
+    release_ms: 28
+- name: needle_1
+  kind: noise_burst
+  mode: scrape
+  color: white
+  gain_db: -10
+  start_ms: 0
+  duration_ms: 85
+  pan: 0.0
+  envelope:
+    attack_ms: 8
+    hold_ms: 42
+    release_ms: 35
+  effects:
+  - effect: bandpass
+    center_hz: 1500
+    q: 1.1
+- name: groove_2
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    start: 820
+    end: 230
+    curve: exp
+  gain_db: -13
+  start_ms: 95
+  duration_ms: 80
+  envelope:
+    attack_ms: 6
+    hold_ms: 48
+    release_ms: 26
+- name: groove_top_2
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 1656.4
+    end: 464.6
+    curve: exp
+  gain_db: -21
+  start_ms: 95
+  duration_ms: 80
+  envelope:
+    attack_ms: 6
+    hold_ms: 48
+    release_ms: 26
+- name: needle_2
+  kind: noise_burst
+  mode: scrape
+  color: white
+  gain_db: -10
+  start_ms: 95
+  duration_ms: 80
+  pan: 0.0
+  envelope:
+    attack_ms: 8
+    hold_ms: 40
+    release_ms: 32
+  effects:
+  - effect: bandpass
+    center_hz: 1050
+    q: 1.1
+- name: groove_3
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    start: 620
+    end: 55
+    curve: exp
+  gain_db: -13
+  start_ms: 185
+  duration_ms: 235
+  envelope:
+    attack_ms: 6
+    hold_ms: 141
+    release_ms: 88
+- name: groove_top_3
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 1252.4
+    end: 111.1
+    curve: exp
+  gain_db: -21
+  start_ms: 185
+  duration_ms: 235
+  envelope:
+    attack_ms: 6
+    hold_ms: 141
+    release_ms: 88
+- name: needle_3
+  kind: noise_burst
+  mode: scrape
+  color: white
+  gain_db: -10
+  start_ms: 185
+  duration_ms: 235
+  pan: 0.0
+  envelope:
+    attack_ms: 8
+    hold_ms: 117
+    release_ms: 110
+  effects:
+  - effect: bandpass
+    center_hz: 1050
+    q: 1.1
+postprocess:
+- effect: highpass
+  cutoff_hz: 180
+- effect: soft_clip
+  drive: 1.0
+- effect: lowpass
+  cutoff_hz: 7200
+- effect: fade_edges
+  fade_in_ms: 0.3
+  fade_out_ms: 12
+- effect: normalize_peak
+  target_db: -3
+notes: "The pause of the final boss. The music stops under it."

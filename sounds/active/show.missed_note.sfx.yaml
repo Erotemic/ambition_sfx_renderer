@@ -1,7 +1,7 @@
 schema: ambition.sfxir.v1
 id: show.missed_note
 # A guitarist hits the wrong strings and chokes them: a dead clank, two notes a sour half step apart, and no ring.
-duration_ms: 300
+duration_ms: 420
 render:
   sample_rate: 48000
   channels: 2
@@ -31,13 +31,13 @@ layers:
     start: 233
     end: 214
     curve: exp
-  gain_db: -15
+  gain_db: -9
   start_ms: 0
-  duration_ms: 120
+  duration_ms: 260
   envelope:
     attack_ms: 1
-    hold_ms: 24
-    release_ms: 95
+    hold_ms: 60
+    release_ms: 198
 - name: sour
   kind: synth_tone
   waveform: saw
@@ -45,13 +45,13 @@ layers:
     start: 247
     end: 223
     curve: exp
-  gain_db: -14
+  gain_db: -8
   start_ms: 3
-  duration_ms: 150
+  duration_ms: 300
   envelope:
     attack_ms: 1
-    hold_ms: 29
-    release_ms: 120
+    hold_ms: 70
+    release_ms: 228
 - name: string_buzz
   kind: synth_tone
   waveform: saw
@@ -59,13 +59,13 @@ layers:
     start: 523
     end: 470
     curve: exp
-  gain_db: -19
+  gain_db: -13
   start_ms: 6
-  duration_ms: 110
+  duration_ms: 200
   envelope:
     attack_ms: 1
-    hold_ms: 19
-    release_ms: 90
+    hold_ms: 40
+    release_ms: 158
 - name: dead_string
   kind: synth_tone
   waveform: triangle
@@ -100,12 +100,12 @@ postprocess:
 - effect: highpass
   cutoff_hz: 110
 - effect: soft_clip
-  drive: 0.6
+  drive: 1.4
 - effect: lowpass
-  cutoff_hz: 5200
+  cutoff_hz: 6800
 - effect: fade_edges
   fade_in_ms: 0.2
   fade_out_ms: 15
 - effect: normalize_peak
-  target_db: -5
+  target_db: -1
 notes: "A missed note. It plays when a blow or a cut spoils his playing."

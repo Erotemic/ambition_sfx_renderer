@@ -1,0 +1,111 @@
+schema: ambition.sfxir.v1
+id: show.record_start
+# The hand lets the record go: one stroke back, and a push up to speed.
+duration_ms: 300
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 31704
+  buffer_size: 128
+layers:
+- name: groove_1
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    start: 900
+    end: 200
+    curve: exp
+  gain_db: -13
+  start_ms: 0
+  duration_ms: 110
+  envelope:
+    attack_ms: 6
+    hold_ms: 66
+    release_ms: 38
+- name: groove_top_1
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 1818.0
+    end: 404.0
+    curve: exp
+  gain_db: -21
+  start_ms: 0
+  duration_ms: 110
+  envelope:
+    attack_ms: 6
+    hold_ms: 66
+    release_ms: 38
+- name: needle_1
+  kind: noise_burst
+  mode: scrape
+  color: white
+  gain_db: -10
+  start_ms: 0
+  duration_ms: 110
+  pan: 0.0
+  envelope:
+    attack_ms: 8
+    hold_ms: 55
+    release_ms: 47
+  effects:
+  - effect: bandpass
+    center_hz: 1050
+    q: 1.1
+- name: groove_2
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    start: 90
+    end: 760
+    curve: exp
+  gain_db: -13
+  start_ms: 120
+  duration_ms: 165
+  envelope:
+    attack_ms: 6
+    hold_ms: 99
+    release_ms: 60
+- name: groove_top_2
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 181.8
+    end: 1535.2
+    curve: exp
+  gain_db: -21
+  start_ms: 120
+  duration_ms: 165
+  envelope:
+    attack_ms: 6
+    hold_ms: 99
+    release_ms: 60
+- name: needle_2
+  kind: noise_burst
+  mode: scrape
+  color: white
+  gain_db: -10
+  start_ms: 120
+  duration_ms: 165
+  pan: 0.0
+  envelope:
+    attack_ms: 8
+    hold_ms: 82
+    release_ms: 75
+  effects:
+  - effect: bandpass
+    center_hz: 1500
+    q: 1.1
+postprocess:
+- effect: highpass
+  cutoff_hz: 180
+- effect: soft_clip
+  drive: 1.0
+- effect: lowpass
+  cutoff_hz: 7200
+- effect: fade_edges
+  fade_in_ms: 0.3
+  fade_out_ms: 12
+- effect: normalize_peak
+  target_db: -3
+notes: "The end of the pause of the final boss. The music comes back under it."
