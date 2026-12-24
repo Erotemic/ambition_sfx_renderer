@@ -1,0 +1,57 @@
+schema: ambition.sfxir.v1
+id: fighter.director.riff.1
+duration_ms: 260
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 741000
+  buffer_size: 128
+layers:
+- name: string_0
+  kind: soundfont
+  soundfont: /usr/share/sounds/sf2/FluidR3_GM.sf2
+  midi_program: 28
+  note: A2
+  velocity: 112
+  note_ms: 170
+  fluid_reverb: false
+  fluid_chorus: false
+  duration_ms: 260
+  gain_db: 0
+- name: string_1
+  kind: soundfont
+  soundfont: /usr/share/sounds/sf2/FluidR3_GM.sf2
+  midi_program: 28
+  note: E3
+  velocity: 104
+  note_ms: 170
+  fluid_reverb: false
+  fluid_chorus: false
+  duration_ms: 260
+  gain_db: -3
+- name: string_2
+  kind: soundfont
+  soundfont: /usr/share/sounds/sf2/FluidR3_GM.sf2
+  midi_program: 28
+  note: A3
+  velocity: 100
+  note_ms: 170
+  fluid_reverb: false
+  fluid_chorus: false
+  duration_ms: 260
+  gain_db: -5
+postprocess:
+- effect: soft_clip
+  drive: 2.2
+  mix: 1.0
+- effect: highpass
+  cutoff_hz: 90
+- effect: lowpass
+  cutoff_hz: 5200
+- effect: fade_edges
+  in_ms: 0.5
+  out_ms: 91
+- effect: normalize_peak
+  target_db: -13
+notes: 'The Director''s guitar solo (`director_guitar_solo`): `riff` is the chug he
+  plays by himself, `solo` the lead note of a press in time.'
