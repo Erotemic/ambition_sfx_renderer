@@ -81,6 +81,15 @@ in full, whether or not its license asks for it.
   `card-place-2`, `card-shove-1`, `card-shuffle`, `card-fan-1`, `chip-lay-1`
   and `-2`, `chips-stack-3`, `chips-handle-5`.
 
+- **The missed note** (Jon, 2026-12-24). dreggsome, Freesound sounds 845699
+  "Guitar Hero Miss 2" and 845702 "Guitar Hero Miss 5", at the game repo's
+  `untracked/reference-sounds/`; read each page for its license before it is
+  used for anything but a reference. The references of `show.missed_note` and
+  `show.missed_note.02`. Each stereo side is fitted on its own
+  (`scripts/fit_modal_foley.py`), because the two sides are independent. The
+  shape: full level in 10 ms, a plateau of distorted strings with partials to
+  7 kHz, and a choke (at 0.19 s) or a fade. No samples are in a recipe.
+
 - **Optional sword Foley** (2026-12-02). References supplied for procedural
   sword swings and contacts, not used as playable samples:
   - qubodup, [Fast Sword Swing](https://freesound.org/people/qubodup/sounds/60004/).
