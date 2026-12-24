@@ -1,0 +1,65 @@
+schema: ambition.sfxir.v1
+id: match.go
+duration_ms: 520
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 61201
+  buffer_size: 128
+layers:
+- name: thump
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 150
+    - - 0.35
+      - 72
+    - - 1
+      - 52
+  gain_db: -5
+  start_ms: 0
+  duration_ms: 260
+  envelope:
+    attack_ms: 1
+    hold_ms: 20
+    release_ms: 220
+- name: chime_low
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz: 783.99
+  gain_db: -13
+  start_ms: 0
+  duration_ms: 420
+  pan: -0.15
+  envelope:
+    attack_ms: 3
+    hold_ms: 30
+    release_ms: 380
+- name: chime_high
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz: 1174.66
+  gain_db: -14
+  start_ms: 55
+  duration_ms: 440
+  pan: 0.15
+  envelope:
+    attack_ms: 3
+    hold_ms: 40
+    release_ms: 390
+postprocess:
+- effect: highpass
+  cutoff_hz: 45
+- effect: lowpass
+  cutoff_hz: 5200
+- effect: soft_clip
+  drive: 0.15
+- effect: fade_edges
+  in_ms: 0.3
+  out_ms: 20
+- effect: normalize_peak
+  target_db: -10.0
+notes: 'GO at the start of a match: a soft thump with a rising fifth over it, a step up from the
+  count (ui.toggle.on).'
