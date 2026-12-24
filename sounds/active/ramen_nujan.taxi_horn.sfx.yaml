@@ -1,0 +1,66 @@
+schema: ambition.sfxir.v1
+id: ramen_nujan.taxi_horn
+duration_ms: 640
+render: {sample_rate: 48000, channels: 2, seed: 1729, buffer_size: 128}
+layers:
+- name: parp_short
+  kind: synth_tone
+  waveform: pulse
+  pulse_width: 0.24
+  frequency_hz:
+    points: [[0, 236], [0.12, 262], [0.7, 258], [1, 214]]
+  harmonics:
+  - {ratio: 1, gain_db: 0}
+  - {ratio: 2, gain_db: -4}
+  - {ratio: 3, gain_db: -6}
+  - {ratio: 5, gain_db: -13}
+  gain_db: -9
+  start_ms: 0
+  duration_ms: 150
+  envelope: {attack_ms: 9, hold_ms: 84, release_ms: 54}
+  effects:
+  - {effect: bandpass, center_hz: 760, q: 0.6}
+- name: parp_long
+  kind: synth_tone
+  waveform: pulse
+  pulse_width: 0.24
+  frequency_hz:
+    points: [[0, 232], [0.08, 264], [0.65, 258], [1, 188]]
+  harmonics:
+  - {ratio: 1, gain_db: 0}
+  - {ratio: 2, gain_db: -4}
+  - {ratio: 3, gain_db: -6}
+  - {ratio: 5, gain_db: -13}
+  gain_db: -8
+  start_ms: 195
+  duration_ms: 290
+  envelope: {attack_ms: 9, hold_ms: 170, release_ms: 108}
+  effects:
+  - {effect: bandpass, center_hz: 760, q: 0.6}
+- name: bulb_breath
+  kind: noise_burst
+  mode: burst
+  color: pink
+  gain_db: -27
+  start_ms: 440
+  duration_ms: 170
+  envelope: {attack_ms: 20, hold_ms: 40, release_ms: 105}
+  effects:
+  - {effect: bandpass, center_hz: 900, q: 0.7}
+- name: engine
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    points: [[0, 44], [0.3, 58], [0.7, 66], [1, 60]]
+  vibrato: {rate_hz: 14, depth_cents: 90}
+  gain_db: -23
+  start_ms: 0
+  duration_ms: 635
+  envelope: {attack_ms: 20, hold_ms: 330, release_ms: 280}
+  effects:
+  - {effect: lowpass, cutoff_hz: 520}
+postprocess:
+- {effect: soft_clip, drive: 0.4, mix: 0.25}
+- {effect: fade_edges, in_ms: 2, out_ms: 14}
+- {effect: normalize_peak, target_db: -11}
+notes: The bulb horn of a London cab of the 1910s. A short and a long squeeze blow one brass reed, and the bulb takes its breath back. A slow four-cylinder engine is below it.
