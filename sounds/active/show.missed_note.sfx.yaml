@@ -1,111 +1,131 @@
 schema: ambition.sfxir.v1
 id: show.missed_note
-# A guitarist hits the wrong strings and chokes them: a dead clank, two notes a sour half step apart, and no ring.
-duration_ms: 420
+# A guitarist's flub, on a sampled guitar: the pick rakes three muffled strings and lands on two frets a half step apart, and the palm chokes it.
+duration_ms: 460
 render:
   sample_rate: 48000
   channels: 2
-  seed: 31701
+  seed: 31711
   buffer_size: 128
+  safety_profile: none
 layers:
-- name: pick
+- name: scrape_0
   kind: noise_burst
   mode: scrape
   color: white
-  gain_db: -10
-  start_ms: 0
-  duration_ms: 38
-  pan: 0.0
-  envelope:
-    attack_ms: 1
-    hold_ms: 8
-    release_ms: 28
-  effects:
-  - effect: bandpass
-    center_hz: 2600
-    q: 0.8
-- name: fret
-  kind: synth_tone
-  waveform: square
-  frequency_hz:
-    start: 233
-    end: 214
-    curve: exp
-  gain_db: -9
-  start_ms: 0
-  duration_ms: 260
-  envelope:
-    attack_ms: 1
-    hold_ms: 60
-    release_ms: 198
-- name: sour
-  kind: synth_tone
-  waveform: saw
-  frequency_hz:
-    start: 247
-    end: 223
-    curve: exp
-  gain_db: -8
-  start_ms: 3
-  duration_ms: 300
-  envelope:
-    attack_ms: 1
-    hold_ms: 70
-    release_ms: 228
-- name: string_buzz
-  kind: synth_tone
-  waveform: saw
-  frequency_hz:
-    start: 523
-    end: 470
-    curve: exp
-  gain_db: -13
-  start_ms: 6
-  duration_ms: 200
-  envelope:
-    attack_ms: 1
-    hold_ms: 40
-    release_ms: 158
-- name: dead_string
-  kind: synth_tone
-  waveform: triangle
-  frequency_hz:
-    start: 140
-    end: 92
-    curve: exp
-  gain_db: -8
-  start_ms: 0
-  duration_ms: 190
-  envelope:
-    attack_ms: 1
-    hold_ms: 29
-    release_ms: 160
-- name: choke
-  kind: noise_burst
-  mode: thud
-  color: pink
   gain_db: -12
-  start_ms: 46
-  duration_ms: 90
+  start_ms: 0
+  duration_ms: 30
   pan: 0.0
   envelope:
-    attack_ms: 2
-    hold_ms: 10
-    release_ms: 76
+    attack_ms: 1
+    hold_ms: 4
+    release_ms: 24
   effects:
   - effect: bandpass
-    center_hz: 420
-    q: 0.7
+    center_hz: 3200
+    q: 0.9
+- name: s0
+  kind: soundfont
+  soundfont: /usr/share/sounds/sf2/FluidR3_GM.sf2
+  midi_program: 28
+  note: E3
+  velocity: 120
+  note_ms: 40
+  start_ms: 0
+  duration_ms: 160
+  gain_db: -2
+  envelope:
+    attack_ms: 0
+    release_ms: 60
+- name: s1
+  kind: soundfont
+  soundfont: /usr/share/sounds/sf2/FluidR3_GM.sf2
+  midi_program: 28
+  note: A#3
+  velocity: 120
+  note_ms: 40
+  start_ms: 18
+  duration_ms: 160
+  gain_db: -2
+  envelope:
+    attack_ms: 0
+    release_ms: 60
+- name: s2
+  kind: soundfont
+  soundfont: /usr/share/sounds/sf2/FluidR3_GM.sf2
+  midi_program: 28
+  note: D#4
+  velocity: 120
+  note_ms: 40
+  start_ms: 36
+  duration_ms: 160
+  gain_db: -2
+  envelope:
+    attack_ms: 0
+    release_ms: 60
+- name: wrong
+  kind: soundfont
+  soundfont: /usr/share/sounds/sf2/FluidR3_GM.sf2
+  midi_program: 30
+  note: D#4
+  velocity: 120
+  note_ms: 150
+  start_ms: 54
+  duration_ms: 270
+  gain_db: 0
+  envelope:
+    attack_ms: 0
+    release_ms: 60
+- name: beside
+  kind: soundfont
+  soundfont: /usr/share/sounds/sf2/FluidR3_GM.sf2
+  midi_program: 30
+  note: E4
+  velocity: 120
+  note_ms: 140
+  start_ms: 58
+  duration_ms: 260
+  gain_db: -1
+  envelope:
+    attack_ms: 0
+    release_ms: 60
+- name: low
+  kind: soundfont
+  soundfont: /usr/share/sounds/sf2/FluidR3_GM.sf2
+  midi_program: 30
+  note: A2
+  velocity: 120
+  note_ms: 110
+  start_ms: 56
+  duration_ms: 230
+  gain_db: -6
+  envelope:
+    attack_ms: 0
+    release_ms: 60
+- name: choke
+  kind: soundfont
+  soundfont: /usr/share/sounds/sf2/FluidR3_GM.sf2
+  midi_program: 28
+  note: E3
+  velocity: 120
+  note_ms: 50
+  start_ms: 215
+  duration_ms: 170
+  gain_db: -3
+  envelope:
+    attack_ms: 0
+    release_ms: 60
 postprocess:
 - effect: highpass
-  cutoff_hz: 110
+  cutoff_hz: 150
 - effect: soft_clip
-  drive: 1.4
+  drive: 1.8
 - effect: lowpass
-  cutoff_hz: 6800
+  cutoff_hz: 9000
 - effect: fade_edges
   fade_in_ms: 0.2
-  fade_out_ms: 15
+  fade_out_ms: 20
 - effect: normalize_peak
   target_db: -1
-notes: "A missed note. It plays when a blow or a cut spoils his playing."
+notes: 'A missed note: it plays when a blow or a cut spoils his playing.'
