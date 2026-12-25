@@ -11,7 +11,7 @@ layers:
   kind: soundfont
   soundfont: /usr/share/sounds/sf2/FluidR3_GM.sf2
   midi_program: 28
-  note: A2
+  note: D2
   velocity: 112
   note_ms: 170
   fluid_reverb: false
@@ -22,7 +22,7 @@ layers:
   kind: soundfont
   soundfont: /usr/share/sounds/sf2/FluidR3_GM.sf2
   midi_program: 28
-  note: E3
+  note: A2
   velocity: 104
   note_ms: 170
   fluid_reverb: false
@@ -33,7 +33,7 @@ layers:
   kind: soundfont
   soundfont: /usr/share/sounds/sf2/FluidR3_GM.sf2
   midi_program: 28
-  note: A3
+  note: D3
   velocity: 100
   note_ms: 170
   fluid_reverb: false
@@ -53,5 +53,7 @@ postprocess:
   out_ms: 91
 - effect: normalize_peak
   target_db: -13
-notes: 'The Director''s guitar solo (`director_guitar_solo`): `riff` is the chug he
-  plays by himself, `solo` the lead note of a press in time.'
+notes: 'The Director''s guitar solo (`director_guitar_solo`) and the toy guitar: `riff` is
+  the chug he plays by himself, `solo` the lead note of a press in time. The five notes are
+  the call of the Smash theme (`super_smash_siblings_theme`, D minor): D A C D, then a held D.
+  They have no F and no B, so they also fit the E minor of the Boss''s stage.'
