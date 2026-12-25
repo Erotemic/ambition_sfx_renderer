@@ -23,7 +23,7 @@ from ambition_sfx_renderer.audit import audit_output_tree, print_audit
 from ambition_sfx_renderer.errors import SfxRenderError
 from ambition_sfx_renderer.paths import output_root, sounds_root
 from ambition_sfx_renderer.public_samples import ensure_public_sample, load_manifest
-from ambition_sfx_renderer.render import DEFAULT_WAV_MAX_SECONDS, render_file
+from ambition_sfx_renderer.render import DEFAULT_WAV_MAX_SECONDS, render_file, renderer_fingerprint
 from ambition_sfx_renderer.schema import find_cue, iter_cue_files, load_cue
 from ambition_sfx_renderer.waveform import draw_waveform
 
@@ -136,6 +136,8 @@ def cmd_render_all(args: argparse.Namespace) -> int:
                 if args.fail_fast:
                     break
     else:
+        # The workers inherit it: all of one run name the code it started with.
+        renderer_fingerprint()
         with cf.ProcessPoolExecutor(max_workers=jobs) as executor:
             future_to_path = {
                 executor.submit(_render_one_worker, payload): Path(payload["cue_path"])

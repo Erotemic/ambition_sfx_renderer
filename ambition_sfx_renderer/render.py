@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import importlib.metadata
 import json
@@ -29,8 +30,12 @@ DEFAULT_WAV_MAX_SECONDS = 0.300
 FormatPolicy = Literal["auto", "both", "wav", "ogg"]
 
 
+@functools.lru_cache(maxsize=1)
 def renderer_fingerprint() -> str:
-    """Identify renderer code and installed audio dependencies."""
+    """Identify renderer code and installed audio dependencies.
+
+    Read once for each process, near its start: it names the code that the
+    process runs, and not a file somebody saved while it renders."""
     h = hashlib.sha256()
     h.update(__version__.encode())
     root = package_root()
@@ -113,7 +118,10 @@ def fold_loop(mix: np.ndarray, sample_rate: int, duration_seconds: float, loop: 
     return out.astype(np.float32)
 
 
-def render_cue(spec: CueSpec) -> tuple[np.ndarray, dict[str, Any]]:
+def render_cue(spec: CueSpec, *, source_hash: str | None = None) -> tuple[np.ndarray, dict[str, Any]]:
+    """Render `spec`. `source_hash` is the hash of its inputs, taken before
+    `spec` was read, so an edit during the render makes the output stale."""
+    source_hash = source_hash or cue_hash(spec.path)
     program = prepare_cue(spec)
     raw = spec.raw
     sample_rate = spec.sample_rate
@@ -165,7 +173,7 @@ def render_cue(spec: CueSpec) -> tuple[np.ndarray, dict[str, Any]]:
         "schema": raw.get("schema"),
         "renderer_version": __version__,
         "source": str(spec.path),
-        "hash": cue_hash(spec.path),
+        "hash": source_hash,
         "sample_rate": sample_rate,
         "channels": channels,
         "duration_seconds": duration_seconds,
@@ -298,6 +306,7 @@ def render_file(
     wav_max_seconds: float = DEFAULT_WAV_MAX_SECONDS,
     force: bool = True,
 ) -> dict[str, Any]:
+    source_hash = cue_hash(Path(path))
     spec = load_cue(path)
     write_wav, write_ogg, resolved_policy = select_output_formats(
         spec,
@@ -332,7 +341,7 @@ def render_file(
             report["skipped"] = True
             report.setdefault("resolved_format_policy", resolved_policy)
             return report
-    audio, report = render_cue(spec)
+    audio, report = render_cue(spec, source_hash=source_hash)
     out_dir = Path(out_root) / spec.cue_id
     out_dir.mkdir(parents=True, exist_ok=True)
     outputs: dict[str, str] = {}

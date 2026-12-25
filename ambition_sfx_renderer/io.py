@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -12,14 +14,29 @@ import soundfile as sf
 from ambition_sfx_renderer.audio import ensure_chans_first
 
 
+@contextmanager
+def _replacing(path: Path):
+    """A name beside `path` to write; `path` gets the whole file or nothing."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    part = path.with_name(f".{os.getpid()}.part.{path.name}")
+    try:
+        yield part
+        os.replace(part, path)
+    finally:
+        part.unlink(missing_ok=True)
+
+
 def write_audio(path: Path, audio: np.ndarray, sample_rate: int) -> None:
     """Write an audio file.
 
     Tries soundfile first. For OGG/Vorbis, falls back to pedalboard.io when
     libsndfile lacks the encoder.
     """
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
+    with _replacing(Path(path)) as part:
+        _write_audio(part, audio, sample_rate)
+
+
+def _write_audio(path: Path, audio: np.ndarray, sample_rate: int) -> None:
     audio = ensure_chans_first(audio)
     data = audio.T  # file libraries expect samples x channels
     suffix = path.suffix.lower()
@@ -54,5 +71,5 @@ def read_audio(path: Path, *, target_sample_rate: int | None = None) -> tuple[np
 
 
 def write_json(path: Path, data: dict[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf8")
+    with _replacing(Path(path)) as part:
+        part.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf8")
