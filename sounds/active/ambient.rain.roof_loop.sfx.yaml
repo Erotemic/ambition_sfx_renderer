@@ -1,0 +1,59 @@
+schema: ambition.sfxir.v1
+id: ambient.rain.roof_loop
+duration_ms: 12000
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 612003
+  buffer_size: 128
+  safety_lowpass_hz: 8200
+layers:
+- name: on_the_roof
+  kind: noise_burst
+  color: pink
+  gain_db: -24
+  start_ms: 0
+  duration_ms: 13600
+  envelope:
+    attack_ms: 0
+    hold_ms: 13600
+    release_ms: 0
+  effects:
+  - effect: highpass
+    cutoff_hz: 90
+  - effect: lowpass
+    cutoff_hz: 900
+- name: taps
+  kind: noise_burst
+  mode: drops
+  gain_db: -15
+  start_ms: 0
+  duration_ms: 13600
+  per_second: 420
+  hz: [170, 820]
+  decay_ms: [5.0, 16.0]
+  ring: 0.3
+  rise: 0.0
+  near: 3.5
+- name: at_the_window
+  kind: noise_burst
+  mode: drops
+  gain_db: -26
+  start_ms: 0
+  duration_ms: 13600
+  per_second: 60
+  hz: [1400, 3200]
+  decay_ms: [1.5, 5.0]
+  ring: 0.15
+  near: 3.0
+postprocess:
+- effect: highpass
+  cutoff_hz: 80
+- effect: lowpass
+  cutoff_hz: 3200
+loop:
+  preroll_ms: 300
+  crossfade_ms: 1200
+  postroll_ms: 100
+  normalize_peak_db: -18
+notes: "The same rain heard from below a roof: dull, with taps."

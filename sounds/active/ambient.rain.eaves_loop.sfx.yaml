@@ -1,0 +1,51 @@
+schema: ambition.sfxir.v1
+id: ambient.rain.eaves_loop
+duration_ms: 15000
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 612004
+  buffer_size: 128
+  safety_lowpass_hz: 8200
+layers:
+- name: plip
+  kind: noise_burst
+  mode: drops
+  gain_db: -14
+  start_ms: 0
+  duration_ms: 16600
+  per_second: 3.2
+  hz: [700, 1900]
+  decay_ms: [12.0, 34.0]
+  ring: 0.85
+  rise: 0.8
+  near: 1.4
+  kinds: 9
+- name: tick
+  kind: noise_burst
+  mode: drops
+  gain_db: -22
+  start_ms: 0
+  duration_ms: 16600
+  per_second: 5
+  hz: [1500, 4200]
+  decay_ms: [2.0, 6.0]
+  ring: 0.2
+  near: 1.8
+  kinds: 12
+postprocess:
+- effect: highpass
+  cutoff_hz: 250
+- effect: lowpass
+  cutoff_hz: 6800
+- effect: reverb
+  room_size: 0.22
+  damping: 0.6
+  wet_level: 0.10
+  dry_level: 1.0
+loop:
+  preroll_ms: 300
+  crossfade_ms: 1200
+  postroll_ms: 100
+  normalize_peak_db: -19
+notes: "Slow drips from the eaves on stone, when the rain has gone."

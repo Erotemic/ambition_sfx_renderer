@@ -1,0 +1,73 @@
+schema: ambition.sfxir.v1
+id: ambient.rain.downpour_loop
+duration_ms: 14000
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 612002
+  buffer_size: 128
+  safety_lowpass_hz: 8200
+layers:
+- name: roar
+  kind: noise_burst
+  color: pink
+  gain_db: -17
+  start_ms: 0
+  duration_ms: 15600
+  envelope:
+    attack_ms: 0
+    hold_ms: 15600
+    release_ms: 0
+  effects:
+  - effect: highpass
+    cutoff_hz: 160
+  - effect: lowpass
+    cutoff_hz: 3600
+- name: weight
+  kind: noise_burst
+  color: brown
+  gain_db: -22
+  start_ms: 0
+  duration_ms: 15600
+  envelope:
+    attack_ms: 0
+    hold_ms: 15600
+    release_ms: 0
+  effects:
+  - effect: highpass
+    cutoff_hz: 60
+  - effect: lowpass
+    cutoff_hz: 420
+- name: stone
+  kind: noise_burst
+  mode: drops
+  gain_db: -13
+  start_ms: 0
+  duration_ms: 15600
+  per_second: 3600
+  hz: [700, 5200]
+  decay_ms: [1.5, 6.0]
+  ring: 0.08
+  near: 3.5
+- name: near_drops
+  kind: noise_burst
+  mode: drops
+  gain_db: -19
+  start_ms: 0
+  duration_ms: 15600
+  per_second: 90
+  hz: [380, 1500]
+  decay_ms: [5.0, 14.0]
+  ring: 0.35
+  near: 3.0
+postprocess:
+- effect: highpass
+  cutoff_hz: 60
+- effect: lowpass
+  cutoff_hz: 7600
+loop:
+  preroll_ms: 300
+  crossfade_ms: 1200
+  postroll_ms: 100
+  normalize_peak_db: -12
+notes: "A full low roar with near drops in it."

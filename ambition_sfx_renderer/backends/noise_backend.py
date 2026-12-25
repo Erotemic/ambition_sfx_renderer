@@ -2273,6 +2273,10 @@ def render_noise_layer(layer: dict[str, Any], context: dict[str, Any]) -> np.nda
         from ambition_sfx_renderer.backends.vehicle_voice import RENDERERS
 
         mono = RENDERERS[mode](n, sample_rate, dict(layer, seed=layer.get("seed", context.get("seed") or 0)))
+    elif mode in {"drops", "thunder"}:
+        from ambition_sfx_renderer.backends.weather_voice import RENDERERS
+
+        mono = RENDERERS[mode](n, sample_rate, rng, layer)
     elif mode in {"robot_crunch", "machine_crunch", "robot_hit"}:
         mono = _robot_crunch(n, sample_rate, rng)
     elif mode in {"metal_hit", "metal_ching", "metal", "metal_chink"}:
@@ -2287,7 +2291,7 @@ def render_noise_layer(layer: dict[str, Any], context: dict[str, Any]) -> np.nda
         raise ValueError(
             f"unknown noise mode {mode!r}; expected burst, grains, thud, scrape, "
             "air_sweep, blade_pass_foley, modal_foley, flesh_light, flesh_deep, flesh_strike, roar, creature, howl, engine, tire_squeal, crash, "
-            "applause, crowd_voices, robot_crunch, metal_chink, "
+            "applause, crowd_voices, drops, thunder, robot_crunch, metal_chink, "
             "metal_gong, pogo_impact, or blade_impact"
         )
 

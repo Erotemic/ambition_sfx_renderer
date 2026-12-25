@@ -224,6 +224,9 @@ The manifest records the block, and `ambition_sfx_pack` flags the entry LOOPING.
 - `sample` — load a WAV/OGG/FLAC layer from disk with `soundfile`. Give it
   `path:` for a local file, or `public_sample: <id>` for a public sample.
 - `synth_tone` — deterministic NumPy oscillator with pitch automation, harmonic stacks, vibrato, tremolo, and stereo detune for layered musical cues.
+- `noise_burst` with `mode: drops` — many small drops at random places in time and
+  across the stereo field (`per_second`, `hz`, `decay_ms`, `ring`, `rise`, `near`),
+  and `mode: thunder` — the claps of one bolt (`far`, `claps`).
 - `pyfxr` — render a game-SFX seed with `pyfxr` presets or explicit SFX params.
 - `dawdreamer_faust` — render a Faust DSP patch through DawDreamer.
 - `soundfont` — play one note from a SoundFont through the `fluidsynth`

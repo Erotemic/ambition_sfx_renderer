@@ -1,0 +1,70 @@
+schema: ambition.sfxir.v1
+id: ambient.rain.street_loop
+duration_ms: 12000
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 612001
+  buffer_size: 128
+  safety_lowpass_hz: 8200
+layers:
+- name: far_rain
+  kind: noise_burst
+  color: pink
+  gain_db: -27
+  start_ms: 0
+  duration_ms: 13600
+  envelope:
+    attack_ms: 0
+    hold_ms: 13600
+    release_ms: 0
+  effects:
+  - effect: highpass
+    cutoff_hz: 500
+  - effect: lowpass
+    cutoff_hz: 5200
+- name: stone
+  kind: noise_burst
+  mode: drops
+  gain_db: -16
+  start_ms: 0
+  duration_ms: 13600
+  per_second: 700
+  hz: [1100, 5600]
+  decay_ms: [1.2, 5.0]
+  ring: 0.1
+  near: 4.0
+- name: leaves
+  kind: noise_burst
+  mode: drops
+  gain_db: -21
+  start_ms: 0
+  duration_ms: 13600
+  per_second: 160
+  hz: [420, 1300]
+  decay_ms: [3.0, 9.0]
+  ring: 0.15
+  near: 3.0
+- name: water
+  kind: noise_burst
+  mode: drops
+  gain_db: -25
+  start_ms: 0
+  duration_ms: 13600
+  per_second: 26
+  hz: [850, 2300]
+  decay_ms: [7.0, 18.0]
+  ring: 0.8
+  rise: 0.5
+  near: 2.5
+postprocess:
+- effect: highpass
+  cutoff_hz: 180
+- effect: lowpass
+  cutoff_hz: 8200
+loop:
+  preroll_ms: 300
+  crossfade_ms: 1200
+  postroll_ms: 100
+  normalize_peak_db: -17
+notes: "Light rain on stone and leaves, with a few drops in the puddles."

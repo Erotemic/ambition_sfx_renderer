@@ -1,0 +1,31 @@
+schema: ambition.sfxir.v1
+id: ambient.thunder.roll
+duration_ms: 7000
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 612006
+  buffer_size: 128
+  final_peak_db: -9
+layers:
+- name: bolt
+  kind: noise_burst
+  mode: thunder
+  far: 0.85
+  claps: 18
+  gain_db: -6
+  start_ms: 0
+  duration_ms: 7000
+postprocess:
+- effect: reverb
+  room_size: 0.85
+  damping: 0.7
+  wet_level: 0.16
+  dry_level: 0.9
+- effect: highpass
+  cutoff_hz: 28
+- effect: lowpass
+  cutoff_hz: 900
+- effect: normalize_peak
+  target_db: -9
+notes: "A far low roll with no start that you can hear."

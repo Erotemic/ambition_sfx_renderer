@@ -1,0 +1,31 @@
+schema: ambition.sfxir.v1
+id: ambient.thunder.crack
+duration_ms: 5200
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 612005
+  buffer_size: 128
+  final_peak_db: -4
+layers:
+- name: bolt
+  kind: noise_burst
+  mode: thunder
+  far: 0.0
+  claps: 13
+  gain_db: -4
+  start_ms: 0
+  duration_ms: 5200
+postprocess:
+- effect: reverb
+  room_size: 0.85
+  damping: 0.7
+  wet_level: 0.16
+  dry_level: 0.9
+- effect: highpass
+  cutoff_hz: 30
+- effect: lowpass
+  cutoff_hz: 6500
+- effect: normalize_peak
+  target_db: -4
+notes: "A strike over you: a tear, a blow, then a roll."
