@@ -1,0 +1,88 @@
+schema: ambition.sfxir.v1
+id: kitchen.bowl
+duration_ms: 520
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 72005
+  buffer_size: 128
+layers:
+- name: set
+  kind: noise_burst
+  mode: thud
+  color: pink
+  gain_db: -14
+  start_ms: 0
+  duration_ms: 60
+  envelope:
+    attack_ms: 1
+    hold_ms: 5
+    release_ms: 52
+  effects:
+  - effect: lowpass
+    cutoff_hz: 3000
+- name: ring
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 1244.5
+    - - 1
+      - 1244.5
+  gain_db: -10
+  start_ms: 0
+  duration_ms: 470
+  envelope:
+    attack_ms: 1
+    hold_ms: 10
+    release_ms: 450
+- name: ring_high
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 3110
+    - - 1
+      - 3110
+  gain_db: -19
+  start_ms: 0
+  duration_ms: 260
+  envelope:
+    attack_ms: 1
+    hold_ms: 6
+    release_ms: 250
+- name: answer
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    points:
+    - - 0
+      - 1661.2
+    - - 1
+      - 1661.2
+  gain_db: -16
+  start_ms: 85
+  duration_ms: 400
+  envelope:
+    attack_ms: 2
+    hold_ms: 8
+    release_ms: 380
+postprocess:
+- effect: highpass
+  cutoff_hz: 50
+- effect: lowpass
+  cutoff_hz: 12000
+- effect: reverb
+  room_size: 0.12
+  damping: 0.6
+  wet_level: 0.05
+  dry_level: 0.95
+  width: 0.8
+- effect: fade_edges
+  in_ms: 0.3
+  out_ms: 15
+- effect: normalize_peak
+  target_db: -10
+notes: 'A full bowl is set down: a small ceramic knock, and the ring of the bowl.'
