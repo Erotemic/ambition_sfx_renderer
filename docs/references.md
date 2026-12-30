@@ -121,6 +121,15 @@ in full, whether or not its license asks for it.
   secondary low-frequency responses, not the main bass mode. The fitter
   is an offline authoring tool; it and the reference are not needed to render.
 
+- **A machine that changes its form** (Jon, 2026-12-29). jarredgibb, Freesound
+  sound 218270 "Transformer 12", at the game repo's
+  `untracked/reference-sounds/mechanical/218270__jarredgibb__transformer-12.wav`.
+  The reference of `world.train.stand` and `world.train.fold`
+  (`scripts/author_train_form_cues.py`). The shape: a rumble under 300 Hz through
+  all of it; one fall from 2 kHz to 500 Hz in 0.2 s; then a buzzing tone at
+  650 to 1080 Hz, with a second partial at about 2.5 times that, which jumps to a
+  new pitch each 0.1 s; and an end that is cut. No samples are in a recipe.
+
 ## Noted for later
 
 - **"Wolf monster sound"**, OpenGameArt,

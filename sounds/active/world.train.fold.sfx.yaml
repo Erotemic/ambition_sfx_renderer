@@ -1,0 +1,1273 @@
+schema: ambition.sfxir.v1
+id: world.train.fold
+duration_ms: 3700
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 7600
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: rumble
+  kind: noise_burst
+  mode: burst
+  seed: 7610
+  color: brown
+  gain_db: -2
+  start_ms: 0
+  duration_ms: 3200
+  envelope:
+    attack_ms: 50
+    hold_ms: 3030
+    release_ms: 110
+  effects:
+  - effect: bandpass
+    center_hz: 118
+    q: 0.5
+  - effect: lowpass
+    cutoff_hz: 320
+- name: works
+  kind: noise_burst
+  mode: burst
+  seed: 7611
+  color: pink
+  gain_db: -17
+  start_ms: 60
+  duration_ms: 3080
+  envelope:
+    attack_ms: 300
+    hold_ms: 2480
+    release_ms: 280
+  effects:
+  - effect: bandpass
+    center_hz: 1900
+    q: 0.35
+- name: tone_40
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 1672.8
+    end: 1615.4
+    curve: exp
+  gain_db: -15
+  start_ms: 130
+  duration_ms: 92
+  envelope:
+    attack_ms: 3
+    hold_ms: 66
+    release_ms: 23
+  effects:
+  - effect: bandpass
+    center_hz: 1640
+    q: 1.6
+  tremolo: &id001
+    rate_hz: 105
+    depth: 0.55
+  stereo_spread_cents: 9.0
+- name: over_40
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 4034.4
+    end: 3953.712
+    curve: exp
+  gain_db: -22
+  start_ms: 133
+  duration_ms: 86
+  envelope:
+    attack_ms: 4
+    hold_ms: 58
+    release_ms: 24
+  tremolo: *id001
+  stereo_spread_cents: 12.0
+- name: rasp_40
+  kind: noise_burst
+  mode: burst
+  seed: 7660
+  color: white
+  gain_db: -16
+  start_ms: 126
+  duration_ms: 104
+  envelope:
+    attack_ms: 1
+    hold_ms: 22
+    release_ms: 80
+  effects:
+  - effect: bandpass
+    center_hz: 3300
+    q: 0.7
+- name: tone_41
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 1315.8
+    end: 1270.65
+    curve: exp
+  gain_db: -15
+  start_ms: 280
+  duration_ms: 92
+  envelope:
+    attack_ms: 3
+    hold_ms: 66
+    release_ms: 23
+  effects:
+  - effect: bandpass
+    center_hz: 1290
+    q: 1.6
+  tremolo: &id002
+    rate_hz: 105
+    depth: 0.55
+  stereo_spread_cents: 9.0
+- name: over_41
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 3173.4
+    end: 3109.9320000000002
+    curve: exp
+  gain_db: -22
+  start_ms: 283
+  duration_ms: 86
+  envelope:
+    attack_ms: 4
+    hold_ms: 58
+    release_ms: 24
+  tremolo: *id002
+  stereo_spread_cents: 12.0
+- name: rasp_41
+  kind: noise_burst
+  mode: burst
+  seed: 7661
+  color: white
+  gain_db: -16
+  start_ms: 276
+  duration_ms: 104
+  envelope:
+    attack_ms: 1
+    hold_ms: 22
+    release_ms: 80
+  effects:
+  - effect: bandpass
+    center_hz: 3560
+    q: 0.7
+- name: tone_42
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 1203.6
+    end: 1162.3
+    curve: exp
+  gain_db: -15
+  start_ms: 430
+  duration_ms: 92
+  envelope:
+    attack_ms: 3
+    hold_ms: 66
+    release_ms: 23
+  effects:
+  - effect: bandpass
+    center_hz: 1180
+    q: 1.6
+  tremolo: &id003
+    rate_hz: 105
+    depth: 0.55
+  stereo_spread_cents: 9.0
+- name: over_42
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 2902.8
+    end: 2844.744
+    curve: exp
+  gain_db: -22
+  start_ms: 433
+  duration_ms: 86
+  envelope:
+    attack_ms: 4
+    hold_ms: 58
+    release_ms: 24
+  tremolo: *id003
+  stereo_spread_cents: 12.0
+- name: rasp_42
+  kind: noise_burst
+  mode: burst
+  seed: 7662
+  color: white
+  gain_db: -16
+  start_ms: 426
+  duration_ms: 104
+  envelope:
+    attack_ms: 1
+    hold_ms: 22
+    release_ms: 80
+  effects:
+  - effect: bandpass
+    center_hz: 3820
+    q: 0.7
+- name: hat_blow
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 96
+    end: 44
+    curve: exp
+  gain_db: -20.0
+  start_ms: 640
+  duration_ms: 210
+  envelope:
+    attack_ms: 2
+    hold_ms: 12
+    release_ms: 190
+- name: hat_click
+  kind: noise_burst
+  mode: burst
+  seed: 7644
+  color: white
+  gain_db: -16.0
+  start_ms: 638
+  duration_ms: 46
+  envelope:
+    attack_ms: 1
+    hold_ms: 5
+    release_ms: 40
+  effects:
+  - effect: bandpass
+    center_hz: 2300
+    q: 0.5
+- name: hat_ring_0
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 420.0
+    end: 416.64
+    curve: exp
+  gain_db: -29.0
+  start_ms: 641
+  duration_ms: 190
+  envelope:
+    attack_ms: 1
+    hold_ms: 6
+    release_ms: 175
+- name: hat_ring_1
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 1010.0
+    end: 1001.92
+    curve: exp
+  gain_db: -32.0
+  start_ms: 641
+  duration_ms: 160
+  envelope:
+    attack_ms: 1
+    hold_ms: 6
+    release_ms: 145
+- name: hat_ring_2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 2150.0
+    end: 2132.8
+    curve: exp
+  gain_db: -35.0
+  start_ms: 641
+  duration_ms: 130
+  envelope:
+    attack_ms: 1
+    hold_ms: 6
+    release_ms: 115
+- name: hat_ring_3
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 3300.0
+    end: 3273.6
+    curve: exp
+  gain_db: -38.0
+  start_ms: 641
+  duration_ms: 100
+  envelope:
+    attack_ms: 1
+    hold_ms: 6
+    release_ms: 85
+- name: tone_0
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 1060.8
+    end: 1024.4
+    curve: exp
+  gain_db: -13.0
+  start_ms: 1040
+  duration_ms: 92
+  envelope:
+    attack_ms: 3
+    hold_ms: 66
+    release_ms: 23
+  effects:
+  - effect: bandpass
+    center_hz: 1040.0
+    q: 1.6
+  tremolo: &id004
+    rate_hz: 105
+    depth: 0.55
+  stereo_spread_cents: 9.0
+- name: over_0
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 2558.4
+    end: 2507.232
+    curve: exp
+  gain_db: -20.0
+  start_ms: 1043
+  duration_ms: 86
+  envelope:
+    attack_ms: 4
+    hold_ms: 58
+    release_ms: 24
+  tremolo: *id004
+  stereo_spread_cents: 12.0
+- name: rasp_0
+  kind: noise_burst
+  mode: burst
+  seed: 7620
+  color: white
+  gain_db: -14.0
+  start_ms: 1036
+  duration_ms: 104
+  envelope:
+    attack_ms: 1
+    hold_ms: 22
+    release_ms: 80
+  effects:
+  - effect: bandpass
+    center_hz: 3300
+    q: 0.7
+- name: tone_1
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 1045.9488000000001
+    end: 1010.0584
+    curve: exp
+  gain_db: -13.0
+  start_ms: 1140
+  duration_ms: 92
+  envelope:
+    attack_ms: 3
+    hold_ms: 66
+    release_ms: 23
+  effects:
+  - effect: bandpass
+    center_hz: 1025.44
+    q: 1.6
+  tremolo: &id005
+    rate_hz: 105
+    depth: 0.55
+  stereo_spread_cents: 9.0
+- name: over_1
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 2522.5824000000002
+    end: 2472.130752
+    curve: exp
+  gain_db: -20.0
+  start_ms: 1143
+  duration_ms: 86
+  envelope:
+    attack_ms: 4
+    hold_ms: 58
+    release_ms: 24
+  tremolo: *id005
+  stereo_spread_cents: 12.0
+- name: rasp_1
+  kind: noise_burst
+  mode: burst
+  seed: 7621
+  color: white
+  gain_db: -14.0
+  start_ms: 1136
+  duration_ms: 104
+  envelope:
+    attack_ms: 1
+    hold_ms: 22
+    release_ms: 80
+  effects:
+  - effect: bandpass
+    center_hz: 3560
+    q: 0.7
+- name: tone_2
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 1070.7552
+    end: 1034.0136
+    curve: exp
+  gain_db: -13.0
+  start_ms: 1240
+  duration_ms: 92
+  envelope:
+    attack_ms: 3
+    hold_ms: 66
+    release_ms: 23
+  effects:
+  - effect: bandpass
+    center_hz: 1049.76
+    q: 1.6
+  tremolo: &id006
+    rate_hz: 105
+    depth: 0.55
+  stereo_spread_cents: 9.0
+- name: over_2
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 2582.4096
+    end: 2530.761408
+    curve: exp
+  gain_db: -20.0
+  start_ms: 1243
+  duration_ms: 86
+  envelope:
+    attack_ms: 4
+    hold_ms: 58
+    release_ms: 24
+  tremolo: *id006
+  stereo_spread_cents: 12.0
+- name: rasp_2
+  kind: noise_burst
+  mode: burst
+  seed: 7622
+  color: white
+  gain_db: -14.0
+  start_ms: 1236
+  duration_ms: 104
+  envelope:
+    attack_ms: 1
+    hold_ms: 22
+    release_ms: 80
+  effects:
+  - effect: bandpass
+    center_hz: 3820
+    q: 0.7
+- name: tone_3
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 908.7588
+    end: 877.5758999999999
+    curve: exp
+  gain_db: -13.0
+  start_ms: 1340
+  duration_ms: 92
+  envelope:
+    attack_ms: 3
+    hold_ms: 66
+    release_ms: 23
+  effects:
+  - effect: bandpass
+    center_hz: 890.9399999999999
+    q: 1.6
+  tremolo: &id007
+    rate_hz: 105
+    depth: 0.55
+  stereo_spread_cents: 9.0
+- name: over_3
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 2191.7124
+    end: 2147.878152
+    curve: exp
+  gain_db: -20.0
+  start_ms: 1343
+  duration_ms: 86
+  envelope:
+    attack_ms: 4
+    hold_ms: 58
+    release_ms: 24
+  tremolo: *id007
+  stereo_spread_cents: 12.0
+- name: rasp_3
+  kind: noise_burst
+  mode: burst
+  seed: 7623
+  color: white
+  gain_db: -14.0
+  start_ms: 1336
+  duration_ms: 104
+  envelope:
+    attack_ms: 1
+    hold_ms: 22
+    release_ms: 80
+  effects:
+  - effect: bandpass
+    center_hz: 4080
+    q: 0.7
+- name: tone_4
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 972.5088
+    end: 939.1383999999999
+    curve: exp
+  gain_db: -13.0
+  start_ms: 1440
+  duration_ms: 92
+  envelope:
+    attack_ms: 3
+    hold_ms: 66
+    release_ms: 23
+  effects:
+  - effect: bandpass
+    center_hz: 953.4399999999999
+    q: 1.6
+  tremolo: &id008
+    rate_hz: 105
+    depth: 0.55
+  stereo_spread_cents: 9.0
+- name: over_4
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 2345.4624
+    end: 2298.553152
+    curve: exp
+  gain_db: -20.0
+  start_ms: 1443
+  duration_ms: 86
+  envelope:
+    attack_ms: 4
+    hold_ms: 58
+    release_ms: 24
+  tremolo: *id008
+  stereo_spread_cents: 12.0
+- name: rasp_4
+  kind: noise_burst
+  mode: burst
+  seed: 7624
+  color: white
+  gain_db: -14.0
+  start_ms: 1436
+  duration_ms: 104
+  envelope:
+    attack_ms: 1
+    hold_ms: 22
+    release_ms: 80
+  effects:
+  - effect: bandpass
+    center_hz: 3300
+    q: 0.7
+- name: tone_5
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 758.88
+    end: 732.84
+    curve: exp
+  gain_db: -13.0
+  start_ms: 1540
+  duration_ms: 92
+  envelope:
+    attack_ms: 3
+    hold_ms: 66
+    release_ms: 23
+  effects:
+  - effect: bandpass
+    center_hz: 744.0
+    q: 1.6
+  tremolo: &id009
+    rate_hz: 105
+    depth: 0.55
+  stereo_spread_cents: 9.0
+- name: over_5
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 1830.24
+    end: 1793.6352
+    curve: exp
+  gain_db: -20.0
+  start_ms: 1543
+  duration_ms: 86
+  envelope:
+    attack_ms: 4
+    hold_ms: 58
+    release_ms: 24
+  tremolo: *id009
+  stereo_spread_cents: 12.0
+- name: rasp_5
+  kind: noise_burst
+  mode: burst
+  seed: 7625
+  color: white
+  gain_db: -14.0
+  start_ms: 1536
+  duration_ms: 104
+  envelope:
+    attack_ms: 1
+    hold_ms: 22
+    release_ms: 80
+  effects:
+  - effect: bandpass
+    center_hz: 3560
+    q: 0.7
+- name: tone_6
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 775.4856000000001
+    end: 748.8758
+    curve: exp
+  gain_db: -13.0
+  start_ms: 1640
+  duration_ms: 92
+  envelope:
+    attack_ms: 3
+    hold_ms: 66
+    release_ms: 23
+  effects:
+  - effect: bandpass
+    center_hz: 760.2800000000001
+    q: 1.6
+  tremolo: &id010
+    rate_hz: 105
+    depth: 0.55
+  stereo_spread_cents: 9.0
+- name: over_6
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 1870.2888000000003
+    end: 1832.8830240000002
+    curve: exp
+  gain_db: -20.0
+  start_ms: 1643
+  duration_ms: 86
+  envelope:
+    attack_ms: 4
+    hold_ms: 58
+    release_ms: 24
+  tremolo: *id010
+  stereo_spread_cents: 12.0
+- name: rasp_6
+  kind: noise_burst
+  mode: burst
+  seed: 7626
+  color: white
+  gain_db: -14.0
+  start_ms: 1636
+  duration_ms: 104
+  envelope:
+    attack_ms: 1
+    hold_ms: 22
+    release_ms: 80
+  effects:
+  - effect: bandpass
+    center_hz: 3820
+    q: 0.7
+- name: tone_7
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 929.2404
+    end: 897.3547
+    curve: exp
+  gain_db: -13.0
+  start_ms: 1740
+  duration_ms: 92
+  envelope:
+    attack_ms: 3
+    hold_ms: 66
+    release_ms: 23
+  effects:
+  - effect: bandpass
+    center_hz: 911.02
+    q: 1.6
+  tremolo: &id011
+    rate_hz: 105
+    depth: 0.55
+  stereo_spread_cents: 9.0
+- name: over_7
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 2241.1092
+    end: 2196.2870159999998
+    curve: exp
+  gain_db: -20.0
+  start_ms: 1743
+  duration_ms: 86
+  envelope:
+    attack_ms: 4
+    hold_ms: 58
+    release_ms: 24
+  tremolo: *id011
+  stereo_spread_cents: 12.0
+- name: rasp_7
+  kind: noise_burst
+  mode: burst
+  seed: 7627
+  color: white
+  gain_db: -14.0
+  start_ms: 1736
+  duration_ms: 104
+  envelope:
+    attack_ms: 1
+    hold_ms: 22
+    release_ms: 80
+  effects:
+  - effect: bandpass
+    center_hz: 4080
+    q: 0.7
+- name: tone_8
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 597.8016
+    end: 577.2888
+    curve: exp
+  gain_db: -13.4
+  start_ms: 1840
+  duration_ms: 92
+  envelope:
+    attack_ms: 3
+    hold_ms: 66
+    release_ms: 23
+  effects:
+  - effect: bandpass
+    center_hz: 586.08
+    q: 1.6
+  tremolo: &id012
+    rate_hz: 105
+    depth: 0.55
+  stereo_spread_cents: 9.0
+- name: over_8
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 1441.7568
+    end: 1412.9216640000002
+    curve: exp
+  gain_db: -20.4
+  start_ms: 1843
+  duration_ms: 86
+  envelope:
+    attack_ms: 4
+    hold_ms: 58
+    release_ms: 24
+  tremolo: *id012
+  stereo_spread_cents: 12.0
+- name: rasp_8
+  kind: noise_burst
+  mode: burst
+  seed: 7628
+  color: white
+  gain_db: -14.4
+  start_ms: 1836
+  duration_ms: 104
+  envelope:
+    attack_ms: 1
+    hold_ms: 22
+    release_ms: 80
+  effects:
+  - effect: bandpass
+    center_hz: 3300
+    q: 0.7
+- name: tone_9
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 766.6728
+    end: 740.3654
+    curve: exp
+  gain_db: -13.8
+  start_ms: 1940
+  duration_ms: 92
+  envelope:
+    attack_ms: 3
+    hold_ms: 66
+    release_ms: 23
+  effects:
+  - effect: bandpass
+    center_hz: 751.64
+    q: 1.6
+  tremolo: &id013
+    rate_hz: 105
+    depth: 0.55
+  stereo_spread_cents: 9.0
+- name: over_9
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 1849.0344
+    end: 1812.053712
+    curve: exp
+  gain_db: -20.8
+  start_ms: 1943
+  duration_ms: 86
+  envelope:
+    attack_ms: 4
+    hold_ms: 58
+    release_ms: 24
+  tremolo: *id013
+  stereo_spread_cents: 12.0
+- name: rasp_9
+  kind: noise_burst
+  mode: burst
+  seed: 7629
+  color: white
+  gain_db: -14.8
+  start_ms: 1936
+  duration_ms: 104
+  envelope:
+    attack_ms: 1
+    hold_ms: 22
+    release_ms: 80
+  effects:
+  - effect: bandpass
+    center_hz: 3560
+    q: 0.7
+- name: tone_10
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 754.392
+    end: 728.506
+    curve: exp
+  gain_db: -14.2
+  start_ms: 2040
+  duration_ms: 92
+  envelope:
+    attack_ms: 3
+    hold_ms: 66
+    release_ms: 23
+  effects:
+  - effect: bandpass
+    center_hz: 739.6
+    q: 1.6
+  tremolo: &id014
+    rate_hz: 105
+    depth: 0.55
+  stereo_spread_cents: 9.0
+- name: over_10
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 1819.416
+    end: 1783.02768
+    curve: exp
+  gain_db: -21.2
+  start_ms: 2043
+  duration_ms: 86
+  envelope:
+    attack_ms: 4
+    hold_ms: 58
+    release_ms: 24
+  tremolo: *id014
+  stereo_spread_cents: 12.0
+- name: rasp_10
+  kind: noise_burst
+  mode: burst
+  seed: 7630
+  color: white
+  gain_db: -15.2
+  start_ms: 2036
+  duration_ms: 104
+  envelope:
+    attack_ms: 1
+    hold_ms: 22
+    release_ms: 80
+  effects:
+  - effect: bandpass
+    center_hz: 3820
+    q: 0.7
+- name: tone_11
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 655.8192
+    end: 633.3156
+    curve: exp
+  gain_db: -14.6
+  start_ms: 2140
+  duration_ms: 92
+  envelope:
+    attack_ms: 3
+    hold_ms: 66
+    release_ms: 23
+  effects:
+  - effect: bandpass
+    center_hz: 642.96
+    q: 1.6
+  tremolo: &id015
+    rate_hz: 105
+    depth: 0.55
+  stereo_spread_cents: 9.0
+- name: over_11
+  kind: synth_tone
+  waveform: triangle
+  frequency_hz:
+    start: 1581.6816000000001
+    end: 1550.047968
+    curve: exp
+  gain_db: -21.6
+  start_ms: 2143
+  duration_ms: 86
+  envelope:
+    attack_ms: 4
+    hold_ms: 58
+    release_ms: 24
+  tremolo: *id015
+  stereo_spread_cents: 12.0
+- name: rasp_11
+  kind: noise_burst
+  mode: burst
+  seed: 7631
+  color: white
+  gain_db: -15.6
+  start_ms: 2136
+  duration_ms: 104
+  envelope:
+    attack_ms: 1
+    hold_ms: 22
+    release_ms: 80
+  effects:
+  - effect: bandpass
+    center_hz: 4080
+    q: 0.7
+- name: arms_blow
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 96
+    end: 44
+    curve: exp
+  gain_db: -17.0
+  start_ms: 1700
+  duration_ms: 210
+  envelope:
+    attack_ms: 2
+    hold_ms: 12
+    release_ms: 190
+- name: arms_click
+  kind: noise_burst
+  mode: burst
+  seed: 7641
+  color: white
+  gain_db: -13.0
+  start_ms: 1698
+  duration_ms: 46
+  envelope:
+    attack_ms: 1
+    hold_ms: 5
+    release_ms: 40
+  effects:
+  - effect: bandpass
+    center_hz: 2300
+    q: 0.5
+- name: arms_ring_0
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 318.0
+    end: 315.456
+    curve: exp
+  gain_db: -26.0
+  start_ms: 1701
+  duration_ms: 190
+  envelope:
+    attack_ms: 1
+    hold_ms: 6
+    release_ms: 175
+- name: arms_ring_1
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 860.0
+    end: 853.12
+    curve: exp
+  gain_db: -29.0
+  start_ms: 1701
+  duration_ms: 160
+  envelope:
+    attack_ms: 1
+    hold_ms: 6
+    release_ms: 145
+- name: arms_ring_2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 1710.0
+    end: 1696.32
+    curve: exp
+  gain_db: -32.0
+  start_ms: 1701
+  duration_ms: 130
+  envelope:
+    attack_ms: 1
+    hold_ms: 6
+    release_ms: 115
+- name: arms_ring_3
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 2600.0
+    end: 2579.2
+    curve: exp
+  gain_db: -35.0
+  start_ms: 1701
+  duration_ms: 100
+  envelope:
+    attack_ms: 1
+    hold_ms: 6
+    release_ms: 85
+- name: swoop
+  kind: synth_tone
+  waveform: sawtooth
+  frequency_hz:
+    start: 540
+    end: 1900
+    curve: exp
+  gain_db: -13
+  start_ms: 2420
+  duration_ms: 210
+  envelope:
+    attack_ms: 8
+    hold_ms: 120
+    release_ms: 82
+  effects:
+  - effect: lowpass
+    cutoff_hz: 4200
+  tremolo:
+    rate_hz: 118
+    depth: 0.45
+  stereo_spread_cents: 10.0
+- name: swoop_air
+  kind: noise_burst
+  mode: burst
+  seed: 7612
+  color: white
+  gain_db: -18
+  start_ms: 2414
+  duration_ms: 230
+  envelope:
+    attack_ms: 6
+    hold_ms: 70
+    release_ms: 150
+  effects:
+  - effect: bandpass
+    center_hz: 1500
+    q: 0.5
+- name: wheels_blow
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 96
+    end: 44
+    curve: exp
+  gain_db: -10.0
+  start_ms: 2900
+  duration_ms: 210
+  envelope:
+    attack_ms: 2
+    hold_ms: 12
+    release_ms: 190
+- name: wheels_click
+  kind: noise_burst
+  mode: burst
+  seed: 7640
+  color: white
+  gain_db: -6.0
+  start_ms: 2898
+  duration_ms: 46
+  envelope:
+    attack_ms: 1
+    hold_ms: 5
+    release_ms: 40
+  effects:
+  - effect: bandpass
+    center_hz: 2300
+    q: 0.5
+- name: wheels_ring_0
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 212.0
+    end: 210.304
+    curve: exp
+  gain_db: -19.0
+  start_ms: 2901
+  duration_ms: 190
+  envelope:
+    attack_ms: 1
+    hold_ms: 6
+    release_ms: 175
+- name: wheels_ring_1
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 545.0
+    end: 540.64
+    curve: exp
+  gain_db: -22.0
+  start_ms: 2901
+  duration_ms: 160
+  envelope:
+    attack_ms: 1
+    hold_ms: 6
+    release_ms: 145
+- name: wheels_ring_2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 1130.0
+    end: 1120.96
+    curve: exp
+  gain_db: -25.0
+  start_ms: 2901
+  duration_ms: 130
+  envelope:
+    attack_ms: 1
+    hold_ms: 6
+    release_ms: 115
+- name: wheels_ring_3
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 1840.0
+    end: 1825.28
+    curve: exp
+  gain_db: -28.0
+  start_ms: 2901
+  duration_ms: 100
+  envelope:
+    attack_ms: 1
+    hold_ms: 6
+    release_ms: 85
+- name: locks_blow
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 96
+    end: 44
+    curve: exp
+  gain_db: -15.0
+  start_ms: 3085
+  duration_ms: 210
+  envelope:
+    attack_ms: 2
+    hold_ms: 12
+    release_ms: 190
+- name: locks_click
+  kind: noise_burst
+  mode: burst
+  seed: 7645
+  color: white
+  gain_db: -11.0
+  start_ms: 3083
+  duration_ms: 46
+  envelope:
+    attack_ms: 1
+    hold_ms: 5
+    release_ms: 40
+  effects:
+  - effect: bandpass
+    center_hz: 2300
+    q: 0.5
+- name: locks_ring_0
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 262.0
+    end: 259.904
+    curve: exp
+  gain_db: -24.0
+  start_ms: 3086
+  duration_ms: 190
+  envelope:
+    attack_ms: 1
+    hold_ms: 6
+    release_ms: 175
+- name: locks_ring_1
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 705.0
+    end: 699.36
+    curve: exp
+  gain_db: -27.0
+  start_ms: 3086
+  duration_ms: 160
+  envelope:
+    attack_ms: 1
+    hold_ms: 6
+    release_ms: 145
+- name: locks_ring_2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 1480.0
+    end: 1468.16
+    curve: exp
+  gain_db: -30.0
+  start_ms: 3086
+  duration_ms: 130
+  envelope:
+    attack_ms: 1
+    hold_ms: 6
+    release_ms: 115
+- name: locks_ring_3
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 2350.0
+    end: 2331.2
+    curve: exp
+  gain_db: -33.0
+  start_ms: 3086
+  duration_ms: 100
+  envelope:
+    attack_ms: 1
+    hold_ms: 6
+    release_ms: 85
+- name: sigh
+  kind: noise_burst
+  mode: burst
+  seed: 7643
+  color: white
+  gain_db: -17
+  start_ms: 3110
+  duration_ms: 520
+  envelope:
+    attack_ms: 24
+    hold_ms: 130.0
+    release_ms: 374.4
+  effects:
+  - effect: bandpass
+    center_hz: 3400
+    q: 0.4
+  - effect: highpass
+    cutoff_hz: 900
+postprocess:
+- effect: highpass
+  cutoff_hz: 34
+- effect: lowpass
+  cutoff_hz: 9000
+- effect: reverb
+  room_size: 0.28
+  damping: 0.6
+  wet_level: 0.05
+  dry_level: 0.95
+  width: 0.8
+- effect: soft_clip
+  drive: 0.25
+- effect: fade_edges
+  in_ms: 0.5
+  out_ms: 60
+- effect: normalize_peak
+  target_db: -7
+notes: 'A locomotive folds again: the steps of world.train.stand from the last to the first, a swoop up, two blows of iron
+  on the rail, and steam.'
