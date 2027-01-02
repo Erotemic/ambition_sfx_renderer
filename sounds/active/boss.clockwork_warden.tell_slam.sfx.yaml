@@ -1,0 +1,488 @@
+schema: ambition.sfxir.v1
+id: boss.clockwork_warden.tell_slam
+duration_ms: 1050
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 701
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: tick_0
+  kind: noise_burst
+  mode: grains
+  color: white
+  grain_count: 2
+  grain_decay_ms: 2.2
+  spread_ms: 6
+  grain_start_ms: 0
+  gain_db: -5
+  start_ms: 0
+  duration_ms: 45
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 18.0
+    release_ms: 27.0
+  effects:
+  - effect: bandpass
+    center_hz: 1500.0
+    q: 3.0
+- name: body_0
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 675.0
+    end: 570.0
+    curve: exp
+  gain_db: -12
+  start_ms: 0
+  duration_ms: 70
+  envelope:
+    attack_ms: 1
+    hold_ms: 8
+    release_ms: 45
+- name: tick_1
+  kind: noise_burst
+  mode: grains
+  color: white
+  grain_count: 2
+  grain_decay_ms: 2.2
+  spread_ms: 6
+  grain_start_ms: 0
+  gain_db: -5
+  start_ms: 131
+  duration_ms: 45
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 18.0
+    release_ms: 27.0
+  effects:
+  - effect: bandpass
+    center_hz: 1567.5
+    q: 3.0
+- name: body_1
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 705.375
+    end: 595.65
+    curve: exp
+  gain_db: -12
+  start_ms: 131
+  duration_ms: 70
+  envelope:
+    attack_ms: 1
+    hold_ms: 8
+    release_ms: 45
+- name: tick_2
+  kind: noise_burst
+  mode: grains
+  color: white
+  grain_count: 2
+  grain_decay_ms: 2.2
+  spread_ms: 6
+  grain_start_ms: 0
+  gain_db: -5
+  start_ms: 255
+  duration_ms: 45
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 18.0
+    release_ms: 27.0
+  effects:
+  - effect: bandpass
+    center_hz: 1638.0374999999997
+    q: 3.0
+- name: body_2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 737.1168749999998
+    end: 622.4542499999999
+    curve: exp
+  gain_db: -12
+  start_ms: 255
+  duration_ms: 70
+  envelope:
+    attack_ms: 1
+    hold_ms: 8
+    release_ms: 45
+- name: tick_3
+  kind: noise_burst
+  mode: grains
+  color: white
+  grain_count: 2
+  grain_decay_ms: 2.2
+  spread_ms: 6
+  grain_start_ms: 0
+  gain_db: -5
+  start_ms: 371
+  duration_ms: 45
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 18.0
+    release_ms: 27.0
+  effects:
+  - effect: bandpass
+    center_hz: 1711.7491874999996
+    q: 3.0
+- name: body_3
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 770.2871343749998
+    end: 650.4646912499999
+    curve: exp
+  gain_db: -12
+  start_ms: 371
+  duration_ms: 70
+  envelope:
+    attack_ms: 1
+    hold_ms: 8
+    release_ms: 45
+- name: tick_4
+  kind: noise_burst
+  mode: grains
+  color: white
+  grain_count: 2
+  grain_decay_ms: 2.2
+  spread_ms: 6
+  grain_start_ms: 0
+  gain_db: -5
+  start_ms: 478
+  duration_ms: 45
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 18.0
+    release_ms: 27.0
+  effects:
+  - effect: bandpass
+    center_hz: 1788.7779009374995
+    q: 3.0
+- name: body_4
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 804.9500554218748
+    end: 679.7356023562498
+    curve: exp
+  gain_db: -12
+  start_ms: 478
+  duration_ms: 70
+  envelope:
+    attack_ms: 1
+    hold_ms: 8
+    release_ms: 45
+- name: tick_5
+  kind: noise_burst
+  mode: grains
+  color: white
+  grain_count: 2
+  grain_decay_ms: 2.2
+  spread_ms: 6
+  grain_start_ms: 0
+  gain_db: -5
+  start_ms: 576
+  duration_ms: 45
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 18.0
+    release_ms: 27.0
+  effects:
+  - effect: bandpass
+    center_hz: 1869.272906479687
+    q: 3.0
+- name: body_5
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 841.1728079158592
+    end: 710.3237044622811
+    curve: exp
+  gain_db: -12
+  start_ms: 576
+  duration_ms: 70
+  envelope:
+    attack_ms: 1
+    hold_ms: 8
+    release_ms: 45
+- name: tick_6
+  kind: noise_burst
+  mode: grains
+  color: white
+  grain_count: 2
+  grain_decay_ms: 2.2
+  spread_ms: 6
+  grain_start_ms: 0
+  gain_db: -5
+  start_ms: 664
+  duration_ms: 45
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 18.0
+    release_ms: 27.0
+  effects:
+  - effect: bandpass
+    center_hz: 1953.3901872712727
+    q: 3.0
+- name: body_6
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 879.0255842720727
+    end: 742.2882711630837
+    curve: exp
+  gain_db: -12
+  start_ms: 664
+  duration_ms: 70
+  envelope:
+    attack_ms: 1
+    hold_ms: 8
+    release_ms: 45
+- name: tick_7
+  kind: noise_burst
+  mode: grains
+  color: white
+  grain_count: 2
+  grain_decay_ms: 2.2
+  spread_ms: 6
+  grain_start_ms: 0
+  gain_db: -5
+  start_ms: 743
+  duration_ms: 45
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 18.0
+    release_ms: 27.0
+  effects:
+  - effect: bandpass
+    center_hz: 2041.2927456984798
+    q: 3.0
+- name: body_7
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 918.581735564316
+    end: 775.6912433654223
+    curve: exp
+  gain_db: -12
+  start_ms: 743
+  duration_ms: 70
+  envelope:
+    attack_ms: 1
+    hold_ms: 8
+    release_ms: 45
+- name: tick_8
+  kind: noise_burst
+  mode: grains
+  color: white
+  grain_count: 2
+  grain_decay_ms: 2.2
+  spread_ms: 6
+  grain_start_ms: 0
+  gain_db: -5
+  start_ms: 811
+  duration_ms: 45
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 18.0
+    release_ms: 27.0
+  effects:
+  - effect: bandpass
+    center_hz: 2133.150919254911
+    q: 3.0
+- name: body_8
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 959.91791366471
+    end: 810.5973493168663
+    curve: exp
+  gain_db: -12
+  start_ms: 811
+  duration_ms: 70
+  envelope:
+    attack_ms: 1
+    hold_ms: 8
+    release_ms: 45
+- name: tick_9
+  kind: noise_burst
+  mode: grains
+  color: white
+  grain_count: 2
+  grain_decay_ms: 2.2
+  spread_ms: 6
+  grain_start_ms: 0
+  gain_db: -5
+  start_ms: 869
+  duration_ms: 45
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 18.0
+    release_ms: 27.0
+  effects:
+  - effect: bandpass
+    center_hz: 2229.142710621382
+    q: 3.0
+- name: body_9
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 1003.1142197796219
+    end: 847.0742300361251
+    curve: exp
+  gain_db: -12
+  start_ms: 869
+  duration_ms: 70
+  envelope:
+    attack_ms: 1
+    hold_ms: 8
+    release_ms: 45
+- name: tick_10
+  kind: noise_burst
+  mode: grains
+  color: white
+  grain_count: 2
+  grain_decay_ms: 2.2
+  spread_ms: 6
+  grain_start_ms: 0
+  gain_db: -5
+  start_ms: 914
+  duration_ms: 45
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 18.0
+    release_ms: 27.0
+  effects:
+  - effect: bandpass
+    center_hz: 2329.454132599344
+    q: 3.0
+- name: body_10
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 1048.2543596697049
+    end: 885.1925703877507
+    curve: exp
+  gain_db: -12
+  start_ms: 914
+  duration_ms: 70
+  envelope:
+    attack_ms: 1
+    hold_ms: 8
+    release_ms: 45
+- name: tick_11
+  kind: noise_burst
+  mode: grains
+  color: white
+  grain_count: 2
+  grain_decay_ms: 2.2
+  spread_ms: 6
+  grain_start_ms: 0
+  gain_db: -5
+  start_ms: 945
+  duration_ms: 45
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 18.0
+    release_ms: 27.0
+  effects:
+  - effect: bandpass
+    center_hz: 2434.2795685663145
+    q: 3.0
+- name: body_11
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 1095.4258058548414
+    end: 925.0262360551994
+    curve: exp
+  gain_db: -12
+  start_ms: 945
+  duration_ms: 70
+  envelope:
+    attack_ms: 1
+    hold_ms: 8
+    release_ms: 45
+- name: tick_12
+  kind: noise_burst
+  mode: grains
+  color: white
+  grain_count: 2
+  grain_decay_ms: 2.2
+  spread_ms: 6
+  grain_start_ms: 0
+  gain_db: -5
+  start_ms: 960
+  duration_ms: 45
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 18.0
+    release_ms: 27.0
+  effects:
+  - effect: bandpass
+    center_hz: 2543.8221491517984
+    q: 3.0
+- name: body_12
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 1144.7199671183091
+    end: 966.6524166776834
+    curve: exp
+  gain_db: -12
+  start_ms: 960
+  duration_ms: 70
+  envelope:
+    attack_ms: 1
+    hold_ms: 8
+    release_ms: 45
+- name: spring
+  kind: noise_burst
+  mode: scrape
+  gain_db: -16
+  start_ms: 100
+  duration_ms: 900
+  envelope:
+    attack_ms: 300
+    hold_ms: 450
+    release_ms: 100
+  effects:
+  - effect: bandpass
+    center_hz: 1200
+    q: 0.8
+  color: pink
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+- effect: lowpass
+  cutoff_hz: 11000
+- effect: compressor
+  threshold_db: -18
+  ratio: 2.4
+  attack_ms: 2
+  release_ms: 80
+- effect: reverb
+  room_size: 0.3
+  damping: 0.6
+  wet_level: 0.12
+  dry_level: 1.0
+- effect: fade_edges
+  fade_in_ms: 0.5
+  fade_out_ms: 30
+- effect: normalize_peak
+  target_db: -12.05
+notes: 'the arms wind up: a ratchet that runs faster and higher'

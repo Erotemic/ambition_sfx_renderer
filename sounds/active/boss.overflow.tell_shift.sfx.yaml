@@ -1,0 +1,167 @@
+schema: ambition.sfxir.v1
+id: boss.overflow.tell_shift
+duration_ms: 800
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 731
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: bit_0
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 330
+    end: 330
+    curve: exp
+  gain_db: -9
+  start_ms: 0
+  duration_ms: 62
+  envelope:
+    attack_ms: 1
+    hold_ms: 31.0
+    release_ms: 27.900000000000002
+  effects:
+  - effect: lowpass
+    cutoff_hz: 3400
+- name: bit_1
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 330
+    end: 330
+    curve: exp
+  gain_db: -9
+  start_ms: 95
+  duration_ms: 62
+  envelope:
+    attack_ms: 1
+    hold_ms: 31.0
+    release_ms: 27.900000000000002
+  effects:
+  - effect: lowpass
+    cutoff_hz: 3400
+- name: bit_2
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 440
+    end: 440
+    curve: exp
+  gain_db: -9
+  start_ms: 190
+  duration_ms: 62
+  envelope:
+    attack_ms: 1
+    hold_ms: 31.0
+    release_ms: 27.900000000000002
+  effects:
+  - effect: lowpass
+    cutoff_hz: 3400
+- name: bit_3
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 330
+    end: 330
+    curve: exp
+  gain_db: -9
+  start_ms: 285
+  duration_ms: 62
+  envelope:
+    attack_ms: 1
+    hold_ms: 31.0
+    release_ms: 27.900000000000002
+  effects:
+  - effect: lowpass
+    cutoff_hz: 3400
+- name: bit_4
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 440
+    end: 440
+    curve: exp
+  gain_db: -9
+  start_ms: 380
+  duration_ms: 62
+  envelope:
+    attack_ms: 1
+    hold_ms: 31.0
+    release_ms: 27.900000000000002
+  effects:
+  - effect: lowpass
+    cutoff_hz: 3400
+- name: bit_5
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 440
+    end: 440
+    curve: exp
+  gain_db: -9
+  start_ms: 475
+  duration_ms: 62
+  envelope:
+    attack_ms: 1
+    hold_ms: 31.0
+    release_ms: 27.900000000000002
+  effects:
+  - effect: lowpass
+    cutoff_hz: 3400
+- name: bit_6
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 523
+    end: 523
+    curve: exp
+  gain_db: -9
+  start_ms: 570
+  duration_ms: 62
+  envelope:
+    attack_ms: 1
+    hold_ms: 31.0
+    release_ms: 27.900000000000002
+  effects:
+  - effect: lowpass
+    cutoff_hz: 3400
+- name: bit_7
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 659
+    end: 659
+    curve: exp
+  gain_db: -9
+  start_ms: 665
+  duration_ms: 62
+  envelope:
+    attack_ms: 1
+    hold_ms: 31.0
+    release_ms: 27.900000000000002
+  effects:
+  - effect: lowpass
+    cutoff_hz: 3400
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+- effect: lowpass
+  cutoff_hz: 11000
+- effect: compressor
+  threshold_db: -18
+  ratio: 2.4
+  attack_ms: 2
+  release_ms: 80
+- effect: reverb
+  room_size: 0.2
+  damping: 0.6
+  wet_level: 0.12
+  dry_level: 1.0
+- effect: fade_edges
+  fade_in_ms: 0.5
+  fade_out_ms: 30
+- effect: normalize_peak
+  target_db: -14.59
+notes: eight bits go by, and the last ones are high

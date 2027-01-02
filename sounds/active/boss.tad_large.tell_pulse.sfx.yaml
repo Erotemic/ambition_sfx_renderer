@@ -1,0 +1,165 @@
+schema: ambition.sfxir.v1
+id: boss.tad_large.tell_pulse
+duration_ms: 640
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 743
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: beat_0
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 95
+    end: 48
+    curve: exp
+  gain_db: -3
+  start_ms: 0
+  duration_ms: 150
+  envelope:
+    attack_ms: 2
+    hold_ms: 30
+    release_ms: 110
+- name: valve_0
+  kind: noise_burst
+  mode: burst
+  color: brown
+  gain_db: -6
+  start_ms: 0
+  duration_ms: 90
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 12
+    release_ms: 70
+  effects:
+  - effect: bandpass
+    center_hz: 330
+    q: 0.7
+- name: beat_1
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 95
+    end: 48
+    curve: exp
+  gain_db: -6
+  start_ms: 120
+  duration_ms: 150
+  envelope:
+    attack_ms: 2
+    hold_ms: 30
+    release_ms: 110
+- name: valve_1
+  kind: noise_burst
+  mode: burst
+  color: brown
+  gain_db: -6
+  start_ms: 120
+  duration_ms: 90
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 12
+    release_ms: 70
+  effects:
+  - effect: bandpass
+    center_hz: 330
+    q: 0.7
+- name: beat_2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 95
+    end: 48
+    curve: exp
+  gain_db: -3
+  start_ms: 330
+  duration_ms: 150
+  envelope:
+    attack_ms: 2
+    hold_ms: 30
+    release_ms: 110
+- name: valve_2
+  kind: noise_burst
+  mode: burst
+  color: brown
+  gain_db: -6
+  start_ms: 330
+  duration_ms: 90
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 12
+    release_ms: 70
+  effects:
+  - effect: bandpass
+    center_hz: 330
+    q: 0.7
+- name: beat_3
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 95
+    end: 48
+    curve: exp
+  gain_db: -6
+  start_ms: 450
+  duration_ms: 150
+  envelope:
+    attack_ms: 2
+    hold_ms: 30
+    release_ms: 110
+- name: valve_3
+  kind: noise_burst
+  mode: burst
+  color: brown
+  gain_db: -6
+  start_ms: 450
+  duration_ms: 90
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 12
+    release_ms: 70
+  effects:
+  - effect: bandpass
+    center_hz: 330
+    q: 0.7
+- name: charge
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 330
+    end: 660
+    curve: exp
+  gain_db: -18
+  start_ms: 60
+  duration_ms: 560
+  envelope:
+    attack_ms: 380
+    hold_ms: 140
+    release_ms: 30
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+- effect: lowpass
+  cutoff_hz: 11000
+- effect: compressor
+  threshold_db: -18
+  ratio: 2.4
+  attack_ms: 2
+  release_ms: 80
+- effect: reverb
+  room_size: 0.3
+  damping: 0.6
+  wet_level: 0.12
+  dry_level: 1.0
+- effect: fade_edges
+  fade_in_ms: 0.5
+  fade_out_ms: 30
+- effect: normalize_peak
+  target_db: -13.29
+notes: a big heart beats twice as it charges

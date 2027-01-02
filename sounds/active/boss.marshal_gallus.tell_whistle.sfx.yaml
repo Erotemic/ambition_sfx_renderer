@@ -1,0 +1,122 @@
+schema: ambition.sfxir.v1
+id: boss.marshal_gallus.tell_whistle
+duration_ms: 860
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 763
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: breath
+  kind: noise_burst
+  mode: burst
+  color: pink
+  gain_db: -5
+  start_ms: 0
+  duration_ms: 640
+  pan: 0.0
+  envelope:
+    attack_ms: 330
+    hold_ms: 230
+    release_ms: 80
+  effects:
+  - effect: bandpass
+    center_hz: 1500
+    q: 0.6
+- name: chest
+  kind: noise_burst
+  mode: creature
+  seed: 763
+  duration_ms: 860
+  gain_db: -6
+  voices:
+  - start_ms: 120
+    duration_ms: 520
+    level: 1.0
+    f0_hz:
+    - - 0
+      - 210
+    - - 1
+      - 330
+    jaw:
+    - - 0
+      - 0.5
+    - - 1
+      - 0.8
+    amp:
+    - - 0
+      - 0
+    - - 0.5
+      - 0.5
+    - - 0.9
+      - 1
+    - - 1
+      - 0
+    doubling:
+    - - 0
+      - 0.1
+    - - 1
+      - 0.1
+    spacing_hz: 820
+    f1_hz:
+    - 300
+    - 700
+    breath: 0.85
+    jitter: 0.04
+    tilt_hz: 2800
+    flutter: 0.08
+    formants: 8
+  - start_ms: 0
+    duration_ms: 640
+    level: 0.0
+    f0_hz:
+    - - 0
+      - 100
+    - - 1
+      - 100
+    jaw:
+    - - 0
+      - 0
+    - - 1
+      - 0
+    amp:
+    - - 0
+      - 0
+    - - 1
+      - 0
+  finish:
+    shape_db:
+    - - 0
+      - 0
+    - - 0.95
+      - 0
+    - - 1
+      - -50
+    saturate: 1.4
+    room_s: 0.15
+    room_mix: 0.18
+    room_seed: 7
+    cut_ms: 25
+    peak_db: -6
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+- effect: lowpass
+  cutoff_hz: 11000
+- effect: compressor
+  threshold_db: -18
+  ratio: 2.4
+  attack_ms: 2
+  release_ms: 80
+- effect: reverb
+  room_size: 0.3
+  damping: 0.6
+  wet_level: 0.12
+  dry_level: 1.0
+- effect: fade_edges
+  fade_in_ms: 0.5
+  fade_out_ms: 30
+- effect: normalize_peak
+  target_db: -11.74
+notes: he fills his chest

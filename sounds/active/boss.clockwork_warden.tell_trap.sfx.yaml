@@ -1,0 +1,149 @@
+schema: ambition.sfxir.v1
+id: boss.clockwork_warden.tell_trap
+duration_ms: 700
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 705
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: latch_a
+  kind: noise_burst
+  mode: metal_chink
+  gain_db: -4
+  start_ms: 0
+  duration_ms: 160
+  envelope:
+    attack_ms: 0
+    hold_ms: 20
+    release_ms: 130
+  effects: []
+- name: latch_b
+  kind: noise_burst
+  mode: metal_chink
+  gain_db: -3
+  start_ms: 210
+  duration_ms: 180
+  envelope:
+    attack_ms: 0
+    hold_ms: 20
+    release_ms: 150
+  effects: []
+- name: set
+  kind: noise_burst
+  mode: thud
+  gain_db: -2
+  start_ms: 430
+  duration_ms: 220
+  envelope:
+    attack_ms: 0
+    hold_ms: 30
+    release_ms: 180
+  effects: []
+  color: brown
+- name: toll_0
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 49.0
+    end: 49.0
+    curve: exp
+  gain_db: -23
+  start_ms: 430
+  duration_ms: 260
+  envelope:
+    attack_ms: 1
+    hold_ms: 26.0
+    release_ms: 220.0
+- name: toll_1
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 98
+    end: 98
+    curve: exp
+  gain_db: -16
+  start_ms: 430
+  duration_ms: 260
+  envelope:
+    attack_ms: 1
+    hold_ms: 26.0
+    release_ms: 220.0
+- name: toll_2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 116.61999999999999
+    end: 116.61999999999999
+    curve: exp
+  gain_db: -23
+  start_ms: 430
+  duration_ms: 260
+  envelope:
+    attack_ms: 1
+    hold_ms: 26.0
+    release_ms: 220.0
+- name: toll_3
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 196.0
+    end: 196.0
+    curve: exp
+  gain_db: -22
+  start_ms: 430
+  duration_ms: 260
+  envelope:
+    attack_ms: 1
+    hold_ms: 26.0
+    release_ms: 220.0
+- name: toll_4
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 268.52000000000004
+    end: 268.52000000000004
+    curve: exp
+  gain_db: -27
+  start_ms: 430
+  duration_ms: 260
+  envelope:
+    attack_ms: 1
+    hold_ms: 26.0
+    release_ms: 220.0
+- name: toll_5
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 368.47999999999996
+    end: 368.47999999999996
+    curve: exp
+  gain_db: -31
+  start_ms: 430
+  duration_ms: 260
+  envelope:
+    attack_ms: 1
+    hold_ms: 26.0
+    release_ms: 220.0
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+- effect: lowpass
+  cutoff_hz: 11000
+- effect: compressor
+  threshold_db: -18
+  ratio: 2.4
+  attack_ms: 2
+  release_ms: 80
+- effect: reverb
+  room_size: 0.3
+  damping: 0.6
+  wet_level: 0.12
+  dry_level: 1.0
+- effect: fade_edges
+  fade_in_ms: 0.5
+  fade_out_ms: 30
+- effect: normalize_peak
+  target_db: -4.15
+notes: 'a trap is set: two latches and a thud'

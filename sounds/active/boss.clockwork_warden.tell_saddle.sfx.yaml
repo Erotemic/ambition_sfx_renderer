@@ -1,0 +1,199 @@
+schema: ambition.sfxir.v1
+id: boss.clockwork_warden.tell_saddle
+duration_ms: 1000
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 706
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: left_0
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 98.0
+    end: 98.0
+    curve: exp
+  gain_db: -16
+  start_ms: 0
+  duration_ms: 980
+  envelope:
+    attack_ms: 300
+    hold_ms: 98.0
+    release_ms: 533.0
+- name: left_1
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 196
+    end: 196
+    curve: exp
+  gain_db: -9
+  start_ms: 0
+  duration_ms: 980
+  envelope:
+    attack_ms: 300
+    hold_ms: 98.0
+    release_ms: 533.0
+- name: left_2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 233.23999999999998
+    end: 233.23999999999998
+    curve: exp
+  gain_db: -16
+  start_ms: 0
+  duration_ms: 980
+  envelope:
+    attack_ms: 300
+    hold_ms: 98.0
+    release_ms: 533.0
+- name: left_3
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 392.0
+    end: 392.0
+    curve: exp
+  gain_db: -15
+  start_ms: 0
+  duration_ms: 980
+  envelope:
+    attack_ms: 300
+    hold_ms: 98.0
+    release_ms: 533.0
+- name: left_4
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 537.0400000000001
+    end: 537.0400000000001
+    curve: exp
+  gain_db: -20
+  start_ms: 0
+  duration_ms: 980
+  envelope:
+    attack_ms: 300
+    hold_ms: 98.0
+    release_ms: 533.0
+- name: left_5
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 736.9599999999999
+    end: 736.9599999999999
+    curve: exp
+  gain_db: -24
+  start_ms: 0
+  duration_ms: 980
+  envelope:
+    attack_ms: 300
+    hold_ms: 98.0
+    release_ms: 533.0
+- name: right_0
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 103.8
+    end: 103.8
+    curve: exp
+  gain_db: -16
+  start_ms: 0
+  duration_ms: 980
+  envelope:
+    attack_ms: 300
+    hold_ms: 98.0
+    release_ms: 533.0
+- name: right_1
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 207.6
+    end: 207.6
+    curve: exp
+  gain_db: -9
+  start_ms: 0
+  duration_ms: 980
+  envelope:
+    attack_ms: 300
+    hold_ms: 98.0
+    release_ms: 533.0
+- name: right_2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 247.04399999999998
+    end: 247.04399999999998
+    curve: exp
+  gain_db: -16
+  start_ms: 0
+  duration_ms: 980
+  envelope:
+    attack_ms: 300
+    hold_ms: 98.0
+    release_ms: 533.0
+- name: right_3
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 415.2
+    end: 415.2
+    curve: exp
+  gain_db: -15
+  start_ms: 0
+  duration_ms: 980
+  envelope:
+    attack_ms: 300
+    hold_ms: 98.0
+    release_ms: 533.0
+- name: right_4
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 568.8240000000001
+    end: 568.8240000000001
+    curve: exp
+  gain_db: -20
+  start_ms: 0
+  duration_ms: 980
+  envelope:
+    attack_ms: 300
+    hold_ms: 98.0
+    release_ms: 533.0
+- name: right_5
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 780.5759999999999
+    end: 780.5759999999999
+    curve: exp
+  gain_db: -24
+  start_ms: 0
+  duration_ms: 980
+  envelope:
+    attack_ms: 300
+    hold_ms: 98.0
+    release_ms: 533.0
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+- effect: lowpass
+  cutoff_hz: 11000
+- effect: compressor
+  threshold_db: -18
+  ratio: 2.4
+  attack_ms: 2
+  release_ms: 80
+- effect: reverb
+  room_size: 0.3
+  damping: 0.6
+  wet_level: 0.12
+  dry_level: 1.0
+- effect: fade_edges
+  fade_in_ms: 0.5
+  fade_out_ms: 30
+- effect: normalize_peak
+  target_db: -12.06
+notes: two bells a hair apart, beating as they swell

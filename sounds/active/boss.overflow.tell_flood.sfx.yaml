@@ -1,0 +1,114 @@
+schema: ambition.sfxir.v1
+id: boss.overflow.tell_flood
+duration_ms: 1200
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 734
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: alarm_0
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 392
+    end: 392
+    curve: exp
+  gain_db: -10
+  start_ms: 0
+  duration_ms: 250
+  envelope:
+    attack_ms: 6
+    hold_ms: 190
+    release_ms: 50
+  effects:
+  - effect: lowpass
+    cutoff_hz: 2200
+- name: alarm_1
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 294
+    end: 294
+    curve: exp
+  gain_db: -10
+  start_ms: 290
+  duration_ms: 250
+  envelope:
+    attack_ms: 6
+    hold_ms: 190
+    release_ms: 50
+  effects:
+  - effect: lowpass
+    cutoff_hz: 2200
+- name: alarm_2
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 392
+    end: 392
+    curve: exp
+  gain_db: -10
+  start_ms: 580
+  duration_ms: 250
+  envelope:
+    attack_ms: 6
+    hold_ms: 190
+    release_ms: 50
+  effects:
+  - effect: lowpass
+    cutoff_hz: 2200
+- name: alarm_3
+  kind: synth_tone
+  waveform: square
+  frequency_hz:
+    start: 294
+    end: 294
+    curve: exp
+  gain_db: -10
+  start_ms: 870
+  duration_ms: 250
+  envelope:
+    attack_ms: 6
+    hold_ms: 190
+    release_ms: 50
+  effects:
+  - effect: lowpass
+    cutoff_hz: 2200
+- name: rain
+  kind: noise_burst
+  mode: air_sweep
+  color: white
+  start_hz: 5200
+  end_hz: 1500
+  q: 0.8
+  gain_db: -14
+  start_ms: 100
+  duration_ms: 1080
+  pan: 0.0
+  envelope:
+    attack_ms: 500
+    hold_ms: 450
+    release_ms: 120
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+- effect: lowpass
+  cutoff_hz: 11000
+- effect: compressor
+  threshold_db: -18
+  ratio: 2.4
+  attack_ms: 2
+  release_ms: 80
+- effect: reverb
+  room_size: 0.25
+  damping: 0.6
+  wet_level: 0.12
+  dry_level: 1.0
+- effect: fade_edges
+  fade_in_ms: 0.5
+  fade_out_ms: 30
+- effect: normalize_peak
+  target_db: -16.3
+notes: a two-note alarm, and something starts to fall
