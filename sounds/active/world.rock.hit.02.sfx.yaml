@@ -1,10 +1,10 @@
 schema: ambition.sfxir.v1
-id: world.rock.hit
+id: world.rock.hit.02
 duration_ms: 120
 render:
   sample_rate: 48000
   channels: 2
-  seed: 77685
+  seed: 85604
   buffer_size: 128
 layers:
 - name: rock_hit
@@ -19,7 +19,7 @@ layers:
     release_ms: 10
   effects:
   - effect: lowpass
-    cutoff_hz: 700
+    cutoff_hz: 611
 - name: rock_tick
   kind: noise_burst
   color: pink
@@ -32,13 +32,13 @@ layers:
     release_ms: 10
   effects:
   - effect: bandpass
-    hz: 1200
+    hz: 1048
     q: 0.5
 postprocess:
 - effect: highpass
-  cutoff_hz: 30
+  cutoff_hz: 26
 - effect: lowpass
-  cutoff_hz: 2600
+  cutoff_hz: 2270
 - effect: deharsh
   amount: 0.35
 - effect: soft_clip

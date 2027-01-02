@@ -1,10 +1,10 @@
 schema: ambition.sfxir.v1
-id: world.wood.knock
+id: world.wood.knock.02
 duration_ms: 88
 render:
   sample_rate: 48000
   channels: 2
-  seed: 92306
+  seed: 100225
   buffer_size: 128
 layers:
 - name: oak
@@ -19,7 +19,7 @@ layers:
     release_ms: 17.7
   effects:
   - effect: bandpass
-    hz: 570
+    hz: 498
     q: 0.8
 - name: edge
   kind: noise_burst
@@ -33,12 +33,12 @@ layers:
     release_ms: 10.7
   effects:
   - effect: bandpass
-    hz: 1340
+    hz: 1170
     q: 0.8
 - name: board
   kind: synth_tone
   waveform: sine
-  frequency_hz: 310
+  frequency_hz: 271
   gain_db: -18
   start_ms: 1
   duration_ms: 46
@@ -48,9 +48,9 @@ layers:
     release_ms: 44.7
 postprocess:
 - effect: highpass
-  cutoff_hz: 110
+  cutoff_hz: 96
 - effect: lowpass
-  cutoff_hz: 6200
+  cutoff_hz: 5413
 - effect: fade_edges
   fade_in_ms: 0.2
   fade_out_ms: 6

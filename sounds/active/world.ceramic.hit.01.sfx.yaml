@@ -1,5 +1,5 @@
 schema: ambition.sfxir.v1
-id: world.ceramic.hit
+id: world.ceramic.hit.01
 duration_ms: 100
 render:
   sample_rate: 48000
