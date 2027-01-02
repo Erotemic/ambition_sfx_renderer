@@ -1,0 +1,91 @@
+schema: ambition.sfxir.v1
+id: boss.hunny_horror.swipe
+duration_ms: 380
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 905
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: plush
+  kind: noise_burst
+  mode: air_sweep
+  color: pink
+  start_hz: 1500
+  end_hz: 240
+  q: 0.6
+  gain_db: -2
+  start_ms: 0
+  duration_ms: 340
+  pan: 0.0
+  envelope:
+    attack_ms: 8
+    hold_ms: 120
+    release_ms: 200
+- name: air
+  kind: noise_burst
+  mode: air_sweep
+  color: white
+  start_hz: 3000
+  end_hz: 800
+  q: 0.8
+  gain_db: -10
+  start_ms: 20
+  duration_ms: 220
+  pan: 0.0
+  envelope:
+    attack_ms: 4
+    hold_ms: 70
+    release_ms: 140
+- name: claws
+  kind: noise_burst
+  mode: grains
+  color: white
+  grain_count: 5
+  grain_decay_ms: 3.0
+  spread_ms: 45
+  grain_start_ms: 0
+  gain_db: -7
+  start_ms: 90
+  duration_ms: 90
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 36.0
+    release_ms: 54.0
+  effects:
+  - effect: bandpass
+    center_hz: 3000
+    q: 0.8
+- name: seam
+  kind: noise_burst
+  mode: scrape
+  gain_db: -15
+  start_ms: 60
+  duration_ms: 220
+  envelope:
+    attack_ms: 3
+    hold_ms: 50
+    release_ms: 160
+  effects:
+  - effect: bandpass
+    center_hz: 1700
+    q: 0.7
+  color: white
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+- effect: lowpass
+  cutoff_hz: 11000
+- effect: compressor
+  threshold_db: -18
+  ratio: 2.4
+  attack_ms: 2
+  release_ms: 80
+- effect: fade_edges
+  fade_in_ms: 0.5
+  fade_out_ms: 30
+- effect: normalize_peak
+  target_db: -8.45
+notes: a fat plush arm with claws in it, and a seam that gives

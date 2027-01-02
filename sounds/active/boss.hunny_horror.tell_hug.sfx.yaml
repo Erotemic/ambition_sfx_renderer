@@ -1,0 +1,301 @@
+schema: ambition.sfxir.v1
+id: boss.hunny_horror.tell_hug
+duration_ms: 860
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 902
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: giggle
+  kind: noise_burst
+  mode: creature
+  seed: 902
+  duration_ms: 860
+  gain_db: 0.0
+  voices:
+  - start_ms: 40
+    duration_ms: 110
+    level: 0.7
+    f0_hz:
+    - - 0
+      - 360.0
+    - - 0.4
+      - 448.00000000000006
+    - - 1
+      - 320.0
+    jaw:
+    - - 0
+      - 0.3
+    - - 0.4
+      - 0.8
+    - - 1
+      - 0.3
+    amp:
+    - - 0
+      - 0
+    - - 0.15
+      - 1
+    - - 0.6
+      - 0.7
+    - - 1
+      - 0
+    doubling:
+    - - 0
+      - 0.05
+    - - 1
+      - 0.05
+    spacing_hz: 760
+    f1_hz:
+    - 380
+    - 820
+    breath: 0.35
+    jitter: 0.03
+    tilt_hz: 2800
+    flutter: 0.08
+    formants: 8
+  - start_ms: 175
+    duration_ms: 110
+    level: 0.9
+    f0_hz:
+    - - 0
+      - 396.0
+    - - 0.4
+      - 492.80000000000007
+    - - 1
+      - 352.0
+    jaw:
+    - - 0
+      - 0.3
+    - - 0.4
+      - 0.8
+    - - 1
+      - 0.3
+    amp:
+    - - 0
+      - 0
+    - - 0.15
+      - 1
+    - - 0.6
+      - 0.7
+    - - 1
+      - 0
+    doubling:
+    - - 0
+      - 0.05
+    - - 1
+      - 0.05
+    spacing_hz: 760
+    f1_hz:
+    - 380
+    - 820
+    breath: 0.35
+    jitter: 0.03
+    tilt_hz: 2800
+    flutter: 0.08
+    formants: 8
+  - start_ms: 310
+    duration_ms: 110
+    level: 1
+    f0_hz:
+    - - 0
+      - 382.5
+    - - 0.4
+      - 476.00000000000006
+    - - 1
+      - 340.0
+    jaw:
+    - - 0
+      - 0.3
+    - - 0.4
+      - 0.8
+    - - 1
+      - 0.3
+    amp:
+    - - 0
+      - 0
+    - - 0.15
+      - 1
+    - - 0.6
+      - 0.7
+    - - 1
+      - 0
+    doubling:
+    - - 0
+      - 0.05
+    - - 1
+      - 0.05
+    spacing_hz: 760
+    f1_hz:
+    - 380
+    - 820
+    breath: 0.35
+    jitter: 0.03
+    tilt_hz: 2800
+    flutter: 0.08
+    formants: 8
+  - start_ms: 445
+    duration_ms: 110
+    level: 0.95
+    f0_hz:
+    - - 0
+      - 346.5
+    - - 0.4
+      - 431.20000000000005
+    - - 1
+      - 308.0
+    jaw:
+    - - 0
+      - 0.3
+    - - 0.4
+      - 0.8
+    - - 1
+      - 0.3
+    amp:
+    - - 0
+      - 0
+    - - 0.15
+      - 1
+    - - 0.6
+      - 0.7
+    - - 1
+      - 0
+    doubling:
+    - - 0
+      - 0.05
+    - - 1
+      - 0.05
+    spacing_hz: 760
+    f1_hz:
+    - 380
+    - 820
+    breath: 0.35
+    jitter: 0.03
+    tilt_hz: 2800
+    flutter: 0.08
+    formants: 8
+  - start_ms: 580
+    duration_ms: 110
+    level: 0.9
+    f0_hz:
+    - - 0
+      - 297.0
+    - - 0.4
+      - 369.6
+    - - 1
+      - 264.0
+    jaw:
+    - - 0
+      - 0.3
+    - - 0.4
+      - 0.8
+    - - 1
+      - 0.3
+    amp:
+    - - 0
+      - 0
+    - - 0.15
+      - 1
+    - - 0.6
+      - 0.7
+    - - 1
+      - 0
+    doubling:
+    - - 0
+      - 0.05
+    - - 1
+      - 0.05
+    spacing_hz: 760
+    f1_hz:
+    - 380
+    - 820
+    breath: 0.35
+    jitter: 0.03
+    tilt_hz: 2800
+    flutter: 0.08
+    formants: 8
+  - start_ms: 330
+    duration_ms: 500
+    level: 0.8
+    f0_hz:
+    - - 0
+      - 105
+    - - 1
+      - 88
+    jaw:
+    - - 0
+      - 0.2
+    - - 1
+      - 0.4
+    amp:
+    - - 0
+      - 0
+    - - 0.5
+      - 0.6
+    - - 0.9
+      - 1
+    - - 1
+      - 0
+    doubling:
+    - - 0
+      - 0.8
+    - - 1
+      - 0.8
+    spacing_hz: 500
+    f1_hz:
+    - 300
+    - 700
+    breath: 0.5
+    jitter: 0.08
+    tilt_hz: 1500
+    flutter: 0.08
+    formants: 8
+  - start_ms: 0
+    duration_ms: 830
+    level: 0.0
+    f0_hz:
+    - - 0
+      - 100
+    - - 1
+      - 100
+    jaw:
+    - - 0
+      - 0
+    - - 1
+      - 0
+    amp:
+    - - 0
+      - 0
+    - - 1
+      - 0
+  finish:
+    shape_db:
+    - - 0
+      - 0
+    - - 0.95
+      - 0
+    - - 1
+      - -50
+    saturate: 1.4
+    room_s: 0.3
+    room_mix: 0.18
+    room_seed: 7
+    cut_ms: 25
+    peak_db: -6
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+- effect: lowpass
+  cutoff_hz: 11000
+- effect: compressor
+  threshold_db: -18
+  ratio: 2.4
+  attack_ms: 2
+  release_ms: 80
+- effect: fade_edges
+  fade_in_ms: 0.5
+  fade_out_ms: 30
+- effect: normalize_peak
+  target_db: -10.25
+notes: a child-sweet giggle of five breaths, and something growls under the last three

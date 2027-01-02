@@ -1,0 +1,167 @@
+schema: ambition.sfxir.v1
+id: boss.hunny_horror.spit
+duration_ms: 360
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 908
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: puh
+  kind: noise_burst
+  mode: burst
+  color: pink
+  gain_db: -4
+  start_ms: 0
+  duration_ms: 150
+  pan: 0.0
+  envelope:
+    attack_ms: 2
+    hold_ms: 30
+    release_ms: 110
+  effects:
+  - effect: bandpass
+    center_hz: 950
+    q: 0.6
+- name: ptoo
+  kind: noise_burst
+  mode: creature
+  seed: 908
+  duration_ms: 360
+  gain_db: -5
+  voices:
+  - start_ms: 0
+    duration_ms: 230
+    level: 1.0
+    f0_hz:
+    - - 0
+      - 240
+    - - 1
+      - 150
+    jaw:
+    - - 0
+      - 0.9
+    - - 1
+      - 0.2
+    amp:
+    - - 0
+      - 0
+    - - 0.08
+      - 1
+    - - 1
+      - 0
+    doubling:
+    - - 0
+      - 0.5
+    - - 1
+      - 0.5
+    spacing_hz: 520
+    f1_hz:
+    - 300
+    - 700
+    breath: 0.7
+    jitter: 0.1
+    tilt_hz: 2000
+    flutter: 0.08
+    formants: 8
+  finish:
+    shape_db:
+    - - 0
+      - 0
+    - - 0.8
+      - 0
+    - - 1
+      - -60
+    saturate: 1.4
+    room_s: 0.1
+    room_mix: 0.18
+    room_seed: 7
+    cut_ms: 25
+    peak_db: -6
+- name: bubble_0
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 565.6160179930423
+    end: 1074.6704341867803
+    curve: exp
+  gain_db: -15.922621032714426
+  start_ms: 91
+  duration_ms: 70
+  envelope:
+    attack_ms: 3
+    hold_ms: 21.0
+    release_ms: 42.0
+- name: bubble_1
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 764.9980854641176
+    end: 1453.4963623818235
+    curve: exp
+  gain_db: -16.79492044130692
+  start_ms: 154
+  duration_ms: 85
+  envelope:
+    attack_ms: 3
+    hold_ms: 25.5
+    release_ms: 51.0
+- name: bubble_2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 467.81508056363003
+    end: 888.8486530708971
+    curve: exp
+  gain_db: -19.595527190134096
+  start_ms: 186
+  duration_ms: 63
+  envelope:
+    attack_ms: 3
+    hold_ms: 18.9
+    release_ms: 37.8
+- name: bubble_3
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 409.02291612081814
+    end: 777.1435406295544
+    curve: exp
+  gain_db: -15.695730260489746
+  start_ms: 250
+  duration_ms: 59
+  envelope:
+    attack_ms: 3
+    hold_ms: 17.7
+    release_ms: 35.4
+- name: bubble_4
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 751.9155241502034
+    end: 1428.6394958853864
+    curve: exp
+  gain_db: -17.359730607279854
+  start_ms: 278
+  duration_ms: 70
+  envelope:
+    attack_ms: 3
+    hold_ms: 21.0
+    release_ms: 42.0
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+- effect: lowpass
+  cutoff_hz: 11000
+- effect: compressor
+  threshold_db: -18
+  ratio: 2.4
+  attack_ms: 2
+  release_ms: 80
+- effect: fade_edges
+  fade_in_ms: 0.5
+  fade_out_ms: 30
+- effect: normalize_peak
+  target_db: -12.54
+notes: a wet spit

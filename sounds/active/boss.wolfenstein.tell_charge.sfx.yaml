@@ -1,0 +1,73 @@
+schema: ambition.sfxir.v1
+id: boss.wolfenstein.tell_charge
+duration_ms: 1400
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 782
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: hum
+  kind: synth_tone
+  waveform: saw
+  frequency_hz:
+    start: 60
+    end: 62
+    curve: exp
+  gain_db: -12
+  start_ms: 0
+  duration_ms: 1350
+  envelope:
+    attack_ms: 250
+    hold_ms: 900
+    release_ms: 200
+  harmonics:
+  - ratio: 1.0
+    gain_db: 0
+  - ratio: 2.0
+    gain_db: -4
+  - ratio: 3.0
+    gain_db: -8
+  tremolo:
+    rate_hz: 9
+    depth: 0.35
+  effects:
+  - effect: lowpass
+    cutoff_hz: 1600
+- name: crackle
+  kind: noise_burst
+  mode: grains
+  color: white
+  grain_count: 45
+  grain_decay_ms: 1.1
+  spread_ms: 1050
+  grain_start_ms: 0
+  gain_db: -10
+  start_ms: 300
+  duration_ms: 1100
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 440.0
+    release_ms: 660.0
+  effects:
+  - effect: bandpass
+    center_hz: 4000
+    q: 0.8
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+- effect: lowpass
+  cutoff_hz: 12000
+- effect: compressor
+  threshold_db: -18
+  ratio: 2.4
+  attack_ms: 2
+  release_ms: 80
+- effect: fade_edges
+  fade_in_ms: 0.5
+  fade_out_ms: 30
+- effect: normalize_peak
+  target_db: -9.27
+notes: the coils hum up and sparks thicken; no whine

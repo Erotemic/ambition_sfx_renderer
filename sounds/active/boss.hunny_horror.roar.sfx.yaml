@@ -1,0 +1,251 @@
+schema: ambition.sfxir.v1
+id: boss.hunny_horror.roar
+duration_ms: 1500
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 906
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: roar
+  kind: noise_burst
+  mode: creature
+  seed: 906
+  duration_ms: 1500
+  gain_db: 0.0
+  voices:
+  - start_ms: 0
+    duration_ms: 1350
+    level: 1.0
+    f0_hz:
+    - - 0
+      - 280
+    - - 0.12
+      - 330
+    - - 0.3
+      - 210
+    - - 0.8
+      - 185
+    - - 1
+      - 120
+    jaw:
+    - - 0
+      - 0.2
+    - - 0.2
+      - 1
+    - - 0.8
+      - 0.9
+    - - 1
+      - 0.4
+    amp:
+    - - 0
+      - 0
+    - - 0.08
+      - 0.8
+    - - 0.25
+      - 1
+    - - 0.8
+      - 0.85
+    - - 1
+      - 0
+    doubling:
+    - - 0
+      - 0.05
+    - - 0.25
+      - 0.7
+    - - 1
+      - 0.9
+    spacing_hz: 430
+    f1_hz:
+    - 320
+    - 760
+    breath: 0.5
+    jitter: 0.08
+    tilt_hz: 2500
+    flutter: 0.14
+    formants: 8
+  - start_ms: 60
+    duration_ms: 1200
+    level: 0.3
+    f0_hz:
+    - - 0
+      - 600
+    - - 0.2
+      - 660
+    - - 1
+      - 420
+    jaw:
+    - - 0
+      - 0.3
+    - - 0.3
+      - 1
+    - - 1
+      - 0.5
+    amp:
+    - - 0
+      - 0
+    - - 0.15
+      - 0.6
+    - - 0.7
+      - 0.5
+    - - 1
+      - 0
+    doubling:
+    - - 0
+      - 0.3
+    - - 1
+      - 0.3
+    spacing_hz: 820
+    f1_hz:
+    - 300
+    - 700
+    breath: 0.55
+    jitter: 0.06
+    tilt_hz: 3000
+    flutter: 0.08
+    formants: 8
+  finish:
+    shape_db:
+    - - 0
+      - 0
+    - - 0.8
+      - 0
+    - - 1
+      - -60
+    saturate: 1.4
+    room_s: 0.5
+    room_mix: 0.22
+    room_seed: 7
+    cut_ms: 25
+    peak_db: -6
+  sub:
+    start_ms: 0
+    duration_ms: 1200
+    level: 0.2
+    freq_hz:
+    - - 0
+      - 60
+    - - 1
+      - 46
+    amp:
+    - - 0
+      - 0
+    - - 0.2
+      - 1
+    - - 1
+      - 0
+- name: bubble_0
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 200.1760074974478
+    end: 380.3344142451508
+    curve: exp
+  gain_db: -19.907973742732274
+  start_ms: 505
+  duration_ms: 82
+  envelope:
+    attack_ms: 3
+    hold_ms: 24.599999999999998
+    release_ms: 49.199999999999996
+- name: bubble_1
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 338.3431682091023
+    end: 642.8520195972943
+    curve: exp
+  gain_db: -17.98887159439621
+  start_ms: 647
+  duration_ms: 63
+  envelope:
+    attack_ms: 3
+    hold_ms: 18.9
+    release_ms: 37.8
+- name: bubble_2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 374.624742657615
+    end: 711.7870110494684
+    curve: exp
+  gain_db: -16.770394330691047
+  start_ms: 739
+  duration_ms: 71
+  envelope:
+    attack_ms: 3
+    hold_ms: 21.3
+    release_ms: 42.6
+- name: bubble_3
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 218.94600749365023
+    end: 415.9974142379354
+    curve: exp
+  gain_db: -19.280268281331313
+  start_ms: 873
+  duration_ms: 47
+  envelope:
+    attack_ms: 3
+    hold_ms: 14.1
+    release_ms: 28.2
+- name: bubble_4
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 270.9889587922775
+    end: 514.8790217053272
+    curve: exp
+  gain_db: -17.27523197890888
+  start_ms: 961
+  duration_ms: 89
+  envelope:
+    attack_ms: 3
+    hold_ms: 26.7
+    release_ms: 53.4
+- name: bubble_5
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 204.06795887178592
+    end: 387.72912185639325
+    curve: exp
+  gain_db: -18.466272105369576
+  start_ms: 1111
+  duration_ms: 85
+  envelope:
+    attack_ms: 3
+    hold_ms: 25.5
+    release_ms: 51.0
+- name: bubble_6
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 214.9204860942309
+    end: 408.3489235790387
+    curve: exp
+  gain_db: -19.188044209697203
+  start_ms: 1220
+  duration_ms: 48
+  envelope:
+    attack_ms: 3
+    hold_ms: 14.399999999999999
+    release_ms: 28.799999999999997
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+- effect: lowpass
+  cutoff_hz: 11000
+- effect: compressor
+  threshold_db: -18
+  ratio: 2.4
+  attack_ms: 2
+  release_ms: 80
+- effect: fade_edges
+  fade_in_ms: 0.5
+  fade_out_ms: 30
+- effect: normalize_peak
+  target_db: -8.42
+notes: 'a bear roar out of a toy: a thin squeal over it and honey in the throat'

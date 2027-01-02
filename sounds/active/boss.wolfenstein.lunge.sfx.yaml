@@ -1,0 +1,56 @@
+schema: ambition.sfxir.v1
+id: boss.wolfenstein.lunge
+duration_ms: 520
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 831
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: body
+  kind: noise_burst
+  mode: air_sweep
+  color: pink
+  start_hz: 2400
+  end_hz: 380
+  q: 0.6
+  gain_db: -2
+  start_ms: 0
+  duration_ms: 480
+  pan: 0.0
+  envelope:
+    attack_ms: 6
+    hold_ms: 180
+    release_ms: 290
+- name: coat
+  kind: noise_burst
+  mode: air_sweep
+  color: brown
+  start_hz: 900
+  end_hz: 200
+  q: 0.5
+  gain_db: -8
+  start_ms: 20
+  duration_ms: 470
+  pan: 0.0
+  envelope:
+    attack_ms: 10
+    hold_ms: 160
+    release_ms: 290
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+- effect: lowpass
+  cutoff_hz: 12000
+- effect: compressor
+  threshold_db: -18
+  ratio: 2.4
+  attack_ms: 2
+  release_ms: 80
+- effect: fade_edges
+  fade_in_ms: 0.5
+  fade_out_ms: 30
+- effect: normalize_peak
+  target_db: -7.42
+notes: 'a big body leaving the floor: a low whoosh and the coat'

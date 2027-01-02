@@ -1,0 +1,93 @@
+schema: ambition.sfxir.v1
+id: boss.wolfenstein.hammer
+duration_ms: 1200
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 811
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: thud
+  kind: noise_burst
+  mode: thud
+  gain_db: 0
+  start_ms: 0
+  duration_ms: 500
+  envelope:
+    attack_ms: 0
+    hold_ms: 60
+    release_ms: 430
+  effects: []
+  color: brown
+- name: boom
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 92
+    end: 34
+    curve: exp
+  gain_db: -3
+  start_ms: 0
+  duration_ms: 700
+  envelope:
+    attack_ms: 1
+    hold_ms: 70
+    release_ms: 620
+- name: grit
+  kind: noise_burst
+  mode: grains
+  color: pink
+  grain_count: 22
+  grain_decay_ms: 3.2
+  spread_ms: 650
+  grain_start_ms: 0
+  gain_db: -5
+  start_ms: 30
+  duration_ms: 700
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 280.0
+    release_ms: 420.0
+  effects:
+  - effect: bandpass
+    center_hz: 2400
+    q: 0.7
+- name: knock
+  kind: noise_burst
+  mode: burst
+  color: pink
+  gain_db: 3
+  start_ms: 0
+  duration_ms: 150
+  pan: 0.0
+  envelope:
+    attack_ms: 0
+    hold_ms: 12
+    release_ms: 130
+  effects:
+  - effect: bandpass
+    center_hz: 520
+    q: 0.6
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+- effect: lowpass
+  cutoff_hz: 12000
+- effect: compressor
+  threshold_db: -18
+  ratio: 2.4
+  attack_ms: 2
+  release_ms: 80
+- effect: reverb
+  room_size: 0.55
+  damping: 0.6
+  wet_level: 0.12
+  dry_level: 1.0
+- effect: fade_edges
+  fade_in_ms: 0.5
+  fade_out_ms: 30
+- effect: normalize_peak
+  target_db: -10.26
+notes: 'fists on stone: a thud, a boom to 34 Hz, falling grit, a stone room'

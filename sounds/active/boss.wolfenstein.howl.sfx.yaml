@@ -1,0 +1,136 @@
+schema: ambition.sfxir.v1
+id: boss.wolfenstein.howl
+duration_ms: 2600
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 713
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: howl
+  kind: noise_burst
+  mode: creature
+  seed: 713
+  duration_ms: 2600
+  gain_db: 0.0
+  voices:
+  - start_ms: 0
+    duration_ms: 2300
+    level: 1.0
+    f0_hz:
+    - - 0
+      - 300
+    - - 0.2
+      - 470
+    - - 0.7
+      - 455
+    - - 1
+      - 380
+    jaw:
+    - - 0
+      - 0.3
+    - - 0.2
+      - 0.85
+    - - 1
+      - 0.5
+    amp:
+    - - 0
+      - 0
+    - - 0.12
+      - 0.8
+    - - 0.3
+      - 1
+    - - 0.85
+      - 0.9
+    - - 1
+      - 0
+    doubling:
+    - - 0
+      - 0.04
+    - - 1
+      - 0.04
+    spacing_hz: 640
+    f1_hz:
+    - 300
+    - 700
+    breath: 0.2
+    jitter: 0.015
+    tilt_hz: 2500
+    flutter: 0.08
+    formants: 8
+  - start_ms: 80
+    duration_ms: 2200
+    level: 0.55
+    f0_hz:
+    - - 0
+      - 120
+    - - 0.2
+      - 182
+    - - 0.7
+      - 176
+    - - 1
+      - 150
+    jaw:
+    - - 0
+      - 0.2
+    - - 0.25
+      - 0.7
+    - - 1
+      - 0.4
+    amp:
+    - - 0
+      - 0
+    - - 0.15
+      - 0.7
+    - - 0.4
+      - 1
+    - - 0.85
+      - 0.85
+    - - 1
+      - 0
+    doubling:
+    - - 0
+      - 0.15
+    - - 1
+      - 0.15
+    spacing_hz: 1000
+    f1_hz:
+    - 350
+    - 750
+    breath: 0.45
+    jitter: 0.04
+    tilt_hz: 1500
+    flutter: 0.08
+    formants: 8
+  finish:
+    shape_db:
+    - - 0
+      - 0
+    - - 0.8
+      - 0
+    - - 1
+      - -60
+    saturate: 1.4
+    room_s: 0.6
+    room_mix: 0.24
+    room_seed: 7
+    cut_ms: 25
+    peak_db: -6
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+- effect: lowpass
+  cutoff_hz: 12000
+- effect: compressor
+  threshold_db: -18
+  ratio: 2.4
+  attack_ms: 2
+  release_ms: 80
+- effect: fade_edges
+  fade_in_ms: 0.5
+  fade_out_ms: 30
+- effect: normalize_peak
+  target_db: -11.01
+notes: 'two throats at once: the wolf''s howl and a man''s moan an octave and a fifth
+  under it'

@@ -1,0 +1,269 @@
+schema: ambition.sfxir.v1
+id: boss.hunny_horror.tell_spit
+duration_ms: 860
+render:
+  sample_rate: 48000
+  channels: 2
+  seed: 903
+  buffer_size: 128
+  safety_profile: none
+layers:
+- name: gulp
+  kind: noise_burst
+  mode: creature
+  seed: 903
+  duration_ms: 860
+  gain_db: -3
+  voices:
+  - start_ms: 0
+    duration_ms: 800
+    level: 1.0
+    f0_hz:
+    - - 0
+      - 120
+    - - 0.5
+      - 95
+    - - 1
+      - 175
+    jaw:
+    - - 0
+      - 0.1
+    - - 0.6
+      - 0.2
+    - - 1
+      - 0.9
+    amp:
+    - - 0
+      - 0
+    - - 0.2
+      - 0.6
+    - - 0.9
+      - 1
+    - - 1
+      - 0
+    doubling:
+    - - 0
+      - 0.7
+    - - 1
+      - 0.7
+    spacing_hz: 520
+    f1_hz:
+    - 300
+    - 700
+    breath: 0.6
+    jitter: 0.1
+    tilt_hz: 1700
+    flutter: 0.2
+    formants: 8
+  finish:
+    shape_db:
+    - - 0
+      - 0
+    - - 0.8
+      - 0
+    - - 1
+      - -60
+    saturate: 1.4
+    room_s: 0.15
+    room_mix: 0.18
+    room_seed: 7
+    cut_ms: 25
+    peak_db: -6
+- name: bubble_0
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 198.23226604671552
+    end: 376.6413054887595
+    curve: exp
+  gain_db: -6.412208560495766
+  start_ms: 36
+  duration_ms: 86
+  envelope:
+    attack_ms: 3
+    hold_ms: 25.8
+    release_ms: 51.6
+- name: bubble_1
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 334.3821004509831
+    end: 635.3259908568679
+    curve: exp
+  gain_db: -8.002545572666511
+  start_ms: 84
+  duration_ms: 57
+  envelope:
+    attack_ms: 3
+    hold_ms: 17.099999999999998
+    release_ms: 34.199999999999996
+- name: bubble_2
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 244.1978303016203
+    end: 463.97587757307855
+    curve: exp
+  gain_db: -8.336644228182095
+  start_ms: 166
+  duration_ms: 61
+  envelope:
+    attack_ms: 3
+    hold_ms: 18.3
+    release_ms: 36.6
+- name: bubble_3
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 212.3948800112549
+    end: 403.55027202138433
+    curve: exp
+  gain_db: -9.698603939034669
+  start_ms: 215
+  duration_ms: 68
+  envelope:
+    attack_ms: 3
+    hold_ms: 20.4
+    release_ms: 40.8
+- name: bubble_4
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 512.5089972707991
+    end: 973.7670948145183
+    curve: exp
+  gain_db: -10.4042579776345
+  start_ms: 276
+  duration_ms: 48
+  envelope:
+    attack_ms: 3
+    hold_ms: 14.399999999999999
+    release_ms: 28.799999999999997
+- name: bubble_5
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 358.9584568112431
+    end: 682.0210679413618
+    curve: exp
+  gain_db: -8.348932481624251
+  start_ms: 351
+  duration_ms: 70
+  envelope:
+    attack_ms: 3
+    hold_ms: 21.0
+    release_ms: 42.0
+- name: bubble_6
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 463.04973261617243
+    end: 879.7944919707276
+    curve: exp
+  gain_db: -7.981484471375451
+  start_ms: 397
+  duration_ms: 91
+  envelope:
+    attack_ms: 3
+    hold_ms: 27.3
+    release_ms: 54.6
+- name: bubble_7
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 218.5563534379264
+    end: 415.25707153206014
+    curve: exp
+  gain_db: -7.7199440564723485
+  start_ms: 458
+  duration_ms: 93
+  envelope:
+    attack_ms: 3
+    hold_ms: 27.9
+    release_ms: 55.8
+- name: bubble_8
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 332.0338594987988
+    end: 630.8643330477177
+    curve: exp
+  gain_db: -8.182551655656138
+  start_ms: 524
+  duration_ms: 92
+  envelope:
+    attack_ms: 3
+    hold_ms: 27.599999999999998
+    release_ms: 55.199999999999996
+- name: bubble_9
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 505.51057395821243
+    end: 960.4700905206035
+    curve: exp
+  gain_db: -10.710844602316977
+  start_ms: 588
+  duration_ms: 47
+  envelope:
+    attack_ms: 3
+    hold_ms: 14.1
+    release_ms: 28.2
+- name: bubble_10
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 251.4862916929481
+    end: 477.82395421660135
+    curve: exp
+  gain_db: -8.160551237462949
+  start_ms: 670
+  duration_ms: 64
+  envelope:
+    attack_ms: 3
+    hold_ms: 19.2
+    release_ms: 38.4
+- name: bubble_11
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 206.51763902711534
+    end: 392.38351415151914
+    curve: exp
+  gain_db: -10.116046131125527
+  start_ms: 698
+  duration_ms: 55
+  envelope:
+    attack_ms: 3
+    hold_ms: 16.5
+    release_ms: 33.0
+- name: bubble_12
+  kind: synth_tone
+  waveform: sine
+  frequency_hz:
+    start: 236.47414966470126
+    end: 449.3008843629324
+    curve: exp
+  gain_db: -6.125380978378108
+  start_ms: 778
+  duration_ms: 79
+  envelope:
+    attack_ms: 3
+    hold_ms: 23.7
+    release_ms: 47.4
+postprocess:
+- effect: highpass
+  cutoff_hz: 40
+- effect: lowpass
+  cutoff_hz: 11000
+- effect: compressor
+  threshold_db: -18
+  ratio: 2.4
+  attack_ms: 2
+  release_ms: 80
+- effect: fade_edges
+  fade_in_ms: 0.5
+  fade_out_ms: 30
+- effect: normalize_peak
+  target_db: -10.97
+notes: honey gurgles up his throat
